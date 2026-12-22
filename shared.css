@@ -1,0 +1,224 @@
+/* =========================================================================
+ * shared.css — Stylesheet Bersama LMS Bahasa Arab Anak SD (Edisi Gresik)
+ * Pengembang: Ustad Ilmi
+ * ========================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;600;700&family=Nunito:wght@500;600;700;800;900&display=swap');
+
+:root {
+  --bg-cream: #FFFDF7;
+  --emerald-kids: #10B981;
+  --amber-kids: #F59E0B;
+  --sky-kids: #0EA5E9;
+  --rose-kids: #F43F5E;
+  --purple-kids: #8B5CF6;
+  --teal-kids: #14B8A6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-cream);
+  background-image:
+    radial-gradient(#FDE68A 1.1px, transparent 1.1px),
+    radial-gradient(#A7F3D0 1.1px, #FFFDF7 1.1px);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  color: #1E293B;
+}
+
+.font-arabic {
+  font-family: 'Noto Naskh Arabic', 'Traditional Arabic', serif;
+  line-height: 1.9;
+  letter-spacing: 0;
+}
+
+.font-arabic-tight {
+  font-family: 'Noto Naskh Arabic', 'Traditional Arabic', serif;
+  line-height: 1.55;
+}
+
+/* Tombol 3D Taktil Ramah Anak */
+.btn-3d {
+  transition: transform 0.12s ease, border-bottom-width 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-3d:active:not(:disabled) {
+  transform: translateY(3px);
+  border-bottom-width: 1px !important;
+}
+.btn-3d:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+/* Animasi Lembut & Perayaan */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+.animate-float {
+  animation: floatSlow 3.4s ease-in-out infinite;
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.94) translateY(6px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.animate-pop {
+  animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pulseSoft {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.35); }
+  50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+}
+.animate-pulse-soft {
+  animation: pulseSoft 2.4s infinite;
+}
+
+@keyframes shakeX {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+.animate-shake {
+  animation: shakeX 0.35s ease;
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 1;
+    transform: translateY(-10vh) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(105vh) rotate(720deg) scale(0.85);
+  }
+}
+.confetti-piece {
+  position: fixed;
+  top: -12px;
+  z-index: 9999;
+  pointer-events: none;
+  border-radius: 3px;
+  animation: confettiFall linear forwards;
+}
+
+/* Sembunyikan Scrollbar Horizontal pada Tab Navigasi */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Aksen Pola Geometris Islami Ringan untuk Sertifikat */
+.cert-pattern-bg {
+  background-color: #FFFFFF;
+  background-image:
+    radial-gradient(circle at 0 0, rgba(16, 185, 129, 0.08) 0, rgba(16, 185, 129, 0.08) 12px, transparent 12px),
+    radial-gradient(circle at 100% 0, rgba(245, 158, 11, 0.09) 0, rgba(245, 158, 11, 0.09) 14px, transparent 14px),
+    radial-gradient(circle at 0 100%, rgba(14, 165, 233, 0.08) 0, rgba(14, 165, 233, 0.08) 14px, transparent 14px),
+    radial-gradient(circle at 100% 100%, rgba(16, 185, 129, 0.08) 0, rgba(16, 185, 129, 0.08) 12px, transparent 12px);
+}
+
+.cert-final-bg {
+  background-color: #FFFDF7;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.14) 0%, transparent 55%),
+    radial-gradient(circle at 0% 100%, rgba(16, 185, 129, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 100% 100%, rgba(139, 92, 246, 0.10) 0%, transparent 45%);
+}
+
+/* Lencana Gembok Level */
+.level-card-locked {
+  background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%);
+  filter: saturate(0.75);
+}
+
+/* Fokus Aksesibilitas */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid #F59E0B;
+  outline-offset: 2px;
+}
+
+/* Tooltip / Pita Penghubung Roadmap Desktop */
+.roadmap-badge-num {
+  min-width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  font-weight: 900;
+}
+
+/* Kartu Lipat / Balik Opsional untuk Modul Level */
+.flip-hint {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.flip-hint:hover {
+  transform: translateY(-2px);
+}
+
+/* Pengaturan Cetak Sertifikat (Landscape A4 Bersih Tanpa Terpotong) */
+@page {
+  size: A4 landscape;
+  margin: 8mm;
+}
+
+#cert-print-stage {
+  display: none;
+}
+
+@media print {
+  html, body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body.printing-cert > *:not(#cert-print-stage) {
+    display: none !important;
+  }
+
+  body.printing-cert #cert-print-stage {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+  }
+
+  body.printing-cert #cert-print-stage .cert-sheet {
+    box-shadow: none !important;
+    margin: 0 auto !important;
+    max-width: 100% !important;
+    border-radius: 16px !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}

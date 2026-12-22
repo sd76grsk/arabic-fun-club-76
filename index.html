@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Madrasah Bahasa Arab SD (Gresik) — Ustad Ilmi</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Nunito', 'sans-serif'],
+            arabic: ['"Noto Naskh Arabic"', 'serif'],
+          },
+          colors: {
+            cream: '#FFFDF7',
+            emeraldKids: '#10B981',
+            amberKids: '#F59E0B',
+            skyKids: '#0EA5E9',
+            roseKids: '#F43F5E',
+            purpleKids: '#8B5CF6',
+            tealKids: '#14B8A6',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Style Bersama LMS -->
+  <link rel="stylesheet" href="shared.css" />
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- HALAMAN MASUK KELAS (Multi-Profil Siswa + Sandi Kelas)                -->
+  <!-- ===================================================================== -->
+  <section id="login-screen" class="min-h-screen flex items-center justify-center p-4 py-8">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border-4 border-emerald-200 p-6 sm:p-8 animate-pop relative overflow-hidden">
+      <!-- Dekorasi Sudut -->
+      <div class="absolute -top-12 -right-12 w-36 h-36 bg-amber-100 rounded-full opacity-60 pointer-events-none"></div>
+      <div class="absolute -bottom-12 -left-12 w-36 h-36 bg-emerald-100 rounded-full opacity-60 pointer-events-none"></div>
+
+      <!-- Identitas Aplikasi & Pengembang -->
+      <div class="text-center relative z-10">
+        <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-emerald-50 to-amber-50 p-2 shadow-md border-2 border-emerald-200 flex items-center justify-center animate-float">
+          <img
+            id="login-logo"
+            src="https://res.cloudinary.com/dbniitdej/image/upload/v1785660443/ChatGPT_Image_2_Agu_2026_15.45.07_elusis.png"
+            alt="Logo LMS Bahasa Arab Ustad Ilmi"
+            class="w-full h-full object-contain rounded-xl"
+            onerror="this.onerror=null; this.src='https://placehold.co/200x200/10B981/FFFFFF?text=Arab+Ceria';"
+          />
+        </div>
+
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] sm:text-xs font-extrabold tracking-wide uppercase mb-2">
+          ✨ Edisi SD Gresik • Oleh Ustad Ilmi ✨
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-black text-emerald-700 leading-tight">
+          Madrasah Bahasa Arab
+        </h1>
+        <p class="text-slate-500 text-xs sm:text-sm mt-1.5 font-semibold leading-relaxed">
+          6 Level Berjenjang (Kelas 1–6 SD) • Wajib Lulus <strong>75%</strong> • <strong>7 Sertifikat</strong> Penghargaan!
+        </p>
+      </div>
+
+      <!-- Pilihan Cepat Profil Tersimpan (Jika 1 HP Dipakai Bergantian) -->
+      <div id="saved-profiles-box" class="hidden mt-5 relative z-10 bg-emerald-50/70 border-2 border-emerald-100 rounded-2xl p-3">
+        <p class="text-[11px] font-black uppercase tracking-wide text-emerald-800 mb-2">
+          👨‍👩‍👧‍👦 Lanjutkan Nama Siswa di Perangkat Ini:
+        </p>
+        <div id="saved-profiles-list" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- Form Masuk -->
+      <form id="login-form" onsubmit="return handleLoginSubmit(event)" class="mt-5 space-y-4 relative z-10" novalidate>
+        <div>
+          <label for="student-name" class="block text-sm font-extrabold text-slate-700 mb-1.5">
+            🧒 Nama Lengkap Siswa
+          </label>
+          <input
+            type="text"
+            id="student-name"
+            placeholder="Contoh: Ahmad Zaki Al-Fatih"
+            autocomplete="name"
+            class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 outline-none font-bold text-slate-800 text-base transition"
+            required
+          />
+          <p class="text-[11px] text-slate-400 mt-1 font-semibold">
+            Setiap nama punya progres & sertifikat sendiri — aman dipakai kakak-adik!
+          </p>
+        </div>
+
+        <div>
+          <label for="student-password" class="block text-sm font-extrabold text-slate-700 mb-1.5">
+            🔑 Kata Sandi Kelas
+          </label>
+          <div class="relative">
+            <input
+              type="password"
+              id="student-password"
+              placeholder="Ketik kata sandi kelas..."
+              autocapitalize="none"
+              autocorrect="off"
+              spellcheck="false"
+              autocomplete="current-password"
+              class="w-full px-4 py-3.5 pr-12 rounded-2xl border-2 border-slate-200 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 outline-none font-bold text-slate-800 text-base transition"
+              required
+            />
+            <button
+              type="button"
+              id="toggle-password"
+              onclick="togglePasswordVisibility()"
+              aria-label="Lihat atau sembunyikan kata sandi"
+              class="absolute right-3 top-1/2 -translate-y-1/2 p-2 text-slate-400 hover:text-emerald-600 font-bold text-base cursor-pointer"
+            >
+              👁️
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-1 font-semibold">
+            Petunjuk: Gunakan kata sandi kelas dari Ustad Ilmi.
+          </p>
+        </div>
+
+        <!-- Pesan Validasi -->
+        <div id="login-error" class="hidden p-3 rounded-2xl bg-rose-50 border-2 border-rose-200 text-rose-700 text-xs sm:text-sm font-bold flex items-center gap-2">
+          <span>⚠️</span>
+          <span id="login-error-text">Nama dan kata sandi harus diisi dengan benar!</span>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-4 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-base sm:text-lg border-b-4 border-emerald-700 btn-3d shadow-lg flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span>Mulai Petualangan Belajar</span>
+          <span>🚀</span>
+        </button>
+      </form>
+
+      <!-- Info Ringkas Sistem -->
+      <div class="mt-5 grid grid-cols-3 gap-2 text-center relative z-10">
+        <div class="bg-slate-50 rounded-xl p-2 border border-slate-200">
+          <span class="text-sm font-black text-emerald-700 block">6 Level</span>
+          <span class="text-[10px] font-bold text-slate-500">Kelas 1–6 SD</span>
+        </div>
+        <div class="bg-slate-50 rounded-xl p-2 border border-slate-200">
+          <span class="text-sm font-black text-amber-600 block">≥ 75%</span>
+          <span class="text-[10px] font-bold text-slate-500">Ambang Lulus</span>
+        </div>
+        <div class="bg-slate-50 rounded-xl p-2 border border-slate-200">
+          <span class="text-sm font-black text-purple-700 block">7 Buah</span>
+          <span class="text-[10px] font-bold text-slate-500">Sertifikat PDF</span>
+        </div>
+      </div>
+
+      <div class="mt-5 pt-3 border-t border-slate-100 text-center text-[11px] text-slate-400 font-bold">
+        Dikembangkan dengan ❤️ oleh <span class="text-emerald-600">Ustad Ilmi</span> untuk Generasi Qur'ani Gresik
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PORTAL UTAMA LMS (Setelah Login)                                      -->
+  <!-- ===================================================================== -->
+  <div id="portal-app" class="hidden flex-1 flex flex-col pb-24 md:pb-10">
+
+    <!-- Header Atas Sticky -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-emerald-100 shadow-sm">
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2">
+        <!-- Brand -->
+        <button type="button" onclick="switchPortalTab('map')" class="flex items-center gap-2.5 min-w-0 cursor-pointer text-left">
+          <img
+            src="https://res.cloudinary.com/dbniitdej/image/upload/v1785660443/ChatGPT_Image_2_Agu_2026_15.45.07_elusis.png"
+            alt="Logo Ustad Ilmi"
+            class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl object-contain bg-emerald-50 p-1 border border-emerald-200 shrink-0"
+            onerror="this.onerror=null; this.src='https://placehold.co/100x100/10B981/FFFFFF?text=UI';"
+          />
+          <div class="min-w-0">
+            <p class="font-black text-emerald-700 text-sm sm:text-lg leading-tight truncate">
+              Madrasah Bahasa Arab
+            </p>
+            <p class="text-[11px] sm:text-xs font-extrabold text-amber-600 truncate">
+              SD Gresik • Ustad Ilmi
+            </p>
+          </div>
+        </button>
+
+        <!-- Navigasi Desktop -->
+        <nav class="hidden md:flex items-center gap-1.5 bg-slate-100 p-1.5 rounded-2xl">
+          <button type="button" data-portal-nav="map" onclick="switchPortalTab('map')" class="portal-nav-btn px-4 py-2 rounded-xl font-extrabold text-sm transition cursor-pointer">
+            🗺️ Peta 6 Level
+          </button>
+          <button type="button" data-portal-nav="progress" onclick="switchPortalTab('progress')" class="portal-nav-btn px-4 py-2 rounded-xl font-extrabold text-sm transition cursor-pointer">
+            📊 Rapor & Progres
+          </button>
+          <button type="button" data-portal-nav="certificates" onclick="switchPortalTab('certificates')" class="portal-nav-btn px-4 py-2 rounded-xl font-extrabold text-sm transition cursor-pointer">
+            🏆 Sertifikat <span id="nav-cert-count">(0/7)</span>
+          </button>
+        </nav>
+
+        <!-- Kanan: Bintang & Keluar -->
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="flex items-center gap-1.5 bg-amber-100 border-2 border-amber-300 px-3 py-1.5 rounded-2xl" title="Total Bintang">
+            <span class="text-base">⭐</span>
+            <span id="header-stars" class="font-black text-amber-800 text-sm sm:text-base">0</span>
+          </div>
+          <button
+            type="button"
+            onclick="askLogout()"
+            class="p-2 sm:px-3 sm:py-2 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-extrabold text-xs sm:text-sm transition cursor-pointer"
+            title="Ganti Siswa / Keluar"
+          >
+            <span class="hidden sm:inline">Ganti Siswa</span> 🚪
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 pt-5 sm:pt-7 space-y-6">
+
+      <!-- =============================================================== -->
+      <!-- TAB 1: PETA 6 LEVEL BERJENJANG                                  -->
+      <!-- =============================================================== -->
+      <div id="view-map" class="space-y-6 animate-pop">
+        <!-- Hero Banner Siswa -->
+        <div class="bg-gradient-to-br from-emerald-500 via-teal-500 to-sky-600 rounded-3xl p-5 sm:p-8 text-white shadow-xl relative overflow-hidden">
+          <div class="absolute right-3 -bottom-2 text-8xl sm:text-9xl opacity-15 select-none pointer-events-none">🕌</div>
+          <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div class="max-w-2xl">
+              <div class="inline-flex flex-wrap items-center gap-2 bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold mb-2">
+                <span class="font-arabic-tight text-base" dir="rtl">أَهْلًا وَسَهْلًا</span>
+                <span>•</span>
+                <span>Assalamu'alaikum, Rek!</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-black leading-snug">
+                Selamat Belajar, <span id="welcome-student-name" class="underline decoration-amber-300 decoration-4">Santri Cilik</span>! 👋
+              </h2>
+              <p class="text-emerald-50 text-xs sm:text-base mt-1.5 font-semibold leading-relaxed">
+                Ikuti peta belajar dari <strong>Level 1</strong> sampai <strong>Level 6</strong> secara berurutan. Setiap level yang lulus minimal <strong>75%</strong> otomatis menerbitkan <strong>Sertifikat Level</strong> dan membuka level berikutnya!
+              </p>
+
+              <!-- Progress Bar Keseluruhan -->
+              <div class="mt-4 bg-black/15 p-3.5 rounded-2xl backdrop-blur-sm">
+                <div class="flex flex-wrap justify-between items-center gap-1 text-xs sm:text-sm font-extrabold mb-1.5">
+                  <span id="hero-progress-label">Progres Kelulusan: 0 / 6 Level</span>
+                  <span id="hero-progress-pct">0%</span>
+                </div>
+                <div class="w-full h-3.5 bg-white/30 rounded-full overflow-hidden">
+                  <div id="hero-progress-bar" class="h-full bg-amber-300 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-amber-100">
+                  <span id="hero-rank-badge">🏅 Peringkat: Pemula Semangat 🌱</span>
+                  <span id="hero-cert-badge">🏆 Sertifikat: 0 / 7 Terbuka</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kartu Aksi Utama -->
+            <div class="bg-white/15 backdrop-blur-sm border border-white/25 rounded-3xl p-4 sm:p-5 lg:w-72 shrink-0 text-center space-y-3">
+              <div id="hero-cta-icon" class="text-4xl sm:text-5xl animate-float">🌱</div>
+              <div>
+                <p id="hero-cta-kicker" class="text-[11px] uppercase tracking-wider font-black text-amber-200">Level Aktif Kamu</p>
+                <p id="hero-cta-title" class="text-lg font-black leading-tight mt-0.5">Level 1: Hijaiyah & Sapaan</p>
+              </div>
+              <a
+                id="hero-cta-btn"
+                href="level-1.html"
+                class="inline-flex items-center justify-center gap-2 w-full py-3.5 px-4 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-black text-sm border-b-4 border-amber-600 btn-3d shadow-lg"
+              >
+                <span>🚀 Buka Level 1</span>
+              </a>
+              <button
+                id="hero-final-cert-btn"
+                type="button"
+                onclick="LMS.openCertificate('final')"
+                class="hidden w-full py-2.5 px-4 rounded-2xl bg-white hover:bg-emerald-50 text-emerald-800 font-black text-xs border-b-4 border-emerald-200 btn-3d cursor-pointer"
+              >
+                👑 Cetak Sertifikat Akhir
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Strip Panduan 3 Langkah Lulus -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="bg-white rounded-2xl p-4 border-2 border-emerald-100 shadow-sm flex items-start gap-3">
+            <span class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 font-black text-lg flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h3 class="font-black text-slate-800 text-sm">Pelajari 4 Lapisan</h3>
+              <p class="text-xs font-semibold text-slate-500 mt-0.5">Cerita seru, peta pola harakat/kata, audio <code class="bg-slate-100 px-1 rounded">ar-SA</code>, & latihan bertingkat.</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border-2 border-amber-100 shadow-sm flex items-start gap-3">
+            <span class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 font-black text-lg flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h3 class="font-black text-slate-800 text-sm">Game & Kuis ≥ 75%</h3>
+              <p class="text-xs font-semibold text-slate-500 mt-0.5">Tuntaskan mini game tematik dan raih nilai kuis minimal <strong>75%</strong>.</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border-2 border-purple-100 shadow-sm flex items-start gap-3">
+            <span class="w-10 h-10 rounded-2xl bg-purple-100 text-purple-700 font-black text-lg flex items-center justify-center shrink-0">3</span>
+            <div>
+              <h3 class="font-black text-slate-800 text-sm">Raih 7 Sertifikat</h3>
+              <p class="text-xs font-semibold text-slate-500 mt-0.5">Dapat <strong>Sertifikat Level</strong> tiap lulus + <strong>Sertifikat Akhir</strong> saat tamat 6 level.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid Peta 6 Level -->
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-lg sm:text-xl font-black text-slate-800 flex items-center gap-2">
+              <span>🗺️</span>
+              <span>Peta Belajar 6 Level SD (Wajib Berurutan)</span>
+            </h3>
+            <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+              Ambang Lulus: 75% / Level
+            </span>
+          </div>
+
+          <div id="levels-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Diisi otomatis oleh JavaScript -->
+          </div>
+        </div>
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- TAB 2: RAPOR & PROGRES SISWA                                    -->
+      <!-- =============================================================== -->
+      <div id="view-progress" class="hidden space-y-5 animate-pop">
+        <div class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-sky-200 shadow-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-black mb-1">
+                📊 Rekap Hasil Belajar
+              </span>
+              <h2 class="text-xl sm:text-2xl font-black text-slate-800">
+                Rapor Santri: <span id="report-student-name" class="text-emerald-700">-</span>
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-500 font-semibold mt-0.5">
+                Rekap nilai tersimpan otomatis di perangkat ini untuk nama siswa aktif.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <div class="bg-emerald-50 border border-emerald-200 px-3.5 py-2 rounded-2xl text-center">
+                <span class="text-[10px] font-bold text-slate-500 block uppercase">Level Lulus</span>
+                <span id="report-passed-count" class="text-lg font-black text-emerald-700">0 / 6</span>
+              </div>
+              <div class="bg-amber-50 border border-amber-200 px-3.5 py-2 rounded-2xl text-center">
+                <span class="text-[10px] font-bold text-slate-500 block uppercase">Rata-Rata Kuis</span>
+                <span id="report-avg-quiz" class="text-lg font-black text-amber-600">0%</span>
+              </div>
+              <div class="bg-purple-50 border border-purple-200 px-3.5 py-2 rounded-2xl text-center">
+                <span class="text-[10px] font-bold text-slate-500 block uppercase">Sertifikat</span>
+                <span id="report-cert-count" class="text-lg font-black text-purple-700">0 / 7</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl border-2 border-slate-100">
+            <table class="w-full text-xs sm:text-sm text-left min-w-[640px]">
+              <thead class="bg-slate-100 text-slate-600 font-black uppercase text-[11px]">
+                <tr>
+                  <th class="py-3 px-4">Level & Jenjang</th>
+                  <th class="py-3 px-3 text-center">Materi</th>
+                  <th class="py-3 px-3 text-center">Mini Game</th>
+                  <th class="py-3 px-3 text-center">Nilai Kuis (≥75%)</th>
+                  <th class="py-3 px-3 text-center">Status</th>
+                  <th class="py-3 px-4 text-center">Sertifikat</th>
+                </tr>
+              </thead>
+              <tbody id="report-table-body" class="divide-y divide-slate-100 font-semibold">
+                <!-- Diisi otomatis -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Catatan Orang Tua & Guru + Pengaturan Data -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-amber-50 rounded-3xl p-5 border-2 border-amber-200 shadow-sm space-y-2">
+            <h3 class="font-black text-amber-900 text-base flex items-center gap-2">
+              <span>💡</span>
+              <span>Catatan untuk Orang Tua & Guru (Gresik)</span>
+            </h3>
+            <ul class="text-xs sm:text-sm text-amber-900/90 font-semibold space-y-1.5 list-disc pl-5 leading-relaxed">
+              <li>Seluruh progres disimpan di <strong>browser perangkat ini</strong> (tanpa server), jadi buka kembali dengan browser yang sama agar nilai tidak hilang.</li>
+              <li>Satu HP/tablet bisa dipakai beberapa siswa sekaligus cukup dengan menuliskan nama lengkap masing-masing saat masuk.</li>
+              <li>Jika tombol 🔊 <strong>Dengar</strong> belum bersuara Arab di perangkat tertentu, aktifkan paket bahasa <em>Arabic (Saudi Arabia)</em> di pengaturan Text-to-Speech perangkat.</li>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-3xl p-5 border-2 border-rose-200 shadow-sm flex flex-col justify-between gap-4">
+            <div>
+              <h3 class="font-black text-rose-700 text-base flex items-center gap-2">
+                <span>⚙️</span>
+                <span>Kelola Progres Profil Ini</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-500 font-semibold mt-1 leading-relaxed">
+                Ingin mengulang seluruh petualangan dari Level 1 untuk nama ini? Tindakan ini tidak memengaruhi profil siswa lain.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onclick="askResetProfile()"
+                class="px-4 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-black text-xs sm:text-sm border-2 border-rose-200 transition cursor-pointer"
+              >
+                🔄 Ulang Progres Siswa Ini
+              </button>
+              <button
+                type="button"
+                onclick="askLogout()"
+                class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-xs sm:text-sm border-2 border-slate-200 transition cursor-pointer"
+              >
+                🚪 Ganti Siswa
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- TAB 3: GALERI 7 SERTIFIKAT (1 AKHIR + 6 LEVEL)                  -->
+      <!-- =============================================================== -->
+      <div id="view-certificates" class="hidden space-y-6 animate-pop">
+        <!-- Kartu Utama Sertifikat Kelulusan Akhir -->
+        <div id="final-cert-card" class="rounded-3xl p-5 sm:p-8 border-4 shadow-xl transition">
+          <!-- Diisi otomatis -->
+        </div>
+
+        <!-- Galeri 6 Sertifikat Per Level -->
+        <div>
+          <h3 class="text-lg sm:text-xl font-black text-slate-800 flex items-center gap-2 mb-3">
+            <span>📜</span>
+            <span>Sertifikat Kelulusan Per Level (Level 1 – Level 6)</span>
+          </h3>
+          <div id="level-certs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Diisi otomatis -->
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Footer Sederhana -->
+    <footer class="mt-10 py-5 text-center text-xs text-slate-400 font-bold border-t border-emerald-100/80">
+      <p>Madrasah Bahasa Arab Anak SD (Edisi Gresik) • Dikembangkan oleh <span class="text-emerald-600">Ustad Ilmi</span></p>
+      <p class="mt-0.5 text-[11px]">Ambang Kelulusan 75% • 6 Level Berjenjang • 7 Sertifikat Penghargaan</p>
+    </footer>
+
+    <!-- Navigasi Bawah Khusus Mobile -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t-2 border-emerald-100 shadow-[0_-4px_15px_rgba(0,0,0,0.06)] px-2 py-1.5 flex items-center justify-around">
+      <button type="button" data-portal-nav="map" onclick="switchPortalTab('map')" class="portal-mobile-btn flex flex-col items-center justify-center py-1 px-3 rounded-xl flex-1 transition cursor-pointer">
+        <span class="text-xl leading-none">🗺️</span>
+        <span class="text-[11px] font-extrabold mt-1">Peta Level</span>
+      </button>
+      <button type="button" data-portal-nav="progress" onclick="switchPortalTab('progress')" class="portal-mobile-btn flex flex-col items-center justify-center py-1 px-3 rounded-xl flex-1 transition cursor-pointer">
+        <span class="text-xl leading-none">📊</span>
+        <span class="text-[11px] font-extrabold mt-1">Rapor</span>
+      </button>
+      <button type="button" data-portal-nav="certificates" onclick="switchPortalTab('certificates')" class="portal-mobile-btn flex flex-col items-center justify-center py-1 px-3 rounded-xl flex-1 transition cursor-pointer">
+        <span class="text-xl leading-none">🏆</span>
+        <span class="text-[11px] font-extrabold mt-1">Sertifikat</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Mesin Bersama LMS -->
+  <script src="shared.js"></script>
+
+  <!-- Logika Khusus Halaman Portal index.html -->
+  <script>
+    let currentPortalTab = "map";
+
+    function renderSavedProfilesOnLogin() {
+      const box = document.getElementById("saved-profiles-box");
+      const listEl = document.getElementById("saved-profiles-list");
+      if (!box || !listEl) return;
+
+      const profiles = LMS.getProfileList();
+      if (profiles.length === 0) {
+        box.classList.add("hidden");
+        return;
+      }
+
+      box.classList.remove("hidden");
+      listEl.innerHTML = profiles.slice(0, 6).map(function (p) {
+        return '<button type="button" data-fill-name="' + LMS.escapeAttr(p.studentName) + '" onclick="fillSavedProfile(this)" ' +
+          'class="px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-100 border border-emerald-200 text-xs font-extrabold text-emerald-800 flex items-center gap-1.5 transition cursor-pointer">' +
+          '<span>🧒 ' + LMS.escapeHtml(p.studentName) + '</span>' +
+          '<span class="px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[10px] font-black">Lv ' + p.unlockedLevel + '</span>' +
+          '</button>';
+      }).join("");
+    }
+
+    function fillSavedProfile(btn) {
+      LMS.playSound("click");
+      const name = btn.getAttribute("data-fill-name") || "";
+      const nameInput = document.getElementById("student-name");
+      const passInput = document.getElementById("student-password");
+      if (nameInput) nameInput.value = name;
+      if (passInput) passInput.focus();
+    }
+
+    function togglePasswordVisibility() {
+      const input = document.getElementById("student-password");
+      const btn = document.getElementById("toggle-password");
+      if (!input || !btn) return;
+      if (input.type === "password") {
+        input.type = "text";
+        btn.textContent = "🙈";
+      } else {
+        input.type = "password";
+        btn.textContent = "👁️";
+      }
+    }
+
+    function showLoginError(msg) {
+      const box = document.getElementById("login-error");
+      const text = document.getElementById("login-error-text");
+      if (box && text) {
+        text.textContent = msg;
+        box.classList.remove("hidden");
+        box.classList.remove("animate-shake");
+        void box.offsetWidth;
+        box.classList.add("animate-shake");
+      }
+      LMS.playSound("wrong");
+    }
+
+    function handleLoginSubmit(event) {
+      if (event) event.preventDefault();
+      const box = document.getElementById("login-error");
+      if (box) box.classList.add("hidden");
+
+      const nameVal = (document.getElementById("student-name").value || "").trim();
+      const passVal = (document.getElementById("student-password").value || "").trim();
+      const res = LMS.login(nameVal, passVal);
+
+      if (!res.ok) {
+        showLoginError(res.error);
+        return false;
+      }
+
+      LMS.playSound("win");
+      openPortal();
+      LMS.showToast(
+        res.isNew
+          ? "🎉 Ahlan wa Sahlan, " + res.profile.studentName + "! Petualangan dimulai!"
+          : "👋 Selamat datang kembali, " + res.profile.studentName + "!",
+        "success"
+      );
+      return false;
+    }
+
+    function openPortal() {
+      document.getElementById("login-screen").classList.add("hidden");
+      document.getElementById("portal-app").classList.remove("hidden");
+      refreshPortalAll();
+      // Cek parameter hash / query misalnya index.html#certificates
+      const hash = (window.location.hash || "").replace("#", "");
+      if (hash === "progress" || hash === "certificates" || hash === "map") {
+        switchPortalTab(hash, false);
+      } else {
+        switchPortalTab(currentPortalTab, false);
+      }
+    }
+
+    function askLogout() {
+      LMS.showConfirmModal({
+        icon: "👋",
+        title: "Ganti Siswa / Keluar?",
+        message: "Seluruh nilai, bintang, dan sertifikatmu tetap tersimpan aman untuk namamu di perangkat ini.",
+        confirmLabel: "Ya, Keluar",
+        confirmClass: "bg-rose-500 hover:bg-rose-600 border-rose-700",
+        onConfirm: function () {
+          const prevName = LMS.getActiveProfile() ? LMS.getActiveProfile().studentName : "";
+          LMS.logout();
+          document.getElementById("portal-app").classList.add("hidden");
+          document.getElementById("login-screen").classList.remove("hidden");
+          document.getElementById("student-name").value = prevName;
+          document.getElementById("student-password").value = "";
+          document.getElementById("login-error").classList.add("hidden");
+          renderSavedProfilesOnLogin();
+          LMS.showToast("👋 Ilal liqā'! Sampai jumpa lagi!", "info");
+        }
+      });
+    }
+
+    function askResetProfile() {
+      const profile = LMS.getActiveProfile();
+      if (!profile) return;
+      LMS.showConfirmModal({
+        icon: "⚠️",
+        title: "Ulang Progres dari Level 1?",
+        message: "Semua nilai, bintang, dan status kelulusan milik \"" + profile.studentName + "\" akan dikembalikan ke awal. Profil siswa lain tetap aman.",
+        confirmLabel: "Ya, Reset",
+        confirmClass: "bg-rose-600 hover:bg-rose-700 border-rose-800",
+        onConfirm: function () {
+          LMS.resetActiveProfile();
+          refreshPortalAll();
+          switchPortalTab("map", false);
+          LMS.showToast("🔄 Progres telah direset. Ayo mulai semangat baru dari Level 1!", "info");
+        }
+      });
+    }
+
+    function switchPortalTab(tabName, withSound) {
+      if (withSound !== false) LMS.playSound("click");
+      currentPortalTab = tabName;
+
+      ["map", "progress", "certificates"].forEach(function (v) {
+        const el = document.getElementById("view-" + v);
+        if (el) el.classList.toggle("hidden", v !== tabName);
+      });
+
+      document.querySelectorAll(".portal-nav-btn").forEach(function (btn) {
+        const active = btn.getAttribute("data-portal-nav") === tabName;
+        btn.className = active
+          ? "portal-nav-btn px-4 py-2 rounded-xl font-extrabold text-sm transition cursor-pointer bg-emerald-500 text-white shadow-sm"
+          : "portal-nav-btn px-4 py-2 rounded-xl font-extrabold text-sm transition cursor-pointer text-slate-600 hover:bg-white hover:text-emerald-700";
+      });
+
+      document.querySelectorAll(".portal-mobile-btn").forEach(function (btn) {
+        const active = btn.getAttribute("data-portal-nav") === tabName;
+        btn.className = active
+          ? "portal-mobile-btn flex flex-col items-center justify-center py-1 px-3 rounded-xl flex-1 transition cursor-pointer bg-emerald-50 text-emerald-700"
+          : "portal-mobile-btn flex flex-col items-center justify-center py-1 px-3 rounded-xl flex-1 transition cursor-pointer text-slate-500";
+      });
+
+      if (tabName === "map" || tabName === "progress" || tabName === "certificates") {
+        refreshPortalAll();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function notifyLockedLevel(levelId) {
+      LMS.playSound("lock");
+      const prev = levelId - 1;
+      LMS.showToast(
+        "🔒 Level " + levelId + " terkunci! Luluskan Level " + prev + " (Materi + Game + Kuis ≥ " + LMS.CONFIG.PASS_THRESHOLD + "%) dulu ya!",
+        "lock"
+      );
+    }
+
+    function refreshPortalAll() {
+      const profile = LMS.getActiveProfile();
+      if (!profile) return;
+      const summary = LMS.getStatsSummary(profile);
+
+      // Header & Hero
+      document.getElementById("header-stars").textContent = summary.totalStars;
+      document.getElementById("nav-cert-count").textContent = "(" + summary.certsCount + "/7)";
+      document.getElementById("welcome-student-name").textContent = profile.studentName;
+      document.getElementById("hero-progress-label").textContent = "Progres Kelulusan: " + summary.passedCount + " / 6 Level (" + summary.overallPercent + "% langkah)";
+      document.getElementById("hero-progress-pct").textContent = Math.round((summary.passedCount / 6) * 100) + "% Lulus";
+      document.getElementById("hero-progress-bar").style.width = Math.round((summary.passedCount / 6) * 100) + "%";
+      document.getElementById("hero-rank-badge").textContent = "🏅 Peringkat: " + LMS.getRank(profile);
+      document.getElementById("hero-cert-badge").textContent = "🏆 Sertifikat: " + summary.certsCount + " / 7 Terbuka";
+
+      // Hero CTA
+      const nextMeta = LMS.getLevelMeta(summary.nextLevelId);
+      const ctaBtn = document.getElementById("hero-cta-btn");
+      const finalBtn = document.getElementById("hero-final-cert-btn");
+      if (summary.allPassed) {
+        document.getElementById("hero-cta-icon").textContent = "👑";
+        document.getElementById("hero-cta-kicker").textContent = "MasyaAllah, Tamat!";
+        document.getElementById("hero-cta-title").textContent = "Semua 6 Level Lulus!";
+        ctaBtn.href = "level-6.html";
+        ctaBtn.innerHTML = "<span>📖 Ulas Level 6</span>";
+        finalBtn.classList.remove("hidden");
+      } else {
+        document.getElementById("hero-cta-icon").textContent = nextMeta.icon;
+        document.getElementById("hero-cta-kicker").textContent = "Level Aktif Kamu";
+        document.getElementById("hero-cta-title").textContent = "Level " + nextMeta.id + ": " + nextMeta.title;
+        ctaBtn.href = nextMeta.file;
+        ctaBtn.innerHTML = "<span>🚀 Lanjutkan Level " + nextMeta.id + "</span>";
+        finalBtn.classList.add("hidden");
+      }
+
+      renderLevelsGrid(profile);
+      renderReportTab(profile, summary);
+      renderCertificatesTab(profile, summary);
+    }
+
+    function renderLevelsGrid(profile) {
+      const grid = document.getElementById("levels-grid");
+      if (!grid) return;
+
+      grid.innerHTML = LMS.LEVELS_META.map(function (meta) {
+        const theme = LMS.getTheme(meta.color);
+        const lv = profile.levels[meta.id] || {};
+        const unlocked = LMS.isLevelUnlocked(meta.id, profile);
+        const isPassed = Boolean(lv.passed);
+        const isActive = unlocked && !isPassed;
+
+        const cardBorder = isPassed
+          ? "border-emerald-300 bg-white shadow-sm hover:shadow-md"
+          : isActive
+            ? theme.activeBorder + " bg-white shadow-lg animate-pulse-soft"
+            : "border-slate-200 level-card-locked shadow-sm";
+
+        const statusBadge = isPassed
+          ? '<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-black">✅ Lulus</span>'
+          : isActive
+            ? '<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-black">🔓 Aktif</span>'
+            : '<span class="px-2.5 py-1 rounded-full bg-slate-200 text-slate-600 text-[11px] font-black">🔒 Terkunci</span>';
+
+        const chipHtml = meta.topics.map(function (t) {
+          return '<span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold ' + (unlocked ? "bg-slate-100 text-slate-600" : "bg-slate-200/70 text-slate-400") + '">' + LMS.escapeHtml(t) + '</span>';
+        }).join("");
+
+        const miniChecklist = unlocked
+          ? '<div class="grid grid-cols-3 gap-1.5 mt-3 text-[10px] font-black text-center">' +
+              '<div class="py-1 rounded-lg ' + (lv.lessonsDone ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-500") + '">' + (lv.lessonsDone ? "✅" : "📖") + ' Materi</div>' +
+              '<div class="py-1 rounded-lg ' + (lv.gameDone ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-500") + '">' + (lv.gameDone ? "✅" : "🎮") + ' Game</div>' +
+              '<div class="py-1 rounded-lg ' + ((lv.quizBest || 0) >= LMS.CONFIG.PASS_THRESHOLD ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-500") + '">' + ((lv.quizBest || 0) >= LMS.CONFIG.PASS_THRESHOLD ? "✅" : "🎯") + ' ' + (lv.quizBest || 0) + '%</div>' +
+            '</div>'
+          : '<div class="mt-3 p-2.5 rounded-xl bg-slate-200/70 text-slate-500 text-[11px] font-bold flex items-center gap-2">' +
+              '<span>🔒</span><span>Luluskan <strong>Level ' + (meta.id - 1) + '</strong> (≥ ' + LMS.CONFIG.PASS_THRESHOLD + '%) untuk membuka.</span>' +
+            '</div>';
+
+        let footerBtns = "";
+        if (isPassed) {
+          footerBtns =
+            '<div class="flex items-center gap-2">' +
+              '<a href="' + meta.file + '" class="flex-1 text-center py-2.5 px-3 rounded-2xl text-white font-black text-xs border-b-4 btn-3d ' + theme.btn + '">📖 Buka Ulang</a>' +
+              '<button type="button" onclick="LMS.openCertificate(\'level\', ' + meta.id + ')" class="py-2.5 px-3 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-800 font-black text-xs border-b-4 border-amber-300 btn-3d cursor-pointer">🏆 Sertifikat</button>' +
+            '</div>';
+        } else if (isActive) {
+          footerBtns =
+            '<a href="' + meta.file + '" class="block text-center w-full py-3 px-4 rounded-2xl text-white font-black text-sm border-b-4 btn-3d shadow-md ' + theme.btn + '">🚀 Mulai Level ' + meta.id + '</a>';
+        } else {
+          footerBtns =
+            '<button type="button" onclick="notifyLockedLevel(' + meta.id + ')" class="w-full py-2.5 px-4 rounded-2xl bg-slate-300 hover:bg-slate-400/70 text-slate-600 font-black text-xs border-b-4 border-slate-400 cursor-pointer">🔒 Belum Terbuka</button>';
+        }
+
+        return [
+          '<div class="rounded-3xl p-5 border-2 transition flex flex-col justify-between ' + cardBorder + '">',
+          '  <div>',
+          '    <div class="flex items-center justify-between gap-2 mb-3">',
+          '      <div class="flex items-center gap-2">',
+          '        <span class="text-3xl ' + (unlocked ? "" : "grayscale opacity-60") + '">' + meta.icon + '</span>',
+          '        <span class="px-2.5 py-1 rounded-xl text-[11px] font-black ' + (unlocked ? theme.badge : "bg-slate-200 text-slate-500") + '">Level ' + meta.id + ' • ' + LMS.escapeHtml(meta.grade) + '</span>',
+          '      </div>',
+                 statusBadge,
+          '    </div>',
+          '    <p class="font-arabic-tight text-xl font-bold ' + (unlocked ? "text-slate-700" : "text-slate-400") + ' mb-0.5" dir="rtl">' + meta.arabicTitle + '</p>',
+          '    <h4 class="text-base sm:text-lg font-black ' + (unlocked ? "text-slate-800" : "text-slate-500") + ' leading-snug">' + LMS.escapeHtml(meta.title) + '</h4>',
+          '    <p class="text-xs ' + (unlocked ? "text-slate-500" : "text-slate-400") + ' font-semibold mt-1.5 leading-relaxed">' + LMS.escapeHtml(meta.description) + '</p>',
+          '    <p class="text-[11px] ' + (unlocked ? "text-emerald-700 bg-emerald-50/80 border-emerald-100" : "text-slate-400 bg-slate-100 border-slate-200") + ' border rounded-xl px-2.5 py-1.5 mt-2.5 font-bold">📍 ' + LMS.escapeHtml(meta.gresikContext) + '</p>',
+          '    <div class="flex flex-wrap gap-1 mt-2.5">' + chipHtml + '</div>',
+               miniChecklist,
+          '  </div>',
+          '  <div class="mt-4 pt-3 border-t border-slate-100">' + footerBtns + '</div>',
+          '</div>'
+        ].join("\n");
+      }).join("");
+    }
+
+    function renderReportTab(profile, summary) {
+      document.getElementById("report-student-name").textContent = profile.studentName;
+      document.getElementById("report-passed-count").textContent = summary.passedCount + " / 6";
+      document.getElementById("report-avg-quiz").textContent = summary.avgQuiz + "%";
+      document.getElementById("report-cert-count").textContent = summary.certsCount + " / 7";
+
+      const tbody = document.getElementById("report-table-body");
+      if (!tbody) return;
+
+      tbody.innerHTML = LMS.LEVELS_META.map(function (meta) {
+        const lv = profile.levels[meta.id] || {};
+        const unlocked = LMS.isLevelUnlocked(meta.id, profile);
+        const pred = LMS.getPredicate(lv.quizBest || 0);
+        const quizBadge = (lv.quizBest || 0) >= LMS.CONFIG.PASS_THRESHOLD
+          ? "bg-emerald-100 text-emerald-700"
+          : (lv.quizAttempts || 0) > 0
+            ? "bg-amber-100 text-amber-800"
+            : "bg-slate-100 text-slate-400";
+
+        const statusHtml = lv.passed
+          ? '<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-black">✅ Lulus</span>'
+          : unlocked
+            ? '<span class="px-2.5 py-1 rounded-full bg-sky-100 text-sky-700 text-[11px] font-black">📖 Berjalan</span>'
+            : '<span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 text-[11px] font-black">🔒 Terkunci</span>';
+
+        const certHtml = lv.passed
+          ? '<button type="button" onclick="LMS.openCertificate(\'level\', ' + meta.id + ')" class="px-3 py-1 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 font-black text-[11px] cursor-pointer">🏆 Lihat</button>'
+          : '<span class="text-slate-300 font-bold text-xs">—</span>';
+
+        return [
+          '<tr class="hover:bg-slate-50/80">',
+          '  <td class="py-3 px-4">',
+          '    <div class="font-black text-slate-800">' + meta.icon + ' Level ' + meta.id + ' — ' + LMS.escapeHtml(meta.title) + '</div>',
+          '    <div class="text-[11px] text-slate-400 font-bold">' + LMS.escapeHtml(meta.grade) + '</div>',
+          '  </td>',
+          '  <td class="py-3 px-3 text-center">' + (lv.lessonsDone ? '<span class="text-emerald-600 font-black">✅ Selesai</span>' : '<span class="text-slate-400">Belum</span>') + '</td>',
+          '  <td class="py-3 px-3 text-center">' + (lv.gameDone ? '<span class="text-emerald-600 font-black">✅ (' + (lv.gameBest || 0) + ')</span>' : '<span class="text-slate-400">' + (lv.gameBest || 0) + '</span>') + '</td>',
+          '  <td class="py-3 px-3 text-center"><span class="px-2.5 py-1 rounded-xl font-black text-xs ' + quizBadge + '">' + (lv.quizBest || 0) + '%</span><span class="block text-[10px] text-slate-400 mt-0.5">' + (lv.quizAttempts || 0) + 'x coba</span></td>',
+          '  <td class="py-3 px-3 text-center">' + statusHtml + '<span class="block text-[10px] text-slate-400 mt-0.5">' + (lv.passed ? LMS.escapeHtml(pred.short) : "-") + '</span></td>',
+          '  <td class="py-3 px-4 text-center">' + certHtml + '</td>',
+          '</tr>'
+        ].join("\n");
+      }).join("");
+    }
+
+    function renderCertificatesTab(profile, summary) {
+      const finalCard = document.getElementById("final-cert-card");
+      if (finalCard) {
+        if (summary.allPassed) {
+          finalCard.className = "rounded-3xl p-6 sm:p-8 border-4 border-amber-400 cert-final-bg shadow-xl text-center sm:text-left";
+          finalCard.innerHTML = [
+            '<div class="flex flex-col sm:flex-row items-center justify-between gap-5">',
+            '  <div class="flex flex-col sm:flex-row items-center gap-4">',
+            '    <div class="text-6xl animate-float">👑</div>',
+            '    <div>',
+            '      <span class="inline-block px-3 py-1 rounded-full bg-amber-200 text-amber-900 text-xs font-black mb-1">🎉 SERTIFIKAT KE-7 TERBUKA!</span>',
+            '      <h3 class="text-2xl sm:text-3xl font-black text-slate-800">Sertifikat Kelulusan Akhir</h3>',
+            '      <p class="text-xs sm:text-sm font-bold text-slate-600 mt-1">Selamat <strong>' + LMS.escapeHtml(profile.studentName) + '</strong>! Rata-rata nilai: <strong>' + summary.avgQuiz + '%</strong> • Kode: <strong>' + LMS.escapeHtml(profile.finalCertCode || "-") + '</strong></p>',
+            '    </div>',
+            '  </div>',
+            '  <button type="button" onclick="LMS.openCertificate(\'final\')" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-black text-sm sm:text-base border-b-4 border-amber-700 btn-3d shadow-lg cursor-pointer shrink-0">🖨️ Lihat &amp; Cetak PDF</button>',
+            '</div>'
+          ].join("\n");
+        } else {
+          const pct = Math.round((summary.passedCount / 6) * 100);
+          finalCard.className = "rounded-3xl p-6 sm:p-8 border-4 border-dashed border-slate-300 bg-slate-50 shadow-sm";
+          finalCard.innerHTML = [
+            '<div class="flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">',
+            '  <div class="flex flex-col sm:flex-row items-center gap-4">',
+            '    <div class="text-6xl opacity-60">🔒</div>',
+            '    <div>',
+            '      <span class="inline-block px-3 py-1 rounded-full bg-slate-200 text-slate-600 text-xs font-black mb-1">Sertifikat Utama (Ke-7)</span>',
+            '      <h3 class="text-xl sm:text-2xl font-black text-slate-700">Sertifikat Kelulusan Akhir (6 Level)</h3>',
+            '      <p class="text-xs sm:text-sm font-semibold text-slate-500 mt-1">Terbuka otomatis setelah seluruh <strong>6 Level</strong> dinyatakan lulus (saat ini: <strong>' + summary.passedCount + ' / 6 Level</strong>).</p>',
+            '      <div class="w-full max-w-xs h-3 bg-slate-200 rounded-full overflow-hidden mt-2.5 mx-auto sm:mx-0">',
+            '        <div class="h-full bg-emerald-500 rounded-full transition-all" style="width:' + pct + '%"></div>',
+            '      </div>',
+            '    </div>',
+            '  </div>',
+            '  <span class="px-5 py-3 rounded-2xl bg-slate-200 text-slate-500 font-black text-xs sm:text-sm shrink-0">Tersisa ' + (6 - summary.passedCount) + ' Level Lagi</span>',
+            '</div>'
+          ].join("\n");
+        }
+      }
+
+      const grid = document.getElementById("level-certs-grid");
+      if (!grid) return;
+      grid.innerHTML = LMS.LEVELS_META.map(function (meta) {
+        const theme = LMS.getTheme(meta.color);
+        const lv = profile.levels[meta.id] || {};
+        if (lv.passed) {
+          const pred = LMS.getPredicate(lv.quizBest || 0);
+          return [
+            '<div class="bg-white rounded-3xl p-5 border-2 ' + theme.certBorder + ' shadow-md flex flex-col justify-between gap-4 cert-pattern-bg">',
+            '  <div>',
+            '    <div class="flex items-center justify-between mb-2">',
+            '      <span class="px-2.5 py-1 rounded-full text-[11px] font-black ' + theme.badge + '">Sertifikat #' + meta.id + '</span>',
+            '      <span class="text-xs font-black text-emerald-700">✅ Terbit</span>',
+            '    </div>',
+            '    <p class="font-arabic-tight text-xl font-bold ' + theme.certAccent + '" dir="rtl">شَهَادَةُ التَّقْدِيْرِ</p>',
+            '    <h4 class="text-base font-black text-slate-800 mt-0.5">Level ' + meta.id + ': ' + LMS.escapeHtml(meta.title) + '</h4>',
+            '    <p class="text-xs font-bold text-slate-500 mt-1">Nilai: <span class="' + theme.certAccent + ' font-black">' + lv.quizBest + '%</span> • ' + LMS.escapeHtml(pred.short) + ' ' + pred.emoji + '</p>',
+            '    <p class="text-[11px] font-bold text-slate-400 mt-0.5">Kode: ' + LMS.escapeHtml(lv.certCode || "-") + ' • ' + LMS.escapeHtml(LMS.formatIndoDate(lv.passedAt)) + '</p>',
+            '  </div>',
+            '  <button type="button" onclick="LMS.openCertificate(\'level\', ' + meta.id + ')" class="w-full py-2.5 px-4 rounded-2xl text-white font-black text-xs border-b-4 btn-3d cursor-pointer ' + theme.btn + '">🖨️ Lihat &amp; Cetak PDF</button>',
+            '</div>'
+          ].join("\n");
+        }
+        return [
+          '<div class="rounded-3xl p-5 border-2 border-dashed border-slate-300 bg-slate-50/80 flex flex-col justify-between gap-3">',
+          '  <div>',
+          '    <div class="flex items-center justify-between mb-2">',
+          '      <span class="px-2.5 py-1 rounded-full text-[11px] font-black bg-slate-200 text-slate-500">Sertifikat #' + meta.id + '</span>',
+          '      <span class="text-sm">🔒</span>',
+          '    </div>',
+          '    <h4 class="text-base font-black text-slate-500">Level ' + meta.id + ': ' + LMS.escapeHtml(meta.title) + '</h4>',
+          '    <p class="text-xs font-semibold text-slate-400 mt-1">Syarat: Materi + Mini Game + Kuis minimal ' + LMS.CONFIG.PASS_THRESHOLD + '%.</p>',
+          '  </div>',
+          '  <span class="text-center py-2 px-3 rounded-xl bg-slate-200/70 text-slate-500 font-extrabold text-[11px]">Belum Terbit</span>',
+          '</div>'
+        ].join("\n");
+      }).join("");
+    }
+
+    // Inisialisasi
+    window.addEventListener("DOMContentLoaded", function () {
+      if (LMS.isLoggedIn()) {
+        openPortal();
+      } else {
+        document.getElementById("login-screen").classList.remove("hidden");
+        document.getElementById("portal-app").classList.add("hidden");
+        renderSavedProfilesOnLogin();
+      }
+    });
+  </script>
+</body>
+</html>
