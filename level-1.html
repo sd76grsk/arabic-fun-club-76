@@ -23,7 +23,7 @@
           <div class="flex items-center gap-1.5">
             <span class="px-2 py-0.5 rounded-lg text-[10px] sm:text-xs font-black border bg-emerald-100 text-emerald-800 border-emerald-200">Level 1 • Kelas 1 SD</span>
           </div>
-          <p class="text-xs sm:text-sm font-black text-slate-800 truncate">🌱 Hijaiyah, Bunyi &amp; Sapaan</p>
+          <p class="text-xs sm:text-sm font-black text-slate-800 truncate">🌱 Hijaiyah, Bunyi & Sapaan</p>
         </div>
       </div>
 
@@ -56,9 +56,9 @@
             <span>•</span>
             <span>Edisi SD Gresik</span>
           </div>
-          <h1 class="text-2xl sm:text-3xl font-black leading-tight">Hijaiyah, Bunyi &amp; Sapaan</h1>
+          <h1 class="text-2xl sm:text-3xl font-black leading-tight">Hijaiyah, Bunyi & Sapaan</h1>
           <p class="font-arabic-tight text-2xl sm:text-3xl font-bold text-amber-100" dir="rtl">الْحُرُوْفُ وَالتَّحِيَّةُ</p>
-          <p class="text-xs sm:text-sm text-white/95 font-semibold leading-relaxed">Mengenal 28 huruf Hijaiyah, harakat, bedanya bunyi pendek &amp; panjang (mad), salam &amp; perkenalan santun, angka 1–10, dan warna dasar.</p>
+          <p class="text-xs sm:text-sm text-white/95 font-semibold leading-relaxed">Mengenal harakat, bedanya bunyi pendek & panjang (mad), salam & perkenalan santun, angka 1–10, dan warna dasar.</p>
           <p class="text-[11px] sm:text-xs text-white/90 font-bold bg-black/15 inline-block px-3 py-1.5 rounded-xl">
             📍 Konteks Gresik: Menyapa Pak/Bu Guru di madrasah, ustadz TPQ, dan teman di halaman sekolah.
           </p>
@@ -88,62 +88,26 @@
         <div class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-slate-200 shadow-sm space-y-5">
           <div>
             <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-black mb-1">Bab 1 • Lab Harakat &amp; Mad</span>
-            <h2 class="text-xl sm:text-2xl font-black text-slate-800">28 Huruf Hijaiyah Berharakat &amp; Bunyi Panjang (Mad)</h2>
-            <p class="text-xs sm:text-sm text-slate-500 font-semibold mt-1">Pilih huruf di bawah lalu klik tanda harakatnya untuk membandingkan bunyi pendek (1 ketukan) dan bunyi panjang / Mad (2 ketukan). Audio otomatis dikunci ke suara Arab asli agar anak tidak meniru lafal Indonesia.</p>
-          </div>
-
-          <!-- STATUS SUARA ARAB -->
-          <div id="l1-voice-banner" class="p-3.5 sm:p-4 rounded-2xl border-2 bg-amber-50 border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="space-y-0.5">
-              <p id="l1-voice-status" class="text-xs sm:text-sm font-black text-amber-900">🔎 Memeriksa suara Bahasa Arab di perangkat...</p>
-              <p id="l1-voice-hint" class="text-[11px] sm:text-xs font-semibold text-slate-600">Untuk hasil suara Arab terbaik di laptop/PC Windows, gunakan Microsoft Edge atau pasang paket suara Arabic (Saudi Arabia).</p>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button type="button" id="l1-voice-refresh" onclick="refreshArabicVoices(true)" class="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 border-2 border-slate-200 text-slate-700 font-black text-xs btn-3d cursor-pointer">
-                🔄 Cek Ulang
-              </button>
-              <button type="button" id="l1-voice-test" onclick="LMS.speakArabic('السَّلَامُ عَلَيْكُمْ')" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 border-b-2 border-emerald-700 text-white font-black text-xs btn-3d cursor-pointer">
-                🔊 Uji Suara
-              </button>
-            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-800">Huruf Hijaiyah Berharakat &amp; Bunyi Panjang (Mad)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 font-semibold mt-1">Pilih huruf di bawah lalu klik tanda harakatnya untuk membandingkan bunyi pendek (1 ketukan) dan bunyi panjang / Mad (2 ketukan).</p>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <div class="p-4 sm:p-5 rounded-3xl bg-emerald-50 border-2 border-emerald-200 space-y-4">
-              <p class="text-xs font-black uppercase tracking-wide text-emerald-800">1. Pilih Huruf Hijaiyah (28 Huruf):</p>
-              <div id="l1-letter-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2" dir="rtl"></div>
+              <p class="text-xs font-black uppercase tracking-wide text-emerald-800">1. Pilih Huruf Hijaiyah:</p>
+              <div id="l1-letter-grid" class="grid grid-cols-5 sm:grid-cols-7 gap-2"></div>
               <p class="text-xs font-black uppercase tracking-wide text-emerald-800 pt-1">2. Pilih Harakat / Mad:</p>
               <div id="l1-harakat-btns" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
             </div>
 
             <div class="p-5 sm:p-6 rounded-3xl bg-white border-2 border-emerald-300 shadow-inner flex flex-col items-center justify-center text-center space-y-3">
-              <span id="l1-mode-badge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-black">Fathah • Pendek (1 ketukan)</span>
-              <div id="l1-big-char" class="font-arabic text-7xl sm:text-8xl font-bold text-emerald-700 py-1" dir="rtl">بَ</div>
+              <span id="l1-mode-badge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-black">Fathah (Bunyi Pendek: a)</span>
+              <div id="l1-big-char" class="font-arabic text-7xl sm:text-8xl font-bold text-emerald-700 py-2" dir="rtl">بَ</div>
               <p id="l1-latin" class="text-2xl font-black text-slate-800">Ba</p>
-              <p id="l1-makhraj" class="text-xs font-extrabold text-teal-700 bg-teal-50 border border-teal-200 px-3 py-1 rounded-xl">Huruf Ba (بَاءٌ) • Kedua bibir dirapatkan lembut</p>
-              <p id="l1-tip" class="text-xs sm:text-sm text-slate-500 font-semibold max-w-sm">Garis miring di atas huruf. Dibaca pendek 1 ketukan.</p>
-
-              <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
-                <button type="button" id="l1-speak-btn" class="px-4 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-xs sm:text-sm border-b-4 border-emerald-700 btn-3d cursor-pointer">
-                  🔊 Bunyi Huruf
-                </button>
-                <button type="button" id="l1-name-btn" class="px-4 py-2.5 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-black text-xs sm:text-sm border-b-4 border-sky-700 btn-3d cursor-pointer">
-                  🏷️ Nama Huruf
-                </button>
-              </div>
-
-              <!-- CONTOH KATA NYATA (LEBIH AKURAT UNTUK TTS & PEMAHAMAN ANAK) -->
-              <div id="l1-word-box" class="w-full max-w-sm mt-1 p-3.5 rounded-2xl bg-slate-50 border-2 border-slate-200 flex items-center justify-between gap-3 text-left">
-                <div class="min-w-0">
-                  <span class="text-[10px] font-black uppercase text-slate-500 block">Contoh Kata Arab (disarankan untuk TTS)</span>
-                  <p id="l1-word-ar" class="font-arabic text-2xl sm:text-3xl font-bold text-slate-900 leading-tight" dir="rtl">بَقَرَةٌ</p>
-                  <p id="l1-word-desc" class="text-xs font-bold text-emerald-700 truncate">Baqaratun — Sapi betina</p>
-                </div>
-                <button type="button" id="l1-word-btn" class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-black text-xs border-b-2 border-amber-600 btn-3d cursor-pointer shrink-0">
-                  🔊 Kata
-                </button>
-              </div>
-              <p class="text-[10px] sm:text-[11px] font-semibold text-slate-400 max-w-sm">Catatan Guru: Untuk latihan makhraj &amp; tajwid huruf tunggal, selalu dampingi dengan suara guru/ustadz atau rekaman qari asli.</p>
+              <p id="l1-tip" class="text-xs sm:text-sm text-slate-500 font-semibold max-w-sm">Fathah adalah garis di atas huruf. Dibaca pendek 1 ketukan dengan mulut terbuka.</p>
+              <button type="button" id="l1-speak-btn" class="px-5 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-sm border-b-4 border-emerald-700 btn-3d cursor-pointer">
+                🔊 Dengarkan Bunyi
+              </button>
             </div>
           </div>
 
@@ -220,6 +184,7 @@
           </div>
         </div>
       </section>
+    
 
       <!-- MINI GAME PANEL -->
       <section id="panel-game" class="tab-panel hidden animate-pop">
@@ -227,7 +192,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div>
               <span class="inline-block px-3 py-1 rounded-full text-xs font-black border bg-emerald-100 text-emerald-800 border-emerald-200 mb-1">🎮 Mini Game Level 1</span>
-              <h2 class="text-xl sm:text-2xl font-black text-slate-800">Tebak Bunyi &amp; Sapaan</h2>
+              <h2 class="text-xl sm:text-2xl font-black text-slate-800">Tebak Bunyi & Sapaan</h2>
               <p class="text-xs sm:text-sm text-slate-500 font-semibold mt-0.5">Selesaikan 8 ronde tantangan seru untuk mencentang syarat Mini Game (+20 ⭐)!</p>
             </div>
             <div class="flex items-center gap-2">
@@ -303,11 +268,6 @@
       const NEXT_FILE = "level-2.html";
       const TAB_ACTIVE_CLASS = "bg-emerald-500 text-white border-emerald-700 shadow-md";
 
-      // Opsional: Ubah ke true jika Anda sudah menempatkan rekaman MP3 asli guru/qari di folder audio/level-1/
-      // Contoh nama file: audio/level-1/ba-fathah.mp3, ba-kasrah.mp3, ba-name.mp3, dll.
-      const USE_LOCAL_MP3 = false;
-      const LOCAL_MP3_BASE = "audio/level-1/";
-
       // Fallback adapter hanya aktif jika file dibuka tanpa shared.js
       if (!window.LMS) {
         const mockProfile = {
@@ -332,8 +292,16 @@
           playSound: function () {},
           launchConfetti: function () {},
           showToast: function (msg) { console.log("[Toast]", msg); },
-          speakArabic: function () {},
-          speakFromButton: function () {},
+          speakArabic: function (txt) {
+            if ("speechSynthesis" in window) {
+              window.speechSynthesis.cancel();
+              const u = new SpeechSynthesisUtterance(txt);
+              u.lang = "ar-SA";
+              u.rate = 0.85;
+              window.speechSynthesis.speak(u);
+            }
+          },
+          speakFromButton: function (btn) { window.LMS.speakArabic(btn.getAttribute("data-speak") || ""); },
           markLessonDone: function (id) { mockProfile.levels[id].lessonsDone = true; mockProfile.stars += 25; return { firstTime: true, graduation: { justPassed: false, passed: false, missing: [] } }; },
           recordGameResult: function (id, score) { mockProfile.levels[id].gameDone = true; mockProfile.levels[id].gameBest = Math.max(mockProfile.levels[id].gameBest, score); mockProfile.stars += 20; return { firstDone: true, graduation: { justPassed: false, passed: false, missing: [] } }; },
           recordQuizResult: function (id, c, t) {
@@ -353,254 +321,12 @@
 
       if (!LMS.guardLevelAccess(LEVEL_ID)) return;
 
-      /* ==================== MESIN PELAFALAN ARAB KETAT (ANTI-LOGAT INDONESIA) ==================== */
-      let selectedArVoice = null;
-      let voicesReady = false;
-      let noArVoiceWarned = false;
-      let activeAudioEl = null;
-
-      function normalizeForArabicTTS(input) {
-        let s = String(input || "").trim();
-        if (!s) return "";
-        // Ubah pemisah ganda ("—", "/", "|") menjadi jeda koma Arab
-        s = s.replace(/\s*[—\/|]\s*/g, "، ");
-        // Hapus tatweel (ـ) bila ada
-        s = s.replace(/\u0640/g, "");
-        // Normalisasi Lafdzul Jalalah لِلّٰهِ -> لِلَّهِ agar dibaca akurat oleh TTS standar
-        s = s.replace(/لِل\u0651\u0670هِ/g, "لِلَّهِ");
-        // Hapus sukun eksplisit KHUSUS pada huruf mad (kasrah + يْ / dhommah + وْ)
-        // Huruf lin seperti خَيْر / كَيْفَ / عَلَيْكُمْ (fathah + يْ) tetap dipertahankan sukunnya!
-        s = s.replace(/([\u0650])ي\u0652/g, "$1ي");
-        s = s.replace(/([\u064F])و\u0652/g, "$1و");
-        // Hapus fathah di atas alif washal pada "اَلْ"
-        s = s.replace(/(^|[\s،])ا\u064Eل/g, "$1ال");
-        return s.trim();
-      }
-
-      function pickBestArabicVoice(voices) {
-        const arVoices = (voices || []).filter(function (v) {
-          return v && v.lang && /^ar(-|_|$)/i.test(v.lang);
-        });
-        if (arVoices.length === 0) return null;
-
-        function scoreVoice(v) {
-          const name = String(v.name || "").toLowerCase();
-          const lang = String(v.lang || "").toLowerCase();
-          let score = 0;
-          if (lang === "ar-sa") score += 40;
-          else if (lang === "ar-eg") score += 25;
-          else if (lang.startsWith("ar")) score += 15;
-          if (name.includes("online") || name.includes("natural")) score += 35;
-          if (name.includes("hamed") || name.includes("zariyah")) score += 25;
-          if (name.includes("google") && (lang.startsWith("ar") || name.includes("العربية"))) score += 20;
-          if (name.includes("maged") || name.includes("tarik") || name.includes("laila") || name.includes("zeina") || name.includes("salma") || name.includes("shakir")) score += 18;
-          return score;
-        }
-
-        arVoices.sort(function (a, b) { return scoreVoice(b) - scoreVoice(a); });
-        return arVoices[0];
-      }
-
-      function updateVoiceBanner() {
-        const banner = document.getElementById("l1-voice-banner");
-        const statusEl = document.getElementById("l1-voice-status");
-        const hintEl = document.getElementById("l1-voice-hint");
-        if (!banner || !statusEl || !hintEl) return;
-
-        if (!("speechSynthesis" in window)) {
-          banner.className = "p-3.5 sm:p-4 rounded-2xl border-2 bg-rose-50 border-rose-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
-          statusEl.className = "text-xs sm:text-sm font-black text-rose-900";
-          statusEl.textContent = "⚠️ Browser ini tidak mendukung fitur suara otomatis.";
-          hintEl.textContent = "Gunakan panduan harakat, makhraj, dan bimbingan guru/ustadz. Disarankan membuka melalui Chrome/Edge terbaru.";
-          return;
-        }
-
-        if (selectedArVoice) {
-          banner.className = "p-3.5 sm:p-4 rounded-2xl border-2 bg-emerald-50 border-emerald-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
-          statusEl.className = "text-xs sm:text-sm font-black text-emerald-900";
-          statusEl.textContent = "✅ Suara Arab Aktif: " + selectedArVoice.name + " (" + selectedArVoice.lang + ")";
-          hintEl.textContent = "Audio dikunci ke suara Arab asli. Gunakan tombol 'Kata' pada Bab 1 agar TTS terdengar paling jernih & natural.";
-        } else if (voicesReady) {
-          banner.className = "p-3.5 sm:p-4 rounded-2xl border-2 bg-rose-50 border-rose-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
-          statusEl.className = "text-xs sm:text-sm font-black text-rose-900";
-          statusEl.textContent = "🔇 Suara Arab belum terpasang — audio otomatis dikunci agar tidak terbaca logat Indonesia!";
-          hintEl.textContent = "Solusi cepat: buka halaman ini di Microsoft Edge (punya suara Arab bawaan Hamed/Zariyah) atau pasang bahasa Arabic (Saudi Arabia) di pengaturan Windows/HP Android.";
-        } else {
-          banner.className = "p-3.5 sm:p-4 rounded-2xl border-2 bg-amber-50 border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
-          statusEl.className = "text-xs sm:text-sm font-black text-amber-900";
-          statusEl.textContent = "🔎 Memuat daftar suara Bahasa Arab dari browser...";
-          hintEl.textContent = "Jika suara belum aktif setelah beberapa detik, klik tombol 'Cek Ulang' atau buka di Microsoft Edge.";
-        }
-      }
-
-      window.refreshArabicVoices = function (showFeedback) {
-        if (!("speechSynthesis" in window)) {
-          voicesReady = true;
-          updateVoiceBanner();
-          return null;
-        }
-        const voices = window.speechSynthesis.getVoices() || [];
-        if (voices.length > 0) voicesReady = true;
-        selectedArVoice = pickBestArabicVoice(voices);
-        updateVoiceBanner();
-        if (showFeedback) {
-          if (selectedArVoice) {
-            LMS.showToast("✅ Suara Arab ditemukan: " + selectedArVoice.name, "success");
-          } else {
-            LMS.showToast("⚠️ Belum ada suara Arab (ar-*) di browser ini. Coba buka di Microsoft Edge.", "info");
-          }
-        }
-        return selectedArVoice;
-      };
-
-      if ("speechSynthesis" in window) {
-        window.refreshArabicVoices(false);
-        if (typeof window.speechSynthesis.addEventListener === "function") {
-          window.speechSynthesis.addEventListener("voiceschanged", function () {
-            window.refreshArabicVoices(false);
-          });
-        } else {
-          window.speechSynthesis.onvoiceschanged = function () {
-            window.refreshArabicVoices(false);
-          };
-        }
-        setTimeout(function () {
-          voicesReady = true;
-          window.refreshArabicVoices(false);
-        }, 1200);
-      }
-
-      function highlightBtn(btn, active) {
-        if (!btn) return;
-        btn.classList.toggle("ring-4", active);
-        btn.classList.toggle("ring-amber-300", active);
-      }
-
-      function speakArabicTTS(rawText, btnElement, options) {
-        const opts = options || {};
-        const spokenText = normalizeForArabicTTS(rawText);
-        if (!spokenText) return;
-
-        if (!("speechSynthesis" in window)) {
-          LMS.showToast("📖 Browser belum mendukung suara Arab otomatis. Ikuti bimbingan guru ya!", "info");
-          return;
-        }
-
-        // Refresh suara terakhir kali sebelum bicara
-        const arVoice = selectedArVoice || pickBestArabicVoice(window.speechSynthesis.getVoices() || []);
-        if (arVoice) {
-          selectedArVoice = arVoice;
-          updateVoiceBanner();
-        } else {
-          voicesReady = true;
-          updateVoiceBanner();
-          // KRITIS: JANGAN memanggil speechSynthesis.speak() jika tidak ada suara Arab asli!
-          if (!noArVoiceWarned || opts.forceAlert) {
-            noArVoiceWarned = true;
-            LMS.showToast("🔇 Audio dikunci: perangkat belum punya suara Arab (ar-*). Buka di Microsoft Edge atau pasang paket Arabic (Saudi Arabia).", "info");
-          }
-          return;
-        }
-
-        try {
-          if (activeAudioEl) {
-            activeAudioEl.pause();
-            activeAudioEl = null;
-          }
-          window.speechSynthesis.cancel();
-
-          const utterance = new SpeechSynthesisUtterance(spokenText);
-          utterance.voice = arVoice;
-          utterance.lang = arVoice.lang || "ar-SA";
-          utterance.rate = typeof opts.rate === "number" ? opts.rate : 0.8;
-          utterance.pitch = 1.0;
-
-          highlightBtn(btnElement, true);
-          utterance.onend = function () { highlightBtn(btnElement, false); };
-          utterance.onerror = function () { highlightBtn(btnElement, false); };
-          window.speechSynthesis.speak(utterance);
-        } catch (e) {
-          highlightBtn(btnElement, false);
-          LMS.showToast("📖 Ayo baca bersama guru: " + rawText, "info");
-        }
-      }
-
-      function playArabicWithOptionalMP3(rawText, btnElement, mp3Key, options) {
-        if (LMS.playSound) LMS.playSound("click");
-        if (USE_LOCAL_MP3 && mp3Key) {
-          try {
-            if (activeAudioEl) { activeAudioEl.pause(); activeAudioEl = null; }
-            if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-            const audio = new Audio(LOCAL_MP3_BASE + mp3Key + ".mp3");
-            activeAudioEl = audio;
-            highlightBtn(btnElement, true);
-            audio.onended = function () { highlightBtn(btnElement, false); activeAudioEl = null; };
-            audio.onerror = function () {
-              highlightBtn(btnElement, false);
-              activeAudioEl = null;
-              speakArabicTTS(rawText, btnElement, options);
-            };
-            const p = audio.play();
-            if (p && typeof p.catch === "function") {
-              p.catch(function () {
-                highlightBtn(btnElement, false);
-                activeAudioEl = null;
-                speakArabicTTS(rawText, btnElement, options);
-              });
-            }
-            return;
-          } catch (e) {
-            // Jatuh kembali ke TTS Arab terverifikasi
-          }
-        }
-        speakArabicTTS(rawText, btnElement, options);
-      }
-
-      // Override speakArabic & speakFromButton khusus Level 1 agar bebas logat Indonesia
-      LMS.speakArabic = function (text, btnElement, mp3Key, opts) {
-        playArabicWithOptionalMP3(text, btnElement, mp3Key, opts);
-      };
-      LMS.speakFromButton = function (btnElement) {
-        if (!btnElement) return;
-        const text = btnElement.getAttribute("data-speak");
-        const mp3Key = btnElement.getAttribute("data-mp3") || "";
-        if (text) playArabicWithOptionalMP3(text, btnElement, mp3Key, { forceAlert: true });
-      };
-
-      const TABS = [
-        {"id": "bab1", "label": "🔤 1. Hijaiyah & Mad"},
-        {"id": "bab2", "label": "👋 2. Sapaan & Salam"},
-        {"id": "bab3", "label": "🔢 3. Angka 1–10"},
-        {"id": "bab4", "label": "🎨 4. Warna Dasar"},
-        {"id": "game", "label": "🎮 Mini Game"},
-        {"id": "quiz", "label": "🎯 Kuis (10 Soal)"}
-      ];
+      const TABS = [{"id": "bab1", "label": "🔤 1. Hijaiyah & Mad"}, {"id": "bab2", "label": "👋 2. Sapaan & Salam"}, {"id": "bab3", "label": "🔢 3. Angka 1–10"}, {"id": "bab4", "label": "🎨 4. Warna Dasar"}, {"id": "game", "label": "🎮 Mini Game"}, {"id": "quiz", "label": "🎯 Kuis (10 Soal)"}];
       const MATERIAL_TAB_IDS = TABS.filter(function (t) { return t.id !== "game" && t.id !== "quiz"; }).map(function (t) { return t.id; });
       const visitedMaterialTabs = new Set([MATERIAL_TAB_IDS[0]]);
 
-      const GAME_ROUNDS = [
-        {"badge": "Ronde 1 • Harakat", "prompt": "Manakah huruf Ba berharakat Kasrah (dibaca 'Bi' pendek)?", "speak": "بِ", "options": [{"arabic": "بَ", "label": "Ba"}, {"arabic": "بِ", "label": "Bi"}, {"arabic": "بُ", "label": "Bu"}, {"arabic": "بَا", "label": "Baa"}], "answer": 1, "explain": "Kasrah berada di bawah huruf sehingga berbunyi 'i' pendek (بِ = Bi)."},
-        {"badge": "Ronde 2 • Mad Panjang", "prompt": "Pilih bacaan yang memiliki Mad Alif (bunyi panjang 2 ketukan)!", "speak": "سَا", "options": [{"arabic": "كَتَبَ", "label": "Pendek semua"}, {"arabic": "بُوْ", "label": "Mad Wawu"}, {"arabic": "سَا", "label": "Saa (Mad Alif)"}, {"arabic": "سَ", "label": "Sa pendek"}], "answer": 2, "explain": "سَا adalah Fathah bertemu Alif sehingga dibaca panjang 'Saa'."},
-        {"badge": "Ronde 3 • Sapaan Pagi", "prompt": "Jika Ustadz menyapa 'صَبَاحُ الْخَيْرِ', apa balasan yang tepat?", "arabic": "صَبَاحُ الْخَيْرِ", "speak": "صَبَاحُ الْخَيْرِ", "options": [{"arabic": "صَبَاحُ النُّوْرِ", "label": "Shabahun nur"}, {"arabic": "عَفْوًا", "label": "Sama-sama"}, {"arabic": "اِسْمِيْ أَحْمَدُ", "label": "Namaku Ahmad"}, {"arabic": "ثَلَاثَةٌ", "label": "Tiga"}], "answer": 0, "explain": "Balasan untuk Shabahul khair (Selamat pagi) adalah Shabahun nur (صَبَاحُ النُّوْرِ)."},
-        {"badge": "Ronde 4 • Salam Islami", "prompt": "Apa arti dari ucapan 'شُكْرًا'?", "arabic": "شُكْرًا", "speak": "شُكْرًا", "options": [{"label": "Selamat malam"}, {"label": "Terima kasih"}, {"label": "Siapa namamu"}, {"label": "Sampai jumpa"}], "answer": 1, "explain": "Syukran (شُكْرًا) artinya Terima kasih, dan dibalas dengan 'Afwan (عَفْوًا)."},
-        {"badge": "Ronde 5 • Angka 1–10", "prompt": "Angka berapakah kata Arab di bawah ini?", "arabic": "خَمْسَةٌ", "speak": "خَمْسَةٌ", "options": [{"label": "3 (Tiga)"}, {"label": "5 (Lima)"}, {"label": "7 (Tujuh)"}, {"label": "9 (Sembilan)"}], "answer": 1, "explain": "خَمْسَةٌ (Khamsatun) adalah angka 5."},
-        {"badge": "Ronde 6 • Angka 1–10", "prompt": "Manakah Bahasa Arab dari angka 8 (٨)?", "options": [{"arabic": "سِتَّةٌ", "label": "6"}, {"arabic": "سَبْعَةٌ", "label": "7"}, {"arabic": "ثَمَانِيَةٌ", "label": "8"}, {"arabic": "عَشَرَةٌ", "label": "10"}], "answer": 2, "explain": "Angka 8 dalam Bahasa Arab adalah ثَمَانِيَةٌ (Tsamaniyatun)."},
-        {"badge": "Ronde 7 • Warna Dasar", "prompt": "Kubah masjid berwarna HIJAU. Apa Bahasa Arab warna hijau?", "speak": "أَخْضَرُ", "options": [{"arabic": "أَحْمَرُ", "label": "Merah"}, {"arabic": "أَخْضَرُ", "label": "Hijau"}, {"arabic": "أَصْفَرُ", "label": "Kuning"}, {"arabic": "أَسْوَدُ", "label": "Hitam"}], "answer": 1, "explain": "أَخْضَرُ (Akhdharu) artinya Hijau."},
-        {"badge": "Ronde 8 • Warna Dasar", "prompt": "Apa arti kata warna 'أَزْرَقُ'?", "arabic": "أَزْرَقُ", "speak": "أَزْرَقُ", "options": [{"label": "Biru"}, {"label": "Putih"}, {"label": "Merah"}, {"label": "Ungu"}], "answer": 0, "explain": "أَزْرَقُ (Azraqu) artinya Biru seperti warna langit cerah."}
-      ];
-
-      const QUIZ_QUESTIONS = [
-        {"q": "Harakat Dhommah (ـُ) membuat huruf berbunyi vokal...", "options": ["a", "i", "u", "an"], "answer": 2, "explain": "Dhommah berbentuk seperti koma kecil di atas huruf dan berbunyi 'u'."},
-        {"q": "Manakah bacaan yang mengandung Mad Ya (bunyi panjang 'ii')?", "arabicOptions": true, "options": ["مَا", "مِيْ", "مُوْ", "مِ"], "answer": 1, "explain": "مِيْ adalah Kasrah bertemu Ya sukun (يْ), dibaca panjang 2 ketukan 'Mii'."},
-        {"q": "Arti dari sapaan 'كَيْفَ حَالُكَ؟' adalah...", "arabic": "كَيْفَ حَالُكَ؟", "speak": "كَيْفَ حَالُكَ؟", "options": ["Siapa namamu?", "Di mana rumahmu?", "Bagaimana kabarmu?", "Berapa umurmu?"], "answer": 2, "explain": "Kaifa haluka artinya 'Bagaimana kabarmu?'."},
-        {"q": "Jawaban santun saat ditanya 'كَيْفَ حَالُكَ؟' adalah...", "arabicOptions": true, "options": ["بِخَيْرٍ، اَلْحَمْدُ لِلّٰهِ", "عَفْوًا", "صَبَاحُ النُّوْرِ", "اِسْمِيْ زَيْدٌ"], "answer": 0, "explain": "Kita menjawab 'Bikhairin, Alhamdulillah' (Baik, segala puji bagi Allah)."},
-        {"q": "Jika temanmu mengucapkan 'شُكْرًا', kamu membalas dengan...", "arabicOptions": true, "options": ["شُكْرًا", "عَفْوًا", "وَاحِدٌ", "أَحْمَرُ"], "answer": 1, "explain": "Balasan dari Syukran (terima kasih) adalah 'Afwan (عَفْوًا = sama-sama)."},
-        {"q": "Bahasa Arab dari angka 4 (٤) adalah...", "arabicOptions": true, "options": ["ثَلَاثَةٌ", "أَرْبَعَةٌ", "سِتَّةٌ", "سَبْعَةٌ"], "answer": 1, "explain": "Angka 4 adalah أَرْبَعَةٌ (Arba'atun)."},
-        {"q": "Berapakah jumlah 'عَشَرَةٌ'?", "arabic": "عَشَرَةٌ", "speak": "عَشَرَةٌ", "options": ["7", "8", "9", "10"], "answer": 3, "explain": "عَشَرَةٌ ('Asyaratun) berarti 10."},
-        {"q": "Warna bendera Indonesia adalah Merah dan Putih. Bahasa Arabnya adalah...", "arabicOptions": true, "options": ["أَحْمَرُ وَ أَبْيَضُ", "أَخْضَرُ وَ أَصْفَرُ", "أَزْرَقُ وَ أَسْوَدُ", "أَصْفَرُ وَ أَبْيَضُ"], "answer": 0, "explain": "Merah = أَحْمَرُ (Ahmaru), Putih = أَبْيَضُ (Abyadhu)."},
-        {"q": "Manakah kata yang berarti warna KUNING?", "arabicOptions": true, "options": ["أَسْوَدُ", "أَزْرَقُ", "أَصْفَرُ", "أَخْضَرُ"], "answer": 2, "explain": "أَصْفَرُ (Ashfaru) artinya Kuning."},
-        {"q": "Kalimat untuk memperkenalkan nama 'Namaku Ali' dalam Bahasa Arab adalah...", "arabicOptions": true, "options": ["مَا اسْمُكَ؟", "اِسْمِيْ عَلِيٌّ", "صَبَاحُ الْخَيْرِ", "بِخَيْرٍ"], "answer": 1, "explain": "'Ismii' artinya 'Namaku', jadi 'اِسْمِيْ عَلِيٌّ' artinya Namaku Ali."}
-      ];
+      const GAME_ROUNDS = [{"badge": "Ronde 1 • Harakat", "prompt": "Manakah huruf Ba berharakat Kasrah (dibaca 'Bi' pendek)?", "speak": "بِ", "options": [{"arabic": "بَ", "label": "Ba"}, {"arabic": "بِ", "label": "Bi"}, {"arabic": "بُ", "label": "Bu"}, {"arabic": "بَا", "label": "Baa"}], "answer": 1, "explain": "Kasrah berada di bawah huruf sehingga berbunyi 'i' pendek (بِ = Bi)."}, {"badge": "Ronde 2 • Mad Panjang", "prompt": "Pilih bacaan yang memiliki Mad Alif (bunyi panjang 2 ketukan)!", "speak": "كَتَابٌ", "options": [{"arabic": "كِتَبٌ", "label": "Pendek"}, {"arabic": "بُوْ", "label": "Mad Wawu"}, {"arabic": "سَا", "label": "Saa (Mad Alif)"}, {"arabic": "سَ", "label": "Sa pendek"}], "answer": 2, "explain": "سَا adalah Fathah bertemu Alif sehingga dibaca panjang 'Saa'."}, {"badge": "Ronde 3 • Sapaan Pagi", "prompt": "Jika Ustadz menyapa 'صَبَاحُ الْخَيْرِ', apa balasan yang tepat?", "arabic": "صَبَاحُ الْخَيْرِ", "speak": "صَبَاحُ الْخَيْرِ", "options": [{"arabic": "صَبَاحُ النُّوْرِ", "label": "Shabahun nur"}, {"arabic": "عَفْوًا", "label": "Sama-sama"}, {"arabic": "اِسْمِيْ أَحْمَدُ", "label": "Namaku Ahmad"}, {"arabic": "ثَلَاثَةٌ", "label": "Tiga"}], "answer": 0, "explain": "Balasan untuk Shabahul khair (Selamat pagi) adalah Shabahun nur (صَبَاحُ النُّوْرِ)."}, {"badge": "Ronde 4 • Salam Islami", "prompt": "Apa arti dari ucapan 'شُكْرًا'?", "arabic": "شُكْرًا", "speak": "شُكْرًا", "options": [{"label": "Selamat malam"}, {"label": "Terima kasih"}, {"label": "Siapa namamu"}, {"label": "Sampai jumpa"}], "answer": 1, "explain": "Syukran (شُكْرًا) artinya Terima kasih, dan dibalas dengan 'Afwan (عَفْوًا)."}, {"badge": "Ronde 5 • Angka 1–10", "prompt": "Angka berapakah kata Arab di bawah ini?", "arabic": "خَمْسَةٌ", "speak": "خَمْسَةٌ", "options": [{"label": "3 (Tiga)"}, {"label": "5 (Lima)"}, {"label": "7 (Tujuh)"}, {"label": "9 (Sembilan)"}], "answer": 1, "explain": "خَمْسَةٌ (Khamsatun) adalah angka 5."}, {"badge": "Ronde 6 • Angka 1–10", "prompt": "Manakah Bahasa Arab dari angka 8 (٨)?", "options": [{"arabic": "سِتَّةٌ", "label": "6"}, {"arabic": "سَبْعَةٌ", "label": "7"}, {"arabic": "ثَمَانِيَةٌ", "label": "8"}, {"arabic": "عَشَرَةٌ", "label": "10"}], "answer": 2, "explain": "Angka 8 dalam Bahasa Arab adalah ثَمَانِيَةٌ (Tsamaniyatun)."}, {"badge": "Ronde 7 • Warna Dasar", "prompt": "Kubah masjid berwarna HIJAU. Apa Bahasa Arab warna hijau?", "speak": "أَخْضَرُ", "options": [{"arabic": "أَحْمَرُ", "label": "Merah"}, {"arabic": "أَخْضَرُ", "label": "Hijau"}, {"arabic": "أَصْفَرُ", "label": "Kuning"}, {"arabic": "أَسْوَدُ", "label": "Hitam"}], "answer": 1, "explain": "أَخْضَرُ (Akhdharu) artinya Hijau."}, {"badge": "Ronde 8 • Warna Dasar", "prompt": "Apa arti kata warna 'أَزْرَقُ'?", "arabic": "أَزْرَقُ", "speak": "أَزْرَقُ", "options": [{"label": "Biru"}, {"label": "Putih"}, {"label": "Merah"}, {"label": "Ungu"}], "answer": 0, "explain": "أَزْرَقُ (Azraqu) artinya Biru seperti warna langit cerah."}];
+      const QUIZ_QUESTIONS = [{"q": "Harakat Dhommah (ـُ) membuat huruf berbunyi vokal...", "options": ["a", "i", "u", "an"], "answer": 2, "explain": "Dhommah berbentuk seperti koma kecil di atas huruf dan berbunyi 'u'."}, {"q": "Manakah bacaan yang mengandung Mad Ya (bunyi panjang 'ii')?", "arabicOptions": true, "options": ["مَا", "مِيْ", "مُوْ", "مِ"], "answer": 1, "explain": "مِيْ adalah Kasrah bertemu Ya sukun (يْ), dibaca panjang 2 ketukan 'Mii'."}, {"q": "Arti dari sapaan 'كَيْفَ حَالُكَ؟' adalah...", "arabic": "كَيْفَ حَالُكَ؟", "speak": "كَيْفَ حَالُكَ", "options": ["Siapa namamu?", "Di mana rumahmu?", "Bagaimana kabarmu?", "Berapa umurmu?"], "answer": 2, "explain": "Kaifa haluka artinya 'Bagaimana kabarmu?'."}, {"q": "Jawaban santun saat ditanya 'كَيْفَ حَالُكَ؟' adalah...", "arabicOptions": true, "options": ["بِخَيْرٍ، اَلْحَمْدُ لِلّٰهِ", "عَفْوًا", "صَبَاحُ النُّوْرِ", "اِسْمِيْ زَيْدٌ"], "answer": 0, "explain": "Kita menjawab 'Bikhairin, Alhamdulillah' (Baik, segala puji bagi Allah)."}, {"q": "Jika temanmu mengucapkan 'شُكْرًا', kamu membalas dengan...", "arabicOptions": true, "options": ["شُكْرًا", "عَفْوًا", "وَاحِدٌ", "أَحْمَرُ"], "answer": 1, "explain": "Balasan dari Syukran (terima kasih) adalah 'Afwan (عَفْوًا = sama-sama)."}, {"q": "Bahasa Arab dari angka 4 (٤) adalah...", "arabicOptions": true, "options": ["ثَلَاثَةٌ", "أَرْبَعَةٌ", "سِتَّةٌ", "سَبْعَةٌ"], "answer": 1, "explain": "Angka 4 adalah أَرْبَعَةٌ (Arba'atun)."}, {"q": "Berapakah jumlah 'عَشَرَةٌ'?", "arabic": "عَشَرَةٌ", "speak": "عَشَرَةٌ", "options": ["7", "8", "9", "10"], "answer": 3, "explain": "عَشَرَةٌ ('Asyaratun) berarti 10."}, {"q": "Warna bendera Indonesia adalah Merah dan Putih. Bahasa Arabnya adalah...", "arabicOptions": true, "options": ["أَحْمَرُ وَ أَبْيَضُ", "أَخْضَرُ وَ أَصْفَرُ", "أَزْرَقُ وَ أَسْوَدُ", "أَصْفَرُ وَ أَبْيَضُ"], "answer": 0, "explain": "Merah = أَحْمَرُ (Ahmaru), Putih = أَبْيَضُ (Abyadhu)."}, {"q": "Manakah kata yang berarti warna KUNING?", "arabicOptions": true, "options": ["أَسْوَدُ", "أَزْرَقُ", "أَصْفَرُ", "أَخْضَرُ"], "answer": 2, "explain": "أَصْفَرُ (Ashfaru) artinya Kuning."}, {"q": "Kalimat untuk memperkenalkan nama 'Namaku Ali' dalam Bahasa Arab adalah...", "arabicOptions": true, "options": ["مَا اسْمُكَ؟", "اِسْمِيْ عَلِيٌّ", "صَبَاحُ الْخَيْرِ", "بِخَيْرٍ"], "answer": 1, "explain": "'Ismii' artinya 'Namaku', jadi 'اِسْمِيْ عَلِيٌّ' artinya Namaku Ali."}];
 
       let currentTab = TABS[0].id;
       let gameIdx = 0;
@@ -723,7 +449,7 @@
             '<div class="text-center py-6 space-y-4 animate-pop">',
             '  <div class="text-6xl animate-float">🎉</div>',
             '  <h3 class="text-2xl font-black text-slate-800">Hebat! Mini Game Tuntas!</h3>',
-            '  <p class="text-sm text-slate-600 font-semibold">Kamu telah menuntaskan 8 ronde <strong>Tebak Bunyi &amp; Sapaan</strong>.</p>',
+            '  <p class="text-sm text-slate-600 font-semibold">Kamu telah menuntaskan 8 ronde <strong>Tebak Bunyi & Sapaan</strong>.</p>',
             '  <div class="inline-flex items-center gap-4 px-6 py-3 rounded-2xl bg-amber-50 border-2 border-amber-200">',
             '    <div><span class="text-[11px] font-bold text-slate-500 block">Skor Akhir</span><span class="text-2xl font-black text-amber-600">🎮 ' + gameScore + ' / ' + (GAME_ROUNDS.length * 10) + '</span></div>',
             '    <div class="w-px h-10 bg-amber-200"></div>',
@@ -937,72 +663,33 @@
         ].join("");
       }
 
-      /* ==================== 28 HURUF HIJAIYAH LENGKAP ==================== */
+
       const L1_LETTERS = [
-        { slug: "alif", base: "أ", arName: "أَلِفٌ", name: "Alif / Hamzah", syl: "", makhraj: "Pangkal tenggorokan (bunyi Hamzah)", examples: { fathah: ["أَسَدٌ", "Asadun — Singa"], kasrah: ["إِصْبَعٌ", "Ishba'un — Jari"], dhommah: ["أُذُنٌ", "Udzunun — Telinga"], mada: ["آدَمُ", "Aadamu — Nama Nabi Adam"], madi: ["إِيمَانٌ", "Iimaanun — Iman"], madu: ["أُولَى", "Uulaa — Pertama"] } },
-        { slug: "ba", base: "ب", arName: "بَاءٌ", name: "Ba", syl: "B", makhraj: "Kedua bibir dirapatkan lembut", examples: { fathah: ["بَقَرَةٌ", "Baqaratun — Sapi betina"], kasrah: ["بِنْتٌ", "Bintun — Anak perempuan"], dhommah: ["بُسْتَانٌ", "Bustaanun — Kebun"], mada: ["بَابٌ", "Baabun — Pintu"], madi: ["طَبِيبٌ", "Thabiibun — Dokter"], madu: ["صَابُونٌ", "Shaabuunun — Sabun"] } },
-        { slug: "ta", base: "ت", arName: "تَاءٌ", name: "Ta", syl: "T", makhraj: "Ujung lidah + pangkal gigi seri atas", examples: { fathah: ["تَمْرٌ", "Tamrun — Kurma"], kasrah: ["تِسْعَةٌ", "Tis'atun — Sembilan"], dhommah: ["تُفَّاحٌ", "Tuffaahun — Apel"], mada: ["كِتَابٌ", "Kitaabun — Buku"], madi: ["تِينٌ", "Tiinun — Buah tin"], madu: ["زَيْتُونٌ", "Zaituunun — Zaitun"] } },
-        { slug: "tsa", base: "ث", arName: "ثَاءٌ", name: "Tsa", syl: "Ts", makhraj: "Ujung lidah menyentuh ujung gigi seri atas", examples: { fathah: ["ثَوْبٌ", "Tsaubun — Pakaian"], kasrah: ["ثِيَابٌ", "Tsiyaabun — Baju-baju"], dhommah: ["ثُلَاثَاءُ", "Tsulaatsaa'u — Selasa"], mada: ["مِثَالٌ", "Mitsaalun — Contoh"], madi: ["كَثِيرٌ", "Katsiirun — Banyak"], madu: ["ثُومٌ", "Tsuumun — Bawang putih"] } },
-        { slug: "jim", base: "ج", arName: "جِيمٌ", name: "Jim", syl: "J", makhraj: "Tengah lidah menekan langit-langit atas", examples: { fathah: ["جَمَلٌ", "Jamalun — Unta"], kasrah: ["جِدَارٌ", "Jidaarun — Dinding"], dhommah: ["جُبْنٌ", "Jubnun — Keju"], mada: ["دَجَاجٌ", "Dajaajun — Ayam"], madi: ["نَجِيبٌ", "Najiibun — Cerdas"], madu: ["نُجُومٌ", "Nujuumun — Bintang-bintang"] } },
-        { slug: "ha-kecil", base: "ح", arName: "حَاءٌ", name: "Ha (tenggorokan)", syl: "H", makhraj: "Tengah tenggorokan, desah bersih (bukan 'ha' biasa)", examples: { fathah: ["حَدِيقَةٌ", "Hadiiqatun — Taman"], kasrah: ["حِصَانٌ", "Hishaanun — Kuda"], dhommah: ["حُبٌّ", "Hubbun — Kasih sayang"], mada: ["بِحَارٌ", "Bihaarun — Lautan"], madi: ["حَبِيبٌ", "Habiibun — Kekasih"], madu: ["حُوتٌ", "Huutun — Ikan paus"] } },
-        { slug: "kha", base: "خ", arName: "خَاءٌ", name: "Kha", syl: "Kh", makhraj: "Atas tenggorokan dengan getaran ringan", examples: { fathah: ["خَرُوفٌ", "Kharuufun — Domba"], kasrah: ["خِيَارٌ", "Khiyaarun — Mentimun"], dhommah: ["خُبْزٌ", "Khubzun — Roti"], mada: ["خَالِدٌ", "Khaalidun — Kekal (nama)"], madi: ["نَخِيلٌ", "Nakhiilun — Pohon kurma"], madu: ["دُخُولٌ", "Dukhuulun — Masuk"] } },
-        { slug: "dal", base: "د", arName: "دَالٌ", name: "Dal", syl: "D", makhraj: "Ujung lidah + pangkal gigi seri atas", examples: { fathah: ["دَفْتَرٌ", "Daftarun — Buku tulis"], kasrah: ["جِدَارٌ", "Jidaarun — Dinding"], dhommah: ["دُبٌّ", "Dubbun — Beruang"], mada: ["دَارٌ", "Daarun — Rumah"], madi: ["دِيكٌ", "Diikun — Ayam jantan"], madu: ["دُودٌ", "Duudun — Ulat/cacing"] } },
-        { slug: "dzal", base: "ذ", arName: "ذَالٌ", name: "Dzal", syl: "Dz", makhraj: "Ujung lidah + ujung gigi seri atas (bergetar)", examples: { fathah: ["ذَهَبٌ", "Dzahabun — Emas"], kasrah: ["ذِرَاعٌ", "Dziraa'un — Lengan"], dhommah: ["ذُرَةٌ", "Dzuratun — Jagung"], mada: ["حِذَاءٌ", "Hidzaa'un — Sepatu"], madi: ["لَذِيذٌ", "Ladziidzun — Lezat"], madu: ["جُذُورٌ", "Judzuurun — Akar-akar"] } },
-        { slug: "ra", base: "ر", arName: "رَاءٌ", name: "Ra", syl: "R", makhraj: "Ujung lidah bergetar ringan di gusi atas", examples: { fathah: ["رَجُلٌ", "Rajulun — Laki-laki"], kasrah: ["رِجْلٌ", "Rijlun — Kaki"], dhommah: ["رُزٌّ", "Ruzzun — Nasi"], mada: ["فِرَاشٌ", "Firaasyun — Kasur"], madi: ["سَرِيرٌ", "Sariirun — Tempat tidur"], madu: ["سُرُورٌ", "Suruurun — Kegembiraan"] } },
-        { slug: "zai", base: "ز", arName: "زَايٌ", name: "Zai", syl: "Z", makhraj: "Ujung lidah + belakang gigi seri bawah (mendesis)", examples: { fathah: ["زَهْرَةٌ", "Zahratun — Bunga"], kasrah: ["زِرٌّ", "Zirrun — Kancing"], dhommah: ["زُبْدٌ", "Zubdun — Mentega"], mada: ["غَزَالٌ", "Ghazaalun — Rusa"], madi: ["عَزِيزٌ", "'Aziizun — Mulia"], madu: ["يَزُورُ", "Yazuuru — Mengunjungi"] } },
-        { slug: "sin", base: "س", arName: "سِينٌ", name: "Sin", syl: "S", makhraj: "Ujung lidah + belakang gigi seri bawah (tipis)", examples: { fathah: ["سَمَكٌ", "Samakun — Ikan"], kasrah: ["سِنٌّ", "Sinnun — Gigi"], dhommah: ["سُلَّمٌ", "Sullamun — Tangga"], mada: ["سَاعَةٌ", "Saa'atun — Jam"], madi: ["يَسِيرٌ", "Yasiirun — Mudah"], madu: ["رَسُولٌ", "Rasuulun — Rasul"] } },
-        { slug: "syin", base: "ش", arName: "شِينٌ", name: "Syin", syl: "Sy", makhraj: "Tengah lidah ke langit-langit (angin menyebar)", examples: { fathah: ["شَمْسٌ", "Syamsun — Matahari"], kasrah: ["شِتَاءٌ", "Syitaa'un — Musim dingin"], dhommah: ["شُرْطِيٌّ", "Syurthiyyun — Polisi"], mada: ["شَارِعٌ", "Syaari'un — Jalan"], madi: ["نَشِيطٌ", "Nasyiithun — Rajin"], madu: ["قُشُورٌ", "Qusyuurun — Kulit buah"] } },
-        { slug: "shad", base: "ص", arName: "صَادٌ", name: "Shad", syl: "Sh", makhraj: "Ujung lidah + pangkal lidah terangkat (tebal)", examples: { fathah: ["صَبَاحٌ", "Shabaahun — Pagi"], kasrah: ["صِرَاطٌ", "Shiraathun — Jalan"], dhommah: ["صُنْدُوقٌ", "Shunduuqun — Kotak"], mada: ["صَابُونٌ", "Shaabuunun — Sabun"], madi: ["عَصِيرٌ", "'Ashiirun — Jus"], madu: ["صُورَةٌ", "Shuuratun — Gambar"] } },
-        { slug: "dhad", base: "ض", arName: "ضَادٌ", name: "Dhad", syl: "Dh", makhraj: "Sisi lidah menempel geraham atas (tebal)", examples: { fathah: ["ضَبَابٌ", "Dhabaabun — Kabut"], kasrah: ["ضِفْدَعٌ", "Dhifda'un — Katak"], dhommah: ["ضُيُوفٌ", "Dhuyuufun — Tamu-tamu"], mada: ["فَضَاءٌ", "Fadhaa'un — Angkasa"], madi: ["مَرِيضٌ", "Mariidhun — Sakit"], madu: ["وُضُوءٌ", "Wudhuu'un — Wudhu"] } },
-        { slug: "tha", base: "ط", arName: "طَاءٌ", name: "Tha", syl: "Th", makhraj: "Ujung lidah + gusi atas, pangkal terangkat (tebal)", examples: { fathah: ["طَبَقٌ", "Thabaqun — Piring"], kasrah: ["طِفْلٌ", "Thiflun — Anak kecil"], dhommah: ["طُيُورٌ", "Thuyuurun — Burung-burung"], mada: ["طَالِبٌ", "Thaalibun — Pelajar"], madi: ["طَرِيقٌ", "Thariiqun — Jalan"], madu: ["خُطُوطٌ", "Khuthuuthun — Garis-garis"] } },
-        { slug: "zha", base: "ظ", arName: "ظَاءٌ", name: "Zha", syl: "Zh", makhraj: "Ujung lidah + ujung gigi seri atas (tebal)", examples: { fathah: ["ظَرْفٌ", "Zharfun — Amplop"], kasrah: ["ظِلٌّ", "Zhillun — Bayangan"], dhommah: ["ظُفْرٌ", "Zhufrun — Kuku"], mada: ["عِظَامٌ", "'Izhaamun — Tulang-tulang"], madi: ["نَظِيفٌ", "Nazhiifun — Bersih"], madu: ["مَحْظُوظٌ", "Mahzhuuzhun — Beruntung"] } },
-        { slug: "ain", base: "ع", arName: "عَيْنٌ", name: "'Ain", syl: "'", makhraj: "Tengah tenggorokan (ditekan halus, bukan 'a' biasa)", examples: { fathah: ["عَسَلٌ", "'Asalun — Madu"], kasrah: ["عِنَبٌ", "'Inabun — Anggur"], dhommah: ["عُصْفُورٌ", "'Ushfuurun — Burung pipit"], mada: ["طَعَامٌ", "Tha'aamun — Makanan"], madi: ["سَعِيدٌ", "Sa'iidun — Bahagia"], madu: ["عُودٌ", "'Uudun — Kayu gaharu"] } },
-        { slug: "ghain", base: "غ", arName: "غَيْنٌ", name: "Ghain", syl: "Gh", makhraj: "Atas tenggorokan (tebal & bergetar)", examples: { fathah: ["غَنَمٌ", "Ghanamun — Kambing"], kasrah: ["غِرَاءٌ", "Ghiraa'un — Lem"], dhommah: ["غُرْفَةٌ", "Ghurfatun — Kamar"], mada: ["غَابَةٌ", "Ghaabatun — Hutan"], madi: ["صَغِيرٌ", "Shaghiirun — Kecil"], madu: ["يَغُوصُ", "Yaghuushu — Menyelam"] } },
-        { slug: "fa", base: "ف", arName: "فَاءٌ", name: "Fa", syl: "F", makhraj: "Bibir bawah bagian dalam + ujung gigi seri atas", examples: { fathah: ["فَرَاشَةٌ", "Faraasyatun — Kupu-kupu"], kasrah: ["فِقْهٌ", "Fiqhun — Fikih"], dhommah: ["فُسْتَانٌ", "Fustaanun — Gaun"], mada: ["تُفَّاحٌ", "Tuffaahun — Apel"], madi: ["فِيلٌ", "Fiilun — Gajah"], madu: ["فُولٌ", "Fuulun — Kacang"] } },
-        { slug: "qaf", base: "ق", arName: "قَافٌ", name: "Qaf", syl: "Q", makhraj: "Pangkal lidah + langit-langit lunak (tebal)", examples: { fathah: ["قَلَمٌ", "Qalamun — Pena"], kasrah: ["قِطٌّ", "Qiththun — Kucing"], dhommah: ["قُفْلٌ", "Quflun — Gembok"], mada: ["بُرْتُقَالٌ", "Burtuqaalun — Jeruk"], madi: ["دَقِيقٌ", "Daqiiqun — Tepung"], madu: ["يَقُولُ", "Yaquulu — Berkata"] } },
-        { slug: "kaf", base: "ك", arName: "كَافٌ", name: "Kaf", syl: "K", makhraj: "Pangkal lidah sedikit di depan Qaf (tipis)", examples: { fathah: ["كَلْبٌ", "Kalbun — Anjing"], kasrah: ["كِتَابٌ", "Kitaabun — Buku"], dhommah: ["كُرْسِيٌّ", "Kursiyyun — Kursi"], mada: ["كَاتِبٌ", "Kaatibun — Penulis"], madi: ["حَكِيمٌ", "Hakiimun — Bijaksana"], madu: ["شُكُورٌ", "Syukuurun — Sangat bersyukur"] } },
-        { slug: "lam", base: "ل", arName: "لَامٌ", name: "Lam", syl: "L", makhraj: "Ujung tepi lidah + gusi atas", examples: { fathah: ["لَيْمُونٌ", "Laimuunun — Lemon"], kasrah: ["لِسَانٌ", "Lisaanun — Lidah"], dhommah: ["لُعْبَةٌ", "Lu'batun — Mainan"], mada: ["سَلَامٌ", "Salaamun — Damai/salam"], madi: ["حَلِيبٌ", "Haliibun — Susu"], madu: ["قُلُوبٌ", "Quluubun — Hati-hati"] } },
-        { slug: "mim", base: "م", arName: "مِيمٌ", name: "Mim", syl: "M", makhraj: "Kedua bibir tertutup (dengung ringan)", examples: { fathah: ["مَسْجِدٌ", "Masjidun — Masjid"], kasrah: ["مِفْتَاحٌ", "Miftaahun — Kunci"], dhommah: ["مُعَلِّمٌ", "Mu'allimun — Guru"], mada: ["مَاءٌ", "Maa'un — Air"], madi: ["جَمِيلٌ", "Jamiilun — Indah"], madu: ["لَيْمُونٌ", "Laimuunun — Lemon"] } },
-        { slug: "nun", base: "ن", arName: "نُونٌ", name: "Nun", syl: "N", makhraj: "Ujung lidah + gusi atas (dengung ringan)", examples: { fathah: ["نَمْلٌ", "Namlun — Semut"], kasrah: ["نِصْفٌ", "Nishfun — Setengah"], dhommah: ["نُجُومٌ", "Nujuumun — Bintang"], mada: ["نَارٌ", "Naarun — Api"], madi: ["مُنِيرٌ", "Muniirun — Bercahaya"], madu: ["نُورٌ", "Nuurun — Cahaya"] } },
-        { slug: "wawu", base: "و", arName: "وَاوٌ", name: "Wawu", syl: "W", makhraj: "Kedua bibir membulat tanpa rapat penuh", examples: { fathah: ["وَرْدَةٌ", "Wardatun — Mawar"], kasrah: ["وِسَادَةٌ", "Wisaadatun — Bantal"], dhommah: ["وُضُوءٌ", "Wudhuu'un — Wudhu"], mada: ["وَاحِدٌ", "Waahidun — Satu"], madi: ["طَوِيلٌ", "Thawiilun — Panjang"], madu: ["طَاوُوسٌ", "Thaawuusun — Merak"] } },
-        { slug: "ha-besar", base: "ه", arName: "هَاءٌ", name: "Ha (dada/pangkal)", syl: "H", makhraj: "Pangkal tenggorokan (hembusan lembut & ringan)", examples: { fathah: ["هَرَمٌ", "Haramun — Piramida"], kasrah: ["هِلَالٌ", "Hilaalun — Bulan sabit"], dhommah: ["هُدْهُدٌ", "Hudhudun — Burung hud-hud"], mada: ["هَاتِفٌ", "Haatifun — Telepon"], madi: ["شَهِيدٌ", "Syahiidun — Syahid"], madu: ["سُهُولٌ", "Suhuulun — Dataran"] } },
-        { slug: "ya", base: "ي", arName: "يَاءٌ", name: "Ya", syl: "Y", makhraj: "Tengah lidah mendekati langit-langit atas", examples: { fathah: ["يَدٌ", "Yadun — Tangan"], kasrah: null, dhommah: ["يُسْرٌ", "Yusrun — Kemudahan"], mada: ["يَاسَمِينٌ", "Yaasamiinun — Melati"], madi: null, madu: ["عُيُونٌ", "'Uyuunun — Mata"] } }
+        { base: "ب", latin: "b", name: "Ba" },
+        { base: "ت", latin: "t", name: "Ta" },
+        { base: "ج", latin: "j", name: "Jim" },
+        { base: "د", latin: "d", name: "Dal" },
+        { base: "ر", latin: "r", name: "Ra" },
+        { base: "س", latin: "s", name: "Sin" },
+        { base: "ع", latin: "'a", name: "'Ain", pure: "'" },
+        { base: "ف", latin: "f", name: "Fa" },
+        { base: "ق", latin: "q", name: "Qaf" },
+        { base: "ك", latin: "k", name: "Kaf" },
+        { base: "ل", latin: "l", name: "Lam" },
+        { base: "م", latin: "m", name: "Mim" },
+        { base: "ن", latin: "n", name: "Nun" },
+        { base: "ه", latin: "h", name: "Ha" }
       ];
-
       const L1_HARAKAT = [
-        { id: "fathah", label: "Fathah (a)", mark: "\u064E", suffix: "", vowel: "a", badge: "Fathah • Pendek (1 ketukan)", tip: "Garis miring di atas huruf. Bunyi 'a' pendek." },
-        { id: "kasrah", label: "Kasrah (i)", mark: "\u0650", suffix: "", vowel: "i", badge: "Kasrah • Pendek (1 ketukan)", tip: "Garis miring di bawah huruf. Bunyi 'i' pendek." },
-        { id: "dhommah", label: "Dhommah (u)", mark: "\u064F", suffix: "", vowel: "u", badge: "Dhommah • Pendek (1 ketukan)", tip: "Tanda seperti koma di atas huruf. Bunyi 'u' pendek." },
-        { id: "mada", label: "Mad Alif (aa)", mark: "\u064E", suffix: "ا", vowel: "aa", badge: "Mad Thabi'i • Panjang 2 ketukan", tip: "Fathah bertemu Alif (ا). Dibaca panjang 2 ketukan!" },
-        { id: "madi", label: "Mad Ya (ii)", mark: "\u0650", suffix: "يْ", vowel: "ii", badge: "Mad Thabi'i • Panjang 2 ketukan", tip: "Kasrah bertemu Ya sukun (يْ). Dibaca panjang 2 ketukan!" },
-        { id: "madu", label: "Mad Wawu (uu)", mark: "\u064F", suffix: "وْ", vowel: "uu", badge: "Mad Thabi'i • Panjang 2 ketukan", tip: "Dhommah bertemu Wawu sukun (وْ). Dibaca panjang 2 ketukan!" }
+        { id: "fathah", label: "Fathah (a)", mark: "َ", suffix: "", vowel: "a", badge: "Fathah • Pendek (1 ketukan)", tip: "Garis miring di atas huruf. Bunyi 'a' pendek." },
+        { id: "kasrah", label: "Kasrah (i)", mark: "ِ", suffix: "", vowel: "i", badge: "Kasrah • Pendek (1 ketukan)", tip: "Garis miring di bawah huruf. Bunyi 'i' pendek." },
+        { id: "dhommah", label: "Dhommah (u)", mark: "ُ", suffix: "", vowel: "u", badge: "Dhommah • Pendek (1 ketukan)", tip: "Tanda seperti koma di atas huruf. Bunyi 'u' pendek." },
+        { id: "mada", label: "Mad Alif (aa)", mark: "َ", suffix: "ا", vowel: "aa", badge: "Mad Thabi'i • Panjang 2 ketukan", tip: "Fathah bertemu Alif (ا). Dibaca panjang 2 ketukan!" },
+        { id: "madi", label: "Mad Ya (ii)", mark: "ِ", suffix: "يْ", vowel: "ii", badge: "Mad Thabi'i • Panjang 2 ketukan", tip: "Kasrah bertemu Ya sukun (يْ). Dibaca panjang 2 ketukan!" },
+        { id: "madu", label: "Mad Wawu (uu)", mark: "ُ", suffix: "وْ", vowel: "uu", badge: "Mad Thabi'i • Panjang 2 ketukan", tip: "Dhommah bertemu Wawu sukun (وْ). Dibaca panjang 2 ketukan!" }
       ];
-
-      let l1SelLetter = 1; // Default huruf ب (Ba)
+      let l1SelLetter = 0;
       let l1SelHarakat = 0;
-
-      function formHijaiyahDisplay(letterObj, harakatObj) {
-        // Kaidah imla' akurat khusus huruf Alif/Hamzah
-        if (letterObj.slug === "alif") {
-          if (harakatObj.id === "fathah") return "أَ";
-          if (harakatObj.id === "kasrah") return "إِ";
-          if (harakatObj.id === "dhommah") return "أُ";
-          if (harakatObj.id === "mada") return "آ";
-          if (harakatObj.id === "madi") return "إِيْ";
-          if (harakatObj.id === "madu") return "أُوْ";
-        }
-        return letterObj.base + harakatObj.mark + harakatObj.suffix;
-      }
-
-      function formatLatinSyllable(letterObj, harakatObj) {
-        if (letterObj.slug === "alif") {
-          return harakatObj.vowel.charAt(0).toUpperCase() + harakatObj.vowel.slice(1);
-        }
-        if (letterObj.slug === "ain") {
-          return "'" + harakatObj.vowel.charAt(0).toUpperCase() + harakatObj.vowel.slice(1);
-        }
-        return letterObj.syl + harakatObj.vowel;
-      }
 
       function renderL1Lab() {
         const lg = document.getElementById("l1-letter-grid");
@@ -1011,7 +698,7 @@
 
         lg.innerHTML = L1_LETTERS.map(function (it, idx) {
           const act = idx === l1SelLetter ? "bg-emerald-500 text-white border-emerald-700" : "bg-white text-slate-800 border-emerald-200 hover:bg-emerald-100";
-          return '<button type="button" title="' + escAttr(it.name) + '" onclick="pickL1Letter(' + idx + ')" class="py-1.5 sm:py-2 rounded-xl border-2 border-b-4 font-arabic text-xl sm:text-2xl font-bold btn-3d cursor-pointer ' + act + '">' + it.base + '</button>';
+          return '<button type="button" onclick="pickL1Letter(' + idx + ')" class="py-2 rounded-xl border-2 border-b-4 font-arabic text-2xl font-bold btn-3d cursor-pointer ' + act + '">' + it.base + '</button>';
         }).join("");
 
         hb.innerHTML = L1_HARAKAT.map(function (h, idx) {
@@ -1021,56 +708,21 @@
 
         const L = L1_LETTERS[l1SelLetter];
         const H = L1_HARAKAT[l1SelHarakat];
-        const formed = formHijaiyahDisplay(L, H);
-        const latinTxt = formatLatinSyllable(L, H);
-        const mp3Key = L.slug + "-" + H.id;
+        const formed = L.base + H.mark + H.suffix;
+        const cons = L.pure || L.latin;
+        const latinTxt = (cons.charAt(0).toUpperCase() + cons.slice(1)) + H.vowel;
 
         document.getElementById("l1-mode-badge").textContent = H.badge;
         document.getElementById("l1-big-char").textContent = formed;
         document.getElementById("l1-latin").textContent = latinTxt;
-        document.getElementById("l1-makhraj").textContent = L.name + " (" + L.arName + ") • " + L.makhraj;
         document.getElementById("l1-tip").textContent = H.tip;
-
         const spk = document.getElementById("l1-speak-btn");
         spk.setAttribute("data-speak", formed);
-        spk.setAttribute("data-mp3", mp3Key);
         spk.onclick = function () { LMS.speakFromButton(spk); };
-
-        const nameBtn = document.getElementById("l1-name-btn");
-        nameBtn.setAttribute("data-speak", L.arName);
-        nameBtn.setAttribute("data-mp3", L.slug + "-name");
-        nameBtn.onclick = function () { LMS.speakFromButton(nameBtn); };
-
-        const wordBox = document.getElementById("l1-word-box");
-        const ex = L.examples && L.examples[H.id];
-        if (ex) {
-          wordBox.classList.remove("hidden");
-          document.getElementById("l1-word-ar").textContent = ex[0];
-          document.getElementById("l1-word-desc").textContent = ex[1];
-          const wBtn = document.getElementById("l1-word-btn");
-          wBtn.setAttribute("data-speak", ex[0]);
-          wBtn.setAttribute("data-mp3", mp3Key + "-word");
-          wBtn.onclick = function () { LMS.speakFromButton(wBtn); };
-        } else {
-          wordBox.classList.add("hidden");
-        }
       }
 
-      window.pickL1Letter = function (i) {
-        l1SelLetter = i;
-        renderL1Lab();
-        const L = L1_LETTERS[i];
-        const H = L1_HARAKAT[l1SelHarakat];
-        LMS.speakArabic(formHijaiyahDisplay(L, H), document.getElementById("l1-speak-btn"), L.slug + "-" + H.id);
-      };
-
-      window.pickL1Harakat = function (i) {
-        l1SelHarakat = i;
-        renderL1Lab();
-        const L = L1_LETTERS[l1SelLetter];
-        const H = L1_HARAKAT[i];
-        LMS.speakArabic(formHijaiyahDisplay(L, H), document.getElementById("l1-speak-btn"), L.slug + "-" + H.id);
-      };
+      window.pickL1Letter = function (i) { l1SelLetter = i; renderL1Lab(); LMS.speakArabic(L1_LETTERS[i].base + L1_HARAKAT[l1SelHarakat].mark + L1_HARAKAT[l1SelHarakat].suffix); };
+      window.pickL1Harakat = function (i) { l1SelHarakat = i; renderL1Lab(); LMS.speakArabic(L1_LETTERS[l1SelLetter].base + L1_HARAKAT[i].mark + L1_HARAKAT[i].suffix); };
 
       const L1_SALAM = [
         { ar: "السَّلَامُ عَلَيْكُمْ", latin: "Assalamu'alaikum", id: "Semoga keselamatan atas kalian", icon: "🤝" },
@@ -1124,8 +776,6 @@
 
       window.initLevelLab = function () {
         renderL1Lab();
-        updateVoiceBanner();
-
         document.getElementById("l1-salam-grid").innerHTML = L1_SALAM.map(function (s) {
           return '<button type="button" data-speak="' + escAttr(s.ar) + '" onclick="LMS.speakFromButton(this)" class="p-4 rounded-2xl bg-white hover:bg-emerald-50 border-2 border-slate-200 hover:border-emerald-400 border-b-4 text-left btn-3d cursor-pointer space-y-1">' +
             '<div class="flex items-center justify-between"><span class="text-xl">' + s.icon + '</span><span class="text-xs font-black text-emerald-600">🔊 Putar</span></div>' +
@@ -1135,7 +785,7 @@
           '</button>';
         }).join("");
 
-        document.getElementById("l1-dialog-box").innerHTML = L1_DIALOG.map(function (d) {
+        document.getElementById("l1-dialog-box").innerHTML = L1_DIALOG.map(function (d, i) {
           return '<div class="p-3.5 rounded-2xl bg-white border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">' +
             '<div><span class="text-[11px] font-black text-emerald-700 uppercase">' + d.who + '</span><p class="font-arabic text-xl font-bold text-slate-900" dir="rtl">' + d.ar + '</p><p class="text-xs text-slate-500 font-semibold">' + d.id + '</p></div>' +
             '<button type="button" data-speak="' + escAttr(d.ar) + '" onclick="LMS.speakFromButton(this)" class="px-3 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-black text-xs shrink-0 cursor-pointer">🔊 Dengar</button>' +
@@ -1158,6 +808,7 @@
           '</button>';
         }).join("");
       };
+    
 
       renderTabsNav();
       syncLMSHeader();
