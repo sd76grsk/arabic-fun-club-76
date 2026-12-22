@@ -1032,27 +1032,27 @@
       }).join("");
 
       return [
-        '<div class="cert-sheet cert-final-bg rounded-3xl p-5 sm:p-8 border-[10px] border-double border-amber-500 shadow-2xl text-center relative overflow-hidden">',
+        '<div class="cert-sheet cert-sheet-final cert-final-bg rounded-3xl p-5 sm:p-8 border-[10px] border-double border-amber-500 shadow-2xl text-center relative overflow-hidden">',
         '  <div class="absolute top-3 left-4 text-2xl opacity-50 select-none">🌙</div>',
         '  <div class="absolute top-3 right-4 text-2xl opacity-50 select-none">✨</div>',
         '  <div class="absolute bottom-3 left-4 text-2xl opacity-40 select-none">🌿</div>',
         '  <div class="absolute bottom-3 right-4 text-2xl opacity-40 select-none">🌿</div>',
         '  <div class="flex items-center justify-center gap-3 mb-1">',
-        '    <img src="' + CONFIG.LOGO_URL + '" alt="Logo" class="w-14 h-14 sm:w-16 sm:h-16 object-contain rounded-xl" onerror="this.onerror=null;this.src=\'' + CONFIG.LOGO_FALLBACK + '\';" />',
+        '    <img src="' + CONFIG.LOGO_URL + '" alt="Logo" class="cert-logo-img w-14 h-14 sm:w-16 sm:h-16 object-contain rounded-xl" onerror="this.onerror=null;this.src=\'' + CONFIG.LOGO_FALLBACK + '\';" />',
         '    <div class="text-left">',
-        '      <p class="font-arabic-tight text-2xl sm:text-3xl font-bold text-amber-700" dir="rtl">شَهَادَةُ التَّخَرُّجِ وَالتَّقْدِيْرِ</p>',
+        '      <p class="cert-arabic-title font-arabic-tight text-2xl sm:text-3xl font-bold text-amber-700" dir="rtl">شَهَادَةُ التَّخَرُّجِ وَالتَّقْدِيْرِ</p>',
         '      <p class="text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-emerald-700">Arabic Fun Club 76</p>',
         '    </div>',
         '  </div>',
-        '  <h2 class="text-2xl sm:text-4xl font-black text-slate-800 tracking-wide uppercase mt-2">Sertifikat Kelulusan Akhir</h2>',
+        '  <h2 class="cert-main-title text-2xl sm:text-4xl font-black text-slate-800 tracking-wide uppercase mt-2">Sertifikat Kelulusan Akhir</h2>',
         '  <p class="text-xs sm:text-sm font-bold text-slate-500 mt-1">Dengan bangga diberikan kepada Santri Cilik Hebat:</p>',
-        '  <div class="mt-2 inline-block px-6 sm:px-10 py-1.5 border-b-4 border-amber-400">',
-        '    <h3 class="text-2xl sm:text-4xl font-black text-emerald-700">' + safeName + '</h3>',
+        '  <div class="cert-student-wrap mt-2 inline-block px-6 sm:px-10 py-1.5 border-b-4 border-amber-400">',
+        '    <h3 class="cert-student-name text-2xl sm:text-4xl font-black text-emerald-700">' + safeName + '</h3>',
         '  </div>',
-        '  <p class="mt-3 text-xs sm:text-sm text-slate-600 font-semibold max-w-2xl mx-auto leading-relaxed">',
+        '  <p class="cert-desc mt-3 text-xs sm:text-sm text-slate-600 font-semibold max-w-2xl mx-auto leading-relaxed">',
         '    Telah menyelesaikan dan dinyatakan <strong>LULUS SELURUH 6 LEVEL</strong> Pembelajaran Bahasa Arab Interaktif (Kelas 1 s.d. Kelas 6 SD) dengan ambang kelulusan minimal ' + CONFIG.PASS_THRESHOLD + '%, meliputi Hijaiyah & Sapaan, Isim Isyarah, Waktu & Alif Lam, Dhomir, Fi\'il Madhi & Mudhori\', serta Dialog & Bacaan Tematik.',
         '  </p>',
-        '  <div class="mt-4 max-w-2xl mx-auto bg-white/85 rounded-2xl border-2 border-amber-200 overflow-x-auto">',
+        '  <div class="cert-table-wrap mt-4 max-w-2xl mx-auto bg-white/85 rounded-2xl border-2 border-amber-200 overflow-x-auto">',
         '    <table class="w-full text-[11px] sm:text-xs">',
         '      <thead class="bg-amber-100/80 text-amber-900 font-black">',
         '        <tr><th class="py-1.5 px-2 text-left">Level Pembelajaran</th><th class="py-1.5 px-2 text-center">Kuis</th><th class="py-1.5 px-2 text-center">Bintang</th><th class="py-1.5 px-2 text-center">Predikat</th></tr>',
@@ -1060,19 +1060,19 @@
         '      <tbody>' + rowsHtml + '</tbody>',
         '    </table>',
         '  </div>',
-        '  <div class="grid grid-cols-3 gap-2 max-w-xl mx-auto mt-4 bg-emerald-50 border border-emerald-200 rounded-2xl p-2.5">',
-        '    <div><span class="text-[10px] font-bold text-slate-500 block uppercase">Rata-Rata Nilai</span><span class="text-base sm:text-lg font-black text-emerald-700">' + summary.avgQuiz + '%</span></div>',
-        '    <div><span class="text-[10px] font-bold text-slate-500 block uppercase">Total Bintang</span><span class="text-base sm:text-lg font-black text-amber-600">⭐ ' + summary.totalStars + '</span></div>',
-        '    <div><span class="text-[10px] font-bold text-slate-500 block uppercase">Predikat Akhir</span><span class="text-xs sm:text-sm font-black text-purple-700">' + escapeHtml(pred.short) + ' ' + pred.emoji + '</span></div>',
+        '  <div class="cert-summary-grid grid grid-cols-3 gap-2 max-w-xl mx-auto mt-4 bg-emerald-50 border border-emerald-200 rounded-2xl p-2.5">',
+        '    <div><span class="text-[10px] font-bold text-slate-500 block uppercase">Rata-Rata Nilai</span><span class="cert-summary-val text-base sm:text-lg font-black text-emerald-700">' + summary.avgQuiz + '%</span></div>',
+        '    <div><span class="text-[10px] font-bold text-slate-500 block uppercase">Total Bintang</span><span class="cert-summary-val text-base sm:text-lg font-black text-amber-600">⭐ ' + summary.totalStars + '</span></div>',
+        '    <div><span class="text-[10px] font-bold text-slate-500 block uppercase">Predikat Akhir</span><span class="cert-summary-val text-xs sm:text-sm font-black text-purple-700">' + escapeHtml(pred.short) + ' ' + pred.emoji + '</span></div>',
         '  </div>',
-        '  <div class="mt-5 flex flex-col sm:flex-row items-center justify-between max-w-2xl mx-auto pt-3 border-t border-amber-200/80 gap-4 text-xs">',
-        '    <div class="text-center sm:text-left">',
+        '  <div class="cert-footer-row mt-5 flex flex-col sm:flex-row items-center justify-between max-w-2xl mx-auto pt-3 border-t border-amber-200/80 gap-4 text-xs">',
+        '    <div class="cert-footer-meta text-center sm:text-left">',
         '      <p class="font-bold text-slate-400">Nomor Sertifikat: <span class="text-slate-700 font-black">' + escapeHtml(certCode) + '</span></p>',
         '      <p class="font-bold text-slate-400 mt-0.5">Diterbitkan di Gresik, <span class="text-slate-700 font-extrabold">' + escapeHtml(issueDate) + '</span></p>',
         '    </div>',
-        '    <div class="text-center">',
+        '    <div class="cert-footer-sign text-center">',
         '      <p class="font-bold text-slate-500">Pembimbing &amp; Pengembang LMS,</p>',
-        '      <p class="font-arabic-tight text-xl font-bold text-emerald-700" dir="rtl">' + CONFIG.DEVELOPER_ARABIC + '</p>',
+        '      <p class="cert-footer-arabic font-arabic-tight text-xl font-bold text-emerald-700" dir="rtl">' + CONFIG.DEVELOPER_ARABIC + '</p>',
         '      <div class="w-40 border-b-2 border-slate-400 my-0.5 mx-auto"></div>',
         '      <p class="text-sm font-black text-slate-800">' + CONFIG.DEVELOPER_NAME + '</p>',
         '    </div>',
@@ -1095,32 +1095,32 @@
       '  <div class="absolute top-3 right-4 text-2xl opacity-45 select-none">🌿</div>',
       '  <div class="absolute bottom-3 left-4 text-2xl opacity-45 select-none">✨</div>',
       '  <div class="absolute bottom-3 right-4 text-2xl opacity-45 select-none">✨</div>',
-      '  <img src="' + CONFIG.LOGO_URL + '" alt="Logo Ustad Ilmi" class="w-16 h-16 sm:w-20 sm:h-20 mx-auto object-contain mb-2 rounded-xl" onerror="this.onerror=null;this.src=\'' + CONFIG.LOGO_FALLBACK + '\';" />',
-      '  <p class="font-arabic-tight text-2xl sm:text-3xl font-bold ' + theme.certAccent + '" dir="rtl">شَهَادَةُ التَّقْدِيْرِ</p>',
-      '  <h2 class="text-2xl sm:text-4xl font-black text-slate-800 uppercase tracking-wide mt-1">Sertifikat Kelulusan Level ' + meta.id + '</h2>',
+      '  <img src="' + CONFIG.LOGO_URL + '" alt="Logo Ustad Ilmi" class="cert-logo-img w-16 h-16 sm:w-20 sm:h-20 mx-auto object-contain mb-2 rounded-xl" onerror="this.onerror=null;this.src=\'' + CONFIG.LOGO_FALLBACK + '\';" />',
+      '  <p class="cert-arabic-title font-arabic-tight text-2xl sm:text-3xl font-bold ' + theme.certAccent + '" dir="rtl">شَهَادَةُ التَّقْدِيْرِ</p>',
+      '  <h2 class="cert-main-title text-2xl sm:text-4xl font-black text-slate-800 uppercase tracking-wide mt-1">Sertifikat Kelulusan Level ' + meta.id + '</h2>',
       '  <p class="text-xs sm:text-sm font-extrabold text-amber-600 uppercase tracking-widest mt-1">' + escapeHtml(meta.grade) + ' • ' + escapeHtml(meta.title) + '</p>',
       '  <div class="my-5">',
       '    <p class="text-xs sm:text-sm text-slate-500 font-bold">Diberikan dengan bangga kepada:</p>',
-      '    <div class="mt-2 inline-block px-6 sm:px-10 py-1.5 border-b-4 ' + theme.certBorder + '">',
-      '      <h3 class="text-2xl sm:text-4xl font-black ' + theme.certAccent + '">' + safeName + '</h3>',
+      '    <div class="cert-student-wrap mt-2 inline-block px-6 sm:px-10 py-1.5 border-b-4 ' + theme.certBorder + '">',
+      '      <h3 class="cert-student-name text-2xl sm:text-4xl font-black ' + theme.certAccent + '">' + safeName + '</h3>',
       '    </div>',
-      '    <p class="mt-4 text-xs sm:text-base text-slate-600 font-semibold max-w-2xl mx-auto leading-relaxed">',
+      '    <p class="cert-desc mt-4 text-xs sm:text-base text-slate-600 font-semibold max-w-2xl mx-auto leading-relaxed">',
       '      Telah menuntaskan materi, mini game <em>' + escapeHtml(meta.gameName) + '</em>, dan kuis kelulusan (ambang ' + CONFIG.PASS_THRESHOLD + '%) pada <strong>Level ' + meta.id + ' (' + escapeHtml(meta.arabicTitle) + ')</strong> sehingga mampu ' + escapeHtml(meta.certCompetency) + '.',
       '    </p>',
       '  </div>',
-      '  <div class="grid grid-cols-3 gap-2 sm:gap-4 max-w-lg mx-auto my-5 p-4 rounded-2xl border-2 ' + theme.certSoft + '">',
-      '    <div><span class="text-[11px] font-bold text-slate-500 block">Nilai Kuis</span><span class="text-lg sm:text-xl font-black ' + theme.certAccent + '">' + lv.quizBest + '%</span></div>',
-      '    <div><span class="text-[11px] font-bold text-slate-500 block">Skor Game</span><span class="text-lg sm:text-xl font-black text-amber-600">🎮 ' + lv.gameBest + '</span></div>',
-      '    <div><span class="text-[11px] font-bold text-slate-500 block">Predikat</span><span class="text-xs sm:text-base font-black text-purple-700">' + escapeHtml(pred.short) + ' ' + pred.emoji + '</span></div>',
+      '  <div class="cert-summary-grid grid grid-cols-3 gap-2 sm:gap-4 max-w-lg mx-auto my-5 p-4 rounded-2xl border-2 ' + theme.certSoft + '">',
+      '    <div><span class="text-[11px] font-bold text-slate-500 block">Nilai Kuis</span><span class="cert-summary-val text-lg sm:text-xl font-black ' + theme.certAccent + '">' + lv.quizBest + '%</span></div>',
+      '    <div><span class="text-[11px] font-bold text-slate-500 block">Skor Game</span><span class="cert-summary-val text-lg sm:text-xl font-black text-amber-600">🎮 ' + lv.gameBest + '</span></div>',
+      '    <div><span class="text-[11px] font-bold text-slate-500 block">Predikat</span><span class="cert-summary-val text-xs sm:text-base font-black text-purple-700">' + escapeHtml(pred.short) + ' ' + pred.emoji + '</span></div>',
       '  </div>',
-      '  <div class="mt-6 flex flex-col sm:flex-row items-center justify-between max-w-xl mx-auto pt-4 border-t border-slate-200 gap-5 text-xs sm:text-sm">',
-      '    <div class="text-center sm:text-left">',
+      '  <div class="cert-footer-row mt-6 flex flex-col sm:flex-row items-center justify-between max-w-xl mx-auto pt-4 border-t border-slate-200 gap-5 text-xs sm:text-sm">',
+      '    <div class="cert-footer-meta text-center sm:text-left">',
       '      <p class="font-bold text-slate-400">Kode Sertifikat: <span class="text-slate-700 font-black">' + escapeHtml(certCode) + '</span></p>',
       '      <p class="font-bold text-slate-400 mt-0.5">Gresik, <span class="text-slate-700 font-extrabold">' + escapeHtml(issueDate) + '</span></p>',
       '    </div>',
-      '    <div class="text-center">',
+      '    <div class="cert-footer-sign text-center">',
       '      <p class="text-xs text-slate-500 font-bold">Pembimbing &amp; Pengembang LMS,</p>',
-      '      <p class="font-arabic-tight text-xl font-bold text-emerald-700" dir="rtl">' + CONFIG.DEVELOPER_ARABIC + '</p>',
+      '      <p class="cert-footer-arabic font-arabic-tight text-xl font-bold text-emerald-700" dir="rtl">' + CONFIG.DEVELOPER_ARABIC + '</p>',
       '      <div class="w-40 border-b-2 border-slate-400 my-1 mx-auto"></div>',
       '      <p class="text-sm sm:text-base font-black text-slate-800">' + CONFIG.DEVELOPER_NAME + '</p>',
       '    </div>',
@@ -1156,12 +1156,16 @@
     els.stage.innerHTML = html;
 
     els.modal.classList.remove("hidden");
+    document.body.classList.add("cert-modal-open");
     playSound("cert");
   }
 
   function closeCertificate() {
     const modal = document.getElementById("lms-cert-modal");
+    const stage = document.getElementById("cert-print-stage");
     if (modal) modal.classList.add("hidden");
+    if (stage) stage.innerHTML = "";
+    document.body.classList.remove("cert-modal-open", "printing-cert");
   }
 
   function printCertificate() {
@@ -1176,7 +1180,6 @@
 
     setTimeout(function () {
       global.print();
-      setTimeout(cleanup, 1500);
     }, 80);
   }
 

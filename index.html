@@ -2,7 +2,12 @@
 <html lang="id" dir="ltr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Arabic Fun Club 76" />
+  <meta name="theme-color" content="#10B981" />
   <title>Arabic Fun Club 76 — Ustad Ilmi</title>
 
   <!-- Tailwind CSS -->
@@ -42,6 +47,19 @@
       <!-- Dekorasi Sudut -->
       <div class="absolute -top-12 -right-12 w-36 h-36 bg-amber-100 rounded-full opacity-60 pointer-events-none"></div>
       <div class="absolute -bottom-12 -left-12 w-36 h-36 bg-emerald-100 rounded-full opacity-60 pointer-events-none"></div>
+
+      <!-- Tombol Layar Penuh (Halaman Login) -->
+      <button
+        type="button"
+        onclick="toggleFullscreenMode()"
+        data-fullscreen-btn
+        title="Mode Layar Penuh (Sembunyikan Link Browser)"
+        aria-label="Aktifkan atau keluar mode layar penuh"
+        class="absolute top-3 right-3 z-20 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-extrabold text-[11px] sm:text-xs shadow-sm transition cursor-pointer"
+      >
+        <span data-fs-icon>⛶</span>
+        <span data-fs-label>Layar Penuh</span>
+      </button>
 
       <!-- Identitas Aplikasi & Pengembang -->
       <div class="text-center relative z-10">
@@ -198,11 +216,25 @@
           <button type="button" data-portal-nav="certificates" onclick="switchPortalTab('certificates')" class="portal-nav-btn px-4 py-2 rounded-xl font-extrabold text-sm transition cursor-pointer">
             🏆 Sertifikat <span id="nav-cert-count">(0/7)</span>
           </button>
+          <button type="button" onclick="openChatBotModal()" class="px-4 py-2 rounded-xl font-extrabold text-sm transition cursor-pointer text-slate-600 hover:bg-white hover:text-emerald-700">
+            🤖 Chat Bot
+          </button>
         </nav>
 
-        <!-- Kanan: Bintang & Keluar -->
-        <div class="flex items-center gap-2 shrink-0">
-          <div class="flex items-center gap-1.5 bg-amber-100 border-2 border-amber-300 px-3 py-1.5 rounded-2xl" title="Total Bintang">
+        <!-- Kanan: Layar Penuh, Bintang & Keluar -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button
+            type="button"
+            onclick="toggleFullscreenMode()"
+            data-fullscreen-btn
+            title="Mode Layar Penuh (Sembunyikan Link Browser)"
+            aria-label="Aktifkan atau keluar mode layar penuh"
+            class="p-2 sm:px-3 sm:py-2 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-extrabold text-xs sm:text-sm transition cursor-pointer inline-flex items-center gap-1"
+          >
+            <span data-fs-icon class="text-sm sm:text-base leading-none">⛶</span>
+            <span data-fs-label class="hidden sm:inline">Layar Penuh</span>
+          </button>
+          <div class="flex items-center gap-1.5 bg-amber-100 border-2 border-amber-300 px-2.5 sm:px-3 py-1.5 rounded-2xl" title="Total Bintang">
             <span class="text-base">⭐</span>
             <span id="header-stars" class="font-black text-amber-800 text-sm sm:text-base">0</span>
           </div>
@@ -465,6 +497,10 @@
       <button type="button" data-portal-nav="certificates" onclick="switchPortalTab('certificates')" class="portal-mobile-btn flex flex-col items-center justify-center py-1 px-3 rounded-xl flex-1 transition cursor-pointer">
         <span class="text-xl leading-none">🏆</span>
         <span class="text-[11px] font-extrabold mt-1">Sertifikat</span>
+      </button>
+      <button type="button" onclick="openChatBotModal()" class="flex flex-col items-center justify-center py-1 px-3 rounded-xl flex-1 transition cursor-pointer text-slate-500 hover:text-emerald-700">
+        <span class="text-xl leading-none">🤖</span>
+        <span class="text-[11px] font-extrabold mt-1">Chat Bot</span>
       </button>
     </nav>
   </div>
@@ -895,6 +931,217 @@
         document.getElementById("portal-app").classList.add("hidden");
         renderSavedProfilesOnLogin();
       }
+    });
+  </script>
+  <!-- ===================================================================== -->
+  <!-- TAMBAHAN MODAL CHAT BOT (Memuat chatboot.html tanpa mengubah apapun)  -->
+  <!-- ===================================================================== -->
+  <div id="chatbot-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4" onclick="if (event.target === this) closeChatBotModal()">
+    <div class="w-full max-w-3xl h-[92vh] bg-white rounded-3xl shadow-2xl border-4 border-emerald-200 overflow-hidden flex flex-col">
+      <div class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-4 py-2.5 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2 font-black text-sm sm:text-base">
+          <span>🤖</span>
+          <span>Chat Bot Arabic Fun Club 76</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="chatboot.html" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-xl bg-white/20 hover:bg-white/30 text-white font-extrabold text-xs transition">
+            ↗️ Tab Baru
+          </a>
+          <button type="button" onclick="closeChatBotModal()" class="px-3 py-1 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-extrabold text-xs transition cursor-pointer">
+            ✕ Tutup
+          </button>
+        </div>
+      </div>
+      <iframe
+        id="chatbot-iframe"
+        src=""
+        title="Chat Bot Arabic Fun Club 76"
+        allow="clipboard-read; clipboard-write; autoplay"
+        class="w-full flex-1 border-0 bg-amber-50"
+      ></iframe>
+    </div>
+  </div>
+
+  <script>
+    function openChatBotModal() {
+      if (typeof LMS !== "undefined" && LMS.playSound) LMS.playSound("click");
+      const modal = document.getElementById("chatbot-modal");
+      const iframe = document.getElementById("chatbot-iframe");
+      if (iframe && !iframe.getAttribute("src")) {
+        iframe.setAttribute("src", "chatboot.html");
+      }
+      if (modal) modal.classList.remove("hidden");
+    }
+
+    function closeChatBotModal() {
+      const modal = document.getElementById("chatbot-modal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    window.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        const modal = document.getElementById("chatbot-modal");
+        if (modal && !modal.classList.contains("hidden")) closeChatBotModal();
+      }
+    });
+  </script>
+  <!-- ===================================================================== -->
+  <!-- TAMBAHAN MODE LAYAR PENUH (Sesuai Layar HP Tanpa Link Browser)        -->
+  <!-- ===================================================================== -->
+  <style>
+    html:fullscreen,
+    html:-webkit-full-screen,
+    html:-ms-fullscreen {
+      background-color: #FFFDF7;
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    html:fullscreen body,
+    html:-webkit-full-screen body {
+      min-height: 100dvh;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+  </style>
+
+  <!-- Panduan Layar Penuh Khusus iPhone/iPad (Safari) -->
+  <div id="ios-fullscreen-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if (event.target === this) closeIosFullscreenModal()">
+    <div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl border-4 border-emerald-200 p-5 text-center space-y-3 animate-pop">
+      <div class="text-4xl">📱</div>
+      <h3 class="text-lg font-black text-emerald-700">Layar Penuh di iPhone / iPad</h3>
+      <p class="text-xs sm:text-sm font-semibold text-slate-600 leading-relaxed">
+        Browser Safari membatasi tombol layar penuh otomatis. Agar tampil penuh tanpa link browser:
+      </p>
+      <ol class="text-left text-xs sm:text-sm font-bold text-slate-700 bg-emerald-50 border border-emerald-100 rounded-2xl p-3.5 space-y-1.5 list-decimal pl-7">
+        <li>Ketuk tombol <strong>Bagikan (⬆️)</strong> di bawah layar Safari.</li>
+        <li>Pilih <strong>Tambahkan ke Layar Utama</strong> (<em>Add to Home Screen</em>).</li>
+        <li>Buka ikon <strong>Arabic Fun Club 76</strong> dari layar utama HP.</li>
+      </ol>
+      <button type="button" onclick="closeIosFullscreenModal()" class="w-full py-2.5 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-sm border-b-4 border-emerald-700 btn-3d cursor-pointer">
+        Siap, Mengerti!
+      </button>
+    </div>
+  </div>
+
+  <script>
+    function getFullscreenElement() {
+      return document.fullscreenElement ||
+        document.webkitFullscreenElement ||
+        document.mozFullScreenElement ||
+        document.msFullscreenElement ||
+        null;
+    }
+
+    function isStandaloneApp() {
+      return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+        window.navigator.standalone === true;
+    }
+
+    function closeIosFullscreenModal() {
+      const m = document.getElementById("ios-fullscreen-modal");
+      if (m) m.classList.add("hidden");
+    }
+
+    function updateFullscreenButtonsUI() {
+      const isFs = Boolean(getFullscreenElement()) || isStandaloneApp();
+      document.querySelectorAll("[data-fullscreen-btn]").forEach(function (btn) {
+        const iconEl = btn.querySelector("[data-fs-icon]");
+        const labelEl = btn.querySelector("[data-fs-label]");
+        if (isFs) {
+          if (iconEl) iconEl.textContent = "✕";
+          if (labelEl) labelEl.textContent = "Keluar Penuh";
+          btn.setAttribute("title", "Keluar dari Mode Layar Penuh");
+          btn.classList.remove("bg-emerald-50", "hover:bg-emerald-100", "text-emerald-700", "border-emerald-200");
+          btn.classList.add("bg-emerald-600", "hover:bg-emerald-700", "text-white", "border-emerald-700");
+        } else {
+          if (iconEl) iconEl.textContent = "⛶";
+          if (labelEl) labelEl.textContent = "Layar Penuh";
+          btn.setAttribute("title", "Mode Layar Penuh (Sembunyikan Link Browser)");
+          btn.classList.remove("bg-emerald-600", "hover:bg-emerald-700", "text-white", "border-emerald-700");
+          btn.classList.add("bg-emerald-50", "hover:bg-emerald-100", "text-emerald-700", "border-emerald-200");
+        }
+      });
+    }
+
+    function toggleFullscreenMode() {
+      if (typeof LMS !== "undefined" && LMS.playSound) LMS.playSound("click");
+
+      if (isStandaloneApp()) {
+        if (typeof LMS !== "undefined" && LMS.showToast) {
+          LMS.showToast("✅ Tampilan sudah dalam mode Layar Penuh aplikasi!", "success");
+        }
+        return;
+      }
+
+      const docEl = document.documentElement;
+      const isFs = Boolean(getFullscreenElement());
+
+      if (!isFs) {
+        const reqFn = docEl.requestFullscreen ||
+          docEl.webkitRequestFullscreen ||
+          docEl.mozRequestFullScreen ||
+          docEl.msRequestFullscreen;
+
+        if (!reqFn) {
+          const iosModal = document.getElementById("ios-fullscreen-modal");
+          if (iosModal) iosModal.classList.remove("hidden");
+          return;
+        }
+
+        try {
+          const result = docEl.requestFullscreen
+            ? docEl.requestFullscreen({ navigationUI: "hide" })
+            : reqFn.call(docEl);
+
+          if (result && typeof result.then === "function") {
+            result.then(function () {
+              updateFullscreenButtonsUI();
+              if (typeof LMS !== "undefined" && LMS.showToast) {
+                LMS.showToast("📱 Mode Layar Penuh aktif!", "success");
+              }
+            }).catch(function () {
+              const iosModal = document.getElementById("ios-fullscreen-modal");
+              if (iosModal) iosModal.classList.remove("hidden");
+            });
+          } else {
+            updateFullscreenButtonsUI();
+          }
+        } catch (err) {
+          const iosModal = document.getElementById("ios-fullscreen-modal");
+          if (iosModal) iosModal.classList.remove("hidden");
+        }
+      } else {
+        const exitFn = document.exitFullscreen ||
+          document.webkitExitFullscreen ||
+          document.mozCancelFullScreen ||
+          document.msExitFullscreen;
+
+        if (exitFn) {
+          try {
+            const res = exitFn.call(document);
+            if (res && typeof res.then === "function") {
+              res.then(updateFullscreenButtonsUI).catch(updateFullscreenButtonsUI);
+            } else {
+              updateFullscreenButtonsUI();
+            }
+          } catch (err) {
+            updateFullscreenButtonsUI();
+          }
+        }
+      }
+    }
+
+    ["fullscreenchange", "webkitfullscreenchange", "mozfullscreenchange", "MSFullscreenChange"].forEach(function (evt) {
+      document.addEventListener(evt, updateFullscreenButtonsUI);
+    });
+
+    window.addEventListener("DOMContentLoaded", updateFullscreenButtonsUI);
+    window.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeIosFullscreenModal();
     });
   </script>
 </body>
