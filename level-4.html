@@ -1,761 +1,1020 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Level 4: Profesi, Alamat, Kata Ganti & Huruf Jar — Madrasah Bahasa Arab SD</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="stylesheet" href="shared.css" />
-<script src="shared.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Level 4: Profesi, Alamat, Kata Ganti & Huruf Jar — Arabic Fun Club 76</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="shared.css" />
+  <script src="shared.js"></script>
 </head>
 <body class="min-h-screen flex flex-col">
 
-<!-- TOP NAVIGATION BAR -->
-<header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-slate-200/80 shadow-sm no-print">
-<div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
-<div class="flex items-center gap-2 sm:gap-3 min-w-0">
-<a href="index.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-xs sm:text-sm border-b-4 border-slate-300 btn-3d shrink-0">
-<span>🗺️</span>
-<span class="hidden sm:inline">Peta Level</span>
-<span class="sm:hidden">Beranda</span>
-</a>
-<div class="min-w-0">
-<div class="flex items-center gap-1.5">
-<span class="px-2 py-0.5 rounded-lg text-[10px] sm:text-xs font-black border bg-indigo-100 text-indigo-900 border-indigo-200">Level 4 • Kelas 4 SD</span>
-</div>
-<p class="text-xs sm:text-sm font-black text-slate-800 truncate">💼 Profesi, Alamat, Kata Ganti &amp; Huruf Jar</p>
-</div>
-</div>
-
-<div class="flex items-center gap-2 shrink-0">
-<div class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200">
-<span class="text-base">🎓</span>
-<span id="hdr-student-name" class="text-xs font-black text-slate-700 max-w-[140px] truncate">Siswa</span>
-</div>
-<div class="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-50 border-2 border-amber-200">
-<span>⭐</span>
-<span id="hdr-stars" class="text-xs sm:text-sm font-black text-amber-700">0</span>
-</div>
-<button type="button" id="hdr-cert-btn" onclick="LMS.openCertificate('level', 4)" class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-black text-xs border-b-4 border-amber-700 btn-3d cursor-pointer">
-🏆 Sertifikat
-</button>
-</div>
-</div>
-</header>
-
-<!-- MAIN CONTENT -->
-<main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-5">
-
-<!-- HERO BANNER -->
-<section class="rounded-3xl bg-gradient-to-br from-indigo-500 via-blue-600 to-indigo-600 text-white p-5 sm:p-7 shadow-xl relative overflow-hidden">
-<div class="absolute -right-6 -top-6 text-8xl sm:text-9xl opacity-15 select-none pointer-events-none">💼</div>
-<div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-<div class="space-y-2 max-w-2xl">
-<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-black">
-<span>💼 Kelas 4 SD</span>
-<span>•</span>
-<span>Edisi SD Gresik</span>
-</div>
-<h1 class="text-2xl sm:text-3xl font-black leading-tight">Profesi, Alamat, Kata Ganti &amp; Huruf Jar</h1>
-<p class="font-arabic-tight text-2xl sm:text-3xl font-bold text-indigo-100" dir="rtl">الْمِهْنَةُ وَالْعُنْوَانُ</p>
-<p class="text-xs sm:text-sm text-white/95 font-semibold leading-relaxed">Belajar angka puluhan 40–100 &amp; alamat rumah, berbagai profesi (Al-Mihnah), kata ganti tunggal (Dhamir), serta kata depan tempat (Huruf Jar).</p>
-<p class="text-[11px] sm:text-xs text-white/90 font-bold bg-black/15 inline-block px-3 py-1.5 rounded-xl">
-📍 Konteks Gresik: Mengenal profesi warga sekitar (guru, pedagang, nelayan pesisir Gresik), menyebutkan nomor rumah, dan letak benda di sekolah.
-</p>
-</div>
-<div class="flex flex-row md:flex-col gap-2 shrink-0">
-<button type="button" data-speak="الْمِهْنَةُ وَالْعُنْوَانُ" onclick="LMS.speakFromButton(this)" class="px-4 py-2.5 rounded-2xl bg-white/20 hover:bg-white/30 border border-white/40 text-white font-black text-xs sm:text-sm btn-3d cursor-pointer">
-🔊 Dengar Judul Arab
-</button>
-<button type="button" onclick="switchTab('quiz')" class="px-4 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-black text-xs sm:text-sm border-b-4 border-amber-600 btn-3d cursor-pointer">
-🎯 Langsung ke Kuis
-</button>
-</div>
-</div>
-</section>
-
-<!-- LMS CHECKLIST BAR -->
-<section id="lms-checklist-wrap"></section>
-
-<!-- NAVIGATION TABS -->
-<nav class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="tabs-nav" aria-label="Navigasi Materi"></nav>
-
-<!-- TAB PANELS CONTAINER -->
-<div id="tab-panels" class="space-y-5">
-
-<!-- BAB 1: ANGKA 40-100 & ALAMAT -->
-<section id="panel-bab1" class="tab-panel animate-pop space-y-5">
-<div class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-slate-200 shadow-sm space-y-5">
-<div>
-<span class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-indigo-900 text-xs font-black mb-1">Bab 1 • Angka 40–100 &amp; Alamat</span>
-<h2 class="text-xl sm:text-2xl font-black text-slate-800">Angka Puluhan (40–100) &amp; Kosakata Alamat Rumah</h2>
-<p class="text-xs sm:text-sm text-slate-500 font-semibold mt-1">Pola puluhan diakhiri <strong>ـُوْنَ (-una)</strong> seperti <strong>أَرْبَعُوْنَ (40)</strong> hingga <strong>تِسْعُوْنَ (90)</strong>, sedangkan seratus adalah <strong>مِائَةٌ (mi'atun)</strong>.</p>
-</div>
-<div id="l4-nums-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-2.5"></div>
-<h3 class="text-sm font-black text-indigo-800 uppercase pt-2">🏡 Kosakata Alamat (الْعُنْوَانُ)</h3>
-<div id="l4-addr-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
-<div class="p-4 rounded-2xl bg-indigo-50 border-2 border-indigo-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-<div class="space-y-1">
-<span class="text-xs font-black text-indigo-700 uppercase">📌 Contoh Menyebut Alamat di Gresik</span>
-<p class="font-arabic text-2xl sm:text-3xl font-bold text-slate-900" dir="rtl">عُنْوَانُ بَيْتِي فِي شَارِعِ وَالِي سُوْنْغُو رَقْمُ خَمْسِيْنَ</p>
-<p class="text-xs sm:text-sm font-bold text-slate-700">"Alamat rumahku di Jalan Walisongo nomor 50."</p>
-</div>
-<button type="button" data-speak="عُنْوَانُ بَيْتِي فِي شَارِعِ وَالِي سُوْنْغُو رَقْمُ خَمْسِيْنَ" onclick="LMS.speakFromButton(this)" class="px-4 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-black text-xs border-b-4 border-indigo-700 btn-3d cursor-pointer shrink-0">
-🔊 Dengar Contoh
-</button>
-</div>
-</div>
-</section>
-
-<!-- BAB 2: PROFESI (AL-MIHNAH) -->
-<section id="panel-bab2" class="tab-panel hidden animate-pop space-y-5">
-<div class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-slate-200 shadow-sm space-y-5">
-<div>
-<span class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-indigo-900 text-xs font-black mb-1">Bab 2 • Al-Mihnah (الْمِهْنَةُ)</span>
-<h2 class="text-xl sm:text-2xl font-black text-slate-800">Profesi Muzakkar (Laki-laki) &amp; Muannats (Perempuan)</h2>
-<p class="text-xs sm:text-sm text-slate-500 font-semibold mt-1">Untuk mengubah profesi laki-laki menjadi perempuan, cukup tambahkan <strong>Ta Marbuthah (ة)</strong> di akhir kata! Klik kartu untuk mendengar suaranya.</p>
-</div>
-<div id="l4-prof-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
-<div class="p-4 rounded-2xl bg-sky-50 border-2 border-sky-200 text-xs sm:text-sm font-bold text-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-<div>
-<span class="text-sky-800 font-black block">🐟 Profesi Khas Pesisir Gresik</span>
-Nelayan: <span class="font-arabic text-xl text-slate-900">صَيَّادُ السَّمَكِ</span> (Shayyadus-samaki) • Pedagang Ikan Bandeng: <span class="font-arabic text-xl text-slate-900">تَاجِرُ السَّمَكِ</span> (Tajirus-samaki)
-</div>
-<button type="button" data-speak="صَيَّادُ السَّمَكِ" onclick="LMS.speakFromButton(this)" class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-black text-xs border-b-4 border-sky-700 btn-3d cursor-pointer shrink-0">
-🔊 Dengar Nelayan
-</button>
-</div>
-</div>
-</section>
-
-<!-- BAB 3: KATA GANTI (DHAMIR) -->
-<section id="panel-bab3" class="tab-panel hidden animate-pop space-y-5">
-<div class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-slate-200 shadow-sm space-y-5">
-<div>
-<span class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-indigo-900 text-xs font-black mb-1">Bab 3 • Adh-Dhamair (الضَّمَائِرُ)</span>
-<h2 class="text-xl sm:text-2xl font-black text-slate-800">5 Kata Ganti Tunggal &amp; Lab Kalimat Profesi</h2>
-<p class="text-xs sm:text-sm text-slate-500 font-semibold mt-1">Kata ganti <strong>أَنْتَ / هُوَ</strong> dipasangkan dengan profesi Muzakkar, sedangkan <strong>أَنْتِ / هِيَ</strong> dipasangkan dengan profesi Muannats (berakhiran ة).</p>
-</div>
-<div id="l4-dhamir-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
-
-<div class="p-5 rounded-3xl bg-slate-50 border-2 border-slate-200 space-y-4">
-<div class="space-y-2">
-<p class="text-xs font-black text-slate-500 uppercase">1️⃣ Pilih Kata Ganti (Dhamir):</p>
-<div id="l4-dhamir-btns" class="flex flex-wrap gap-2"></div>
-</div>
-<div class="space-y-2">
-<p class="text-xs font-black text-slate-500 uppercase">2️⃣ Pilih Profesi:</p>
-<div id="l4-dhamir-prof-btns" class="flex flex-wrap gap-2"></div>
-</div>
-<div id="l4-dhamir-stage" class="p-5 rounded-2xl bg-white border-2 border-indigo-300 text-center space-y-2"></div>
-</div>
-</div>
-</section>
-
-<!-- BAB 4: HURUF JAR & KATA TEMPAT -->
-<section id="panel-bab4" class="tab-panel hidden animate-pop space-y-5">
-<div class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-slate-200 shadow-sm space-y-5">
-<div>
-<span class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-indigo-900 text-xs font-black mb-1">Bab 4 • Huruf Jar &amp; Zharaf Makan</span>
-<h2 class="text-xl sm:text-2xl font-black text-slate-800">Kata Depan Tempat &amp; Aturan Emas Kasrah (ـِ)</h2>
-<p class="text-xs sm:text-sm text-slate-500 font-semibold mt-1">Ingat aturan penting: kata benda yang datang <strong>setelah Huruf Jar atau Kata Tempat</strong> harakat akhirnya berubah menjadi <strong>Kasrah (ـِ)</strong>! Contoh: الْفَصْلُ ➡️ فِي الْفَصْلِ.</p>
-</div>
-<div id="l4-jar-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
-<div class="p-5 rounded-3xl bg-slate-50 border-2 border-slate-200 space-y-4">
-<p class="text-xs font-black text-slate-500 uppercase">🧪 Lab Kalimat Lokasi — Klik tombol untuk melihat perubahan harakat Kasrah:</p>
-<div id="l4-loc-btns" class="flex flex-wrap gap-2"></div>
-<div id="l4-loc-stage" class="p-5 rounded-2xl bg-white border-2 border-indigo-300 text-center space-y-2"></div>
-</div>
-</div>
-</section>
-
-<!-- MINI GAME PANEL -->
-<section id="panel-game" class="tab-panel hidden animate-pop">
-<div class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-slate-200 shadow-sm space-y-5">
-<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
-<div>
-<span class="inline-block px-3 py-1 rounded-full text-xs font-black border bg-indigo-100 text-indigo-900 border-indigo-200 mb-1">🎮 Mini Game Level 4</span>
-<h2 class="text-xl sm:text-2xl font-black text-slate-800">Tebak Profesi, Dhamir &amp; Lokasi</h2>
-<p class="text-xs sm:text-sm text-slate-500 font-semibold mt-0.5">Selesaikan 8 ronde tantangan seru untuk mencentang syarat Mini Game (+20 ⭐)!</p>
-</div>
-<div class="flex items-center gap-2">
-<div class="px-3 py-2 rounded-2xl bg-amber-50 border-2 border-amber-200 text-center">
-<span class="text-[10px] font-bold text-slate-500 block uppercase">Skor</span>
-<span id="game-score" class="text-lg font-black text-amber-600">0</span>
-</div>
-<div class="px-3 py-2 rounded-2xl bg-slate-50 border-2 border-slate-200 text-center">
-<span class="text-[10px] font-bold text-slate-500 block uppercase">Ronde</span>
-<span id="game-round" class="text-lg font-black text-slate-700">1/8</span>
-</div>
-</div>
-</div>
-
-<div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
-<div id="game-progress-bar" class="h-full bg-indigo-500 transition-all duration-300" style="width: 0%"></div>
-</div>
-
-<div id="game-stage" class="space-y-4"></div>
-</div>
-</section>
-
-<!-- QUIZ EVALUATION PANEL -->
-<section id="panel-quiz" class="tab-panel hidden animate-pop">
-<div class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-slate-200 shadow-sm space-y-5">
-<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
-<div>
-<span class="inline-block px-3 py-1 rounded-full text-xs font-black border bg-indigo-100 text-indigo-900 border-indigo-200 mb-1">🎯 Kuis Evaluasi Level 4</span>
-<h2 class="text-xl sm:text-2xl font-black text-slate-800">Ujian Kelulusan Kelas 4 SD (10 Soal)</h2>
-<p class="text-xs sm:text-sm text-slate-500 font-semibold mt-0.5">Target lulus minimal <strong>75%</strong> (minimal 8 benar dari 10 soal) untuk membuka Sertifikat &amp; Level 5.</p>
-</div>
-<button type="button" onclick="initQuiz()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-xs sm:text-sm border-b-4 border-slate-300 btn-3d cursor-pointer self-start sm:self-center">
-🔄 Mulai Ulang Kuis
-</button>
-</div>
-
-<div id="quiz-container" class="space-y-4"></div>
-</div>
-</section>
-</div>
-
-<!-- BOTTOM LESSON COMPLETION CTA -->
-<section id="lesson-done-banner" class="bg-white rounded-3xl p-5 border-2 border-emerald-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
-<div class="flex items-start gap-3">
-<div class="text-3xl">📖</div>
-<div>
-<h3 class="text-base sm:text-lg font-black text-slate-800">Sudah Selesai Membaca &amp; Mendengar Materi Level 4?</h3>
-<p class="text-xs sm:text-sm text-slate-500 font-semibold">Klik tombol di samping untuk mencatat syarat <strong>Materi &amp; Audio</strong> (+25 ⭐), lalu lanjut ke Mini Game &amp; Kuis!</p>
-<p id="visited-tabs-info" class="text-[11px] font-extrabold text-indigo-700 mt-1"></p>
-</div>
-</div>
-<div class="flex flex-wrap items-center gap-2 shrink-0 w-full sm:w-auto">
-<button type="button" id="btn-mark-lesson" onclick="completeLessonStep()" class="flex-1 sm:flex-initial px-5 py-3 rounded-2xl bg-indigo-500 hover:bg-indigo-600 border-indigo-700 text-white font-black text-xs sm:text-sm border-b-4 btn-3d cursor-pointer">
-✅ Tandai Materi Selesai (+25 ⭐)
-</button>
-<button type="button" onclick="switchTab('game')" class="px-4 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-black text-xs sm:text-sm border-b-4 border-amber-700 btn-3d cursor-pointer">
-🎮 Ke Mini Game ➡️
-</button>
-</div>
-</section>
-
-</main>
-
-<footer class="mt-8 py-5 border-t border-slate-200/80 bg-white/70 text-center text-xs text-slate-500 font-bold no-print">
-<p>Madrasah Bahasa Arab Anak • Edisi SD Gresik • Pengembang: <span class="text-slate-700 font-black">Ustad Ilmi</span></p>
-</footer>
-
-<script>
-(function () {
-"use strict";
-
-const LEVEL_ID = 4;
-const NEXT_FILE = "level-5.html";
-const TAB_ACTIVE_CLASS = "bg-indigo-500 text-white border-indigo-700 shadow-md";
-
-if (!window.LMS) {
-const mockProfile = { studentName: "Santri Preview", stars: 0, unlockedLevel: 6, levels: {} };
-for (let i = 1; i <= 6; i++) {
-mockProfile.levels[i] = { lessonsDone: false, gameDone: false, gameBest: 0, quizBest: 0, quizAttempts: 0, passed: false, starsEarned: 0 };
-}
-window.LMS = {
-CONFIG: { PASS_THRESHOLD: 75 },
-guardLevelAccess: function () { return true; },
-getActiveProfile: function () { return mockProfile; },
-getPredicate: function (pct) {
-if (pct >= 90) return { label: "Mumtaz (Istimewa)", short: "Mumtaz", emoji: "👑" };
-if (pct >= 80) return { label: "Jayyid Jiddan (Sangat Baik)", short: "Jayyid Jiddan", emoji: "🌟" };
-if (pct >= 75) return { label: "Jayyid (Lulus Baik)", short: "Jayyid", emoji: "🏅" };
-return { label: "Terus Berlatih", short: "Belum Lulus", emoji: "💪" };
-},
-playSound: function () {},
-launchConfetti: function () {},
-showToast: function (msg) { console.log("[Toast]", msg); },
-speakArabic: function (txt) {
-if ("speechSynthesis" in window) {
-window.speechSynthesis.cancel();
-const u = new SpeechSynthesisUtterance(txt);
-u.lang = "ar-SA";
-u.rate = 0.85;
-window.speechSynthesis.speak(u);
-}
-},
-speakFromButton: function (btn) { window.LMS.speakArabic(btn.getAttribute("data-speak") || ""); },
-markLessonDone: function (id) { mockProfile.levels[id].lessonsDone = true; mockProfile.stars += 25; return { firstTime: true, graduation: { justPassed: false, passed: false, missing: [] } }; },
-recordGameResult: function (id, score) { mockProfile.levels[id].gameDone = true; mockProfile.levels[id].gameBest = Math.max(mockProfile.levels[id].gameBest, score); mockProfile.stars += 20; return { firstDone: true, graduation: { justPassed: false, passed: false, missing: [] } }; },
-recordQuizResult: function (id, c, t) {
-const pct = Math.round((c / t) * 100);
-mockProfile.levels[id].quizBest = Math.max(mockProfile.levels[id].quizBest, pct);
-const passed = pct >= 75 && mockProfile.levels[id].lessonsDone && mockProfile.levels[id].gameDone;
-if (passed) mockProfile.levels[id].passed = true;
-return { percent: pct, passedQuiz: pct >= 75, quizBest: mockProfile.levels[id].quizBest, graduation: { justPassed: passed, passed: passed, missing: [] } };
-},
-openCertificate: function () { alert("Buka melalui index.html dengan shared.js untuk mencetak sertifikat resmi."); },
-renderLevelChecklistHTML: function (id) {
-const lv = mockProfile.levels[id];
-return '<div class="bg-white rounded-3xl p-4 border-2 border-slate-200 text-xs font-bold flex flex-wrap gap-2">Mode Preview — Materi: ' + (lv.lessonsDone ? "✅" : "⏳") + ' | Mini Game: ' + (lv.gameDone ? "✅" : "⏳") + ' | Kuis: ' + lv.quizBest + '%</div>';
-}
-};
-}
-
-if (!LMS.guardLevelAccess(LEVEL_ID)) return;
-
-const TABS = [
-{ id: "bab1", label: "🔢 1. Angka 40–100 & Alamat" },
-{ id: "bab2", label: "💼 2. Profesi (الْمِهْنَةُ)" },
-{ id: "bab3", label: "👤 3. Kata Ganti (الضَّمَائِرُ)" },
-{ id: "bab4", label: "📍 4. Huruf Jar & Lokasi" },
-{ id: "game", label: "🎮 Mini Game" },
-{ id: "quiz", label: "🎯 Kuis (10 Soal)" }
-];
-const MATERIAL_TAB_IDS = TABS.filter(function (t) { return t.id !== "game" && t.id !== "quiz"; }).map(function (t) { return t.id; });
-const visitedMaterialTabs = new Set([MATERIAL_TAB_IDS[0]]);
-
-const GAME_ROUNDS = [
-{ badge: "Ronde 1 • Angka Puluhan", prompt: "Berapakah angka 'خَمْسُوْنَ'?", arabic: "خَمْسُوْنَ", speak: "خَمْسُوْنَ", options: [{ label: "40" }, { label: "50" }, { label: "60" }, { label: "70" }], answer: 1, explain: "خَمْسُوْنَ (Khamsuna) artinya 50." },
-{ badge: "Ronde 2 • Profesi", prompt: "Orang yang mengobati pasien di rumah sakit adalah...", options: [{ arabic: "فَلَّاحٌ", label: "Petani" }, { arabic: "طَبِيْبٌ", label: "Dokter" }, { arabic: "تَاجِرٌ", label: "Pedagang" }, { arabic: "شُرْطِيٌّ", label: "Polisi" }], answer: 1, explain: "طَبِيْبٌ (Thabibun) artinya Dokter laki-laki." },
-{ badge: "Ronde 3 • Kata Ganti (Dhamir)", prompt: "Lengkapi kalimat untuk guru perempuan: ... مُدَرِّسَةٌ", arabic: "... مُدَرِّسَةٌ", speak: "هِيَ مُدَرِّسَةٌ", options: [{ arabic: "هُوَ", label: "Dia (Laki-laki)" }, { arabic: "هِيَ", label: "Dia (Perempuan)" }, { arabic: "أَنْتَ", label: "Kamu (Laki-laki)" }], answer: 1, explain: "مُدَرِّسَةٌ berakhiran ة (Muannats), sehingga dipasangkan dengan هِيَ (Dia perempuan)." },
-{ badge: "Ronde 4 • Kata Ganti (Dhamir)", prompt: "Kalimat yang tepat untuk 'Kamu (laki-laki) seorang murid' adalah...", options: [{ arabic: "أَنْتَ تِلْمِيْذٌ", label: "Anta tilmidzun" }, { arabic: "أَنْتِ تِلْمِيْذٌ", label: "Anti tilmidzun" }, { arabic: "أَنْتَ تِلْمِيْذَةٌ", label: "Anta tilmidzatun" }, { arabic: "هِيَ تِلْمِيْذٌ", label: "Hiya tilmidzun" }], answer: 0, explain: "أَنْتَ (Kamu laki-laki) harus berpasangan dengan تِلْمِيْذٌ (Muzakkar)." },
-{ badge: "Ronde 5 • Kosakata Alamat", prompt: "Apa arti dari kata 'شَارِعٌ' pada alamat rumah?", arabic: "شَارِعٌ", speak: "شَارِعٌ", options: [{ label: "Nomor" }, { label: "Jalan" }, { label: "Desa" }, { label: "Telepon" }], answer: 1, explain: "شَارِعٌ (Syari'un) artinya Jalan." },
-{ badge: "Ronde 6 • Huruf Jar", prompt: "Buku ada DI ATAS meja. Kata depan yang tepat untuk melengkapi: الْكِتَابُ ... الْمَكْتَبِ", arabic: "الْكِتَابُ ... الْمَكْتَبِ", speak: "الْكِتَابُ عَلَى الْمَكْتَبِ", options: [{ arabic: "عَلَى", label: "Di atas" }, { arabic: "تَحْتَ", label: "Di bawah" }, { arabic: "وَرَاءَ", label: "Di belakang" }, { arabic: "إِلَى", label: "Ke" }], answer: 0, explain: "عَلَى ('Ala) artinya di atas." },
-{ badge: "Ronde 7 • Aturan Kasrah", prompt: "Setelah Huruf Jar 'فِي', penulisan kata 'الْمَسْجِدُ' berubah menjadi...", arabic: "فِي ...؟", options: [{ arabic: "فِي الْمَسْجِدُ", label: "Akhir Dhommah" }, { arabic: "فِي الْمَسْجِدَ", label: "Akhir Fathah" }, { arabic: "فِي الْمَسْجِدِ", label: "Akhir Kasrah" }], answer: 2, explain: "Huruf Jar (فِي) membuat kata sesudahnya berharakat akhir Kasrah: فِي الْمَسْجِدِ." },
-{ badge: "Ronde 8 • Angka 100", prompt: "Bahasa Arab dari angka 100 adalah...", options: [{ arabic: "ثَمَانُوْنَ", label: "Tsamanuna" }, { arabic: "تِسْعُوْنَ", label: "Tis'una" }, { arabic: "مِائَةٌ", label: "Mi'atun" }, { arabic: "سَبْعُوْنَ", label: "Sab'una" }], answer: 2, explain: "مِائَةٌ (Mi'atun) artinya 100." }
-];
-
-const QUIZ_QUESTIONS = [
-{ q: "Bahasa Arab dari angka 70 adalah...", arabicOptions: true, options: ["سِتُّوْنَ", "سَبْعُوْنَ", "ثَمَانُوْنَ", "تِسْعُوْنَ"], answer: 1, explain: "سَبْعُوْنَ (Sab'una) artinya 70." },
-{ q: "Nomor rumah Aisyah adalah 45. Bahasa Arab angka 45 adalah...", arabicOptions: true, options: ["خَمْسَةٌ وَأَرْبَعُوْنَ", "أَرْبَعَةٌ وَخَمْسُوْنَ", "خَمْسَةَ عَشَرَ", "أَرْبَعُوْنَ"], answer: 0, explain: "Satuan disebut dulu lalu puluhan: خَمْسَةٌ وَأَرْبَعُوْنَ (5 dan 40 = 45)." },
-{ q: "Apa arti dari kata 'الْعُنْوَانُ'?", arabic: "الْعُنْوَانُ", speak: "الْعُنْوَانُ", options: ["Profesi", "Alamat", "Nomor", "Jalan"], answer: 1, explain: "الْعُنْوَانُ (Al-'unwanu) artinya Alamat." },
-{ q: "Bentuk Muannats (perempuan) dari profesi 'تَاجِرٌ' (pedagang) adalah...", arabicOptions: true, options: ["تَاجِرَةٌ", "طَبِيْبَةٌ", "فَلَّاحَةٌ", "تِلْمِيْذَةٌ"], answer: 0, explain: "Menambahkan Ta Marbuthah (ة) pada تَاجِرٌ menghasilkan تَاجِرَةٌ (pedagang perempuan)." },
-{ q: "Ayahku bekerja di sawah menanam padi. Profesi ayahku adalah...", arabicOptions: true, options: ["شُرْطِيٌّ", "فَلَّاحٌ", "مُهَنْدِسٌ", "مُمَرِّضٌ"], answer: 1, explain: "فَلَّاحٌ (Fallahun) artinya Petani." },
-{ q: "Manakah kalimat yang BENAR secara pasangan Dhamir dan Profesi?", arabicOptions: true, options: ["هُوَ طَبِيْبَةٌ", "أَنْتِ مُدَرِّسٌ", "هِيَ مُمَرِّضَةٌ", "أَنْتَ تِلْمِيْذَةٌ"], answer: 2, explain: "هِيَ (Dia perempuan) cocok dengan مُمَرِّضَةٌ (Perawat perempuan, berakhiran ة)." },
-{ q: "Arti dari kalimat 'أَنَا تِلْمِيْذٌ فِي الْمَدْرَسَةِ الِابْتِدَائِيَّةِ' adalah...", arabic: "أَنَا تِلْمِيْذٌ", speak: "أَنَا تِلْمِيْذٌ", options: ["Kamu seorang guru", "Saya seorang murid", "Dia seorang dokter", "Saya seorang polisi"], answer: 1, explain: "أَنَا = Saya, تِلْمِيْذٌ = Murid (laki-laki)." },
-{ q: "Arti kata tempat 'أَمَامَ' adalah...", arabic: "أَمَامَ", speak: "أَمَامَ", options: ["Di belakang", "Di bawah", "Di depan", "Di samping"], answer: 2, explain: "أَمَامَ (Amama) artinya Di depan." },
-{ q: "Penulisan yang tepat untuk 'Di dalam kelas' dengan aturan kasrah adalah...", arabicOptions: true, options: ["فِي الْفَصْلُ", "فِي الْفَصْلَ", "فِي الْفَصْلِ", "عَلَى الْفَصْلُ"], answer: 2, explain: "Setelah Huruf Jar فِي, akhir kata الْفَصْلِ wajib berharakat Kasrah." },
-{ q: "Kalimat 'الْمَسْجِدُ بِجَانِبِ الْبَيْتِ' artinya...", arabic: "الْمَسْجِدُ بِجَانِبِ الْبَيْتِ", speak: "الْمَسْجِدُ بِجَانِبِ الْبَيْتِ", options: ["Masjid di depan sekolah", "Masjid di samping rumah", "Rumah di belakang masjid", "Taman di samping rumah"], answer: 1, explain: "الْمَسْجِدُ = Masjid, بِجَانِبِ = di samping, الْبَيْتِ = rumah." }
-];
-
-let currentTab = TABS[0].id;
-let gameIdx = 0;
-let gameScore = 0;
-let gameAnswered = false;
-let quizIdx = 0;
-let quizAnswers = [];
-let quizFinished = false;
-let selectedDhamirIdx = 0;
-let selectedProfIdx = 0;
-
-function escAttr(str) {
-return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-}
-
-function syncLMSHeader() {
-const prof = LMS.getActiveProfile();
-if (prof) {
-const nameEl = document.getElementById("hdr-student-name");
-const starEl = document.getElementById("hdr-stars");
-if (nameEl) nameEl.textContent = prof.studentName;
-if (starEl) starEl.textContent = prof.stars;
-const lv = prof.levels && prof.levels[LEVEL_ID];
-const certBtn = document.getElementById("hdr-cert-btn");
-if (certBtn && lv) {
-certBtn.classList.toggle("opacity-60", !lv.passed);
-certBtn.title = lv.passed ? "Buka Sertifikat Level " + LEVEL_ID : "Selesaikan Materi, Mini Game, dan Kuis >= 75%";
-}
-const lessonBtn = document.getElementById("btn-mark-lesson");
-if (lessonBtn && lv && lv.lessonsDone) {
-lessonBtn.innerHTML = "✅ Materi Sudah Tuntas!";
-lessonBtn.className = "flex-1 sm:flex-initial px-5 py-3 rounded-2xl bg-emerald-100 text-emerald-800 border-2 border-emerald-300 font-black text-xs sm:text-sm cursor-pointer";
-}
-}
-const wrap = document.getElementById("lms-checklist-wrap");
-if (wrap) wrap.innerHTML = LMS.renderLevelChecklistHTML(LEVEL_ID);
-const infoEl = document.getElementById("visited-tabs-info");
-if (infoEl) infoEl.textContent = "Bab materi yang sudah dibuka: " + visitedMaterialTabs.size + " dari " + MATERIAL_TAB_IDS.length + " bab (otomatis selesai jika semua bab dibuka).";
-}
-
-function renderTabsNav() {
-const nav = document.getElementById("tabs-nav");
-nav.innerHTML = TABS.map(function (t) {
-const active = t.id === currentTab;
-const cls = active ? TAB_ACTIVE_CLASS + " border-b-4" : "bg-white hover:bg-slate-50 text-slate-700 border-2 border-slate-200 border-b-4";
-return '<button type="button" onclick="switchTab(\'' + t.id + '\')" class="px-3.5 sm:px-4 py-2.5 rounded-2xl font-black text-xs sm:text-sm whitespace-nowrap btn-3d cursor-pointer transition-all ' + cls + '">' + t.label + '</button>';
-}).join("");
-}
-
-window.switchTab = function (tabId) {
-LMS.playSound("click");
-currentTab = tabId;
-document.querySelectorAll(".tab-panel").forEach(function (el) { el.classList.add("hidden"); });
-const target = document.getElementById("panel-" + tabId);
-if (target) target.classList.remove("hidden");
-
-if (MATERIAL_TAB_IDS.indexOf(tabId) !== -1) {
-visitedMaterialTabs.add(tabId);
-if (visitedMaterialTabs.size === MATERIAL_TAB_IDS.length) {
-const prof = LMS.getActiveProfile();
-if (prof && prof.levels[LEVEL_ID] && !prof.levels[LEVEL_ID].lessonsDone) LMS.markLessonDone(LEVEL_ID);
-}
-}
-
-const banner = document.getElementById("lesson-done-banner");
-if (banner) banner.classList.toggle("hidden", tabId === "game" || tabId === "quiz");
-
-renderTabsNav();
-syncLMSHeader();
-
-if (tabId === "game" && document.getElementById("game-stage").innerHTML.trim() === "") initGame();
-if (tabId === "quiz" && document.getElementById("quiz-container").innerHTML.trim() === "") initQuiz();
-window.scrollTo({ top: 120, behavior: "smooth" });
-};
-
-window.completeLessonStep = function () {
-const res = LMS.markLessonDone(LEVEL_ID);
-LMS.playSound("win");
-if (res && !res.firstTime) LMS.showToast("✅ Materi Level " + LEVEL_ID + " sudah tercatat selesai! Ayo lanjut Mini Game & Kuis.", "success");
-syncLMSHeader();
-};
-
-window.initGame = function () {
-gameIdx = 0; gameScore = 0; gameAnswered = false;
-renderGameRound();
-};
-
-function renderGameRound() {
-const stage = document.getElementById("game-stage");
-const scoreEl = document.getElementById("game-score");
-const roundEl = document.getElementById("game-round");
-const barEl = document.getElementById("game-progress-bar");
-
-if (gameIdx >= GAME_ROUNDS.length) {
-barEl.style.width = "100%";
-const res = LMS.recordGameResult(LEVEL_ID, gameScore, true);
-syncLMSHeader();
-LMS.playSound("win");
-LMS.launchConfetti(38);
-const passedLevel = res && res.graduation && res.graduation.passed;
-stage.innerHTML = [
-'<div class="text-center py-6 space-y-4 animate-pop">',
-'<div class="text-6xl animate-float">🎉</div>',
-'<h3 class="text-2xl font-black text-slate-800">Hebat! Mini Game Tuntas!</h3>',
-'<p class="text-sm text-slate-600 font-semibold">Kamu telah menuntaskan 8 ronde <strong>Tebak Profesi, Dhamir &amp; Lokasi</strong>.</p>',
-'<div class="inline-flex items-center gap-4 px-6 py-3 rounded-2xl bg-indigo-50 border-2 border-indigo-200">',
-'<div><span class="text-[11px] font-bold text-slate-500 block">Skor Akhir</span><span class="text-2xl font-black text-indigo-600">🎮 ' + gameScore + ' / ' + (GAME_ROUNDS.length * 10) + '</span></div>',
-'<div class="w-px h-10 bg-indigo-200"></div>',
-'<div><span class="text-[11px] font-bold text-slate-500 block">Status Syarat</span><span class="text-sm font-black text-emerald-700">✅ Mini Game Tuntas</span></div>',
-'</div>',
-'<div class="flex flex-wrap items-center justify-center gap-3 pt-2">',
-'<button type="button" onclick="initGame()" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-sm border-b-4 border-slate-300 btn-3d cursor-pointer">🔄 Main Lagi</button>',
-'<button type="button" onclick="switchTab(\'quiz\')" class="px-5 py-3 rounded-2xl bg-indigo-500 hover:bg-indigo-600 border-indigo-700 text-white font-black text-sm border-b-4 btn-3d cursor-pointer">🎯 Lanjut ke Kuis Evaluasi ➡️</button>',
-(passedLevel ? '<button type="button" onclick="LMS.openCertificate(\'level\', ' + LEVEL_ID + ')" class="px-5 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-black text-sm border-b-4 border-amber-700 btn-3d cursor-pointer">🏆 Buka Sertifikat Level ' + LEVEL_ID + '</button>' : ''),
-'</div></div>'
-].join("");
-return;
-}
-
-const r = GAME_ROUNDS[gameIdx];
-gameAnswered = false;
-scoreEl.textContent = gameScore;
-roundEl.textContent = (gameIdx + 1) + "/" + GAME_ROUNDS.length;
-barEl.style.width = Math.round((gameIdx / GAME_ROUNDS.length) * 100) + "%";
-
-const audioBtn = r.speak ? '<button type="button" data-speak="' + escAttr(r.speak) + '" onclick="LMS.speakFromButton(this)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-900 font-black text-xs border-b-2 border-indigo-300 btn-3d cursor-pointer">🔊 Dengar Suara Arab</button>' : "";
-
-stage.innerHTML = [
-'<div class="p-5 sm:p-6 rounded-3xl bg-indigo-50 border-indigo-200 border-2 text-center space-y-3">',
-'<span class="inline-block px-3 py-1 rounded-full bg-white text-slate-600 text-xs font-black shadow-sm">' + r.badge + '</span>',
-'<p class="text-sm sm:text-base font-extrabold text-slate-700">' + r.prompt + '</p>',
-(r.arabic ? '<p class="font-arabic text-3xl sm:text-4xl font-bold text-slate-900 py-1" dir="rtl">' + r.arabic + '</p>' : ''),
-audioBtn,
-'</div>',
-'<div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="game-options">',
-r.options.map(function (opt, idx) {
-return '<button type="button" onclick="pickGameOption(' + idx + ')" class="game-opt-btn p-4 rounded-2xl bg-white hover:bg-slate-50 border-2 border-slate-200 border-b-4 text-center font-black text-slate-800 btn-3d cursor-pointer transition-all">' +
-(opt.arabic ? '<span class="font-arabic text-2xl block" dir="rtl">' + opt.arabic + '</span>' : '') +
-(opt.label ? '<span class="text-sm block mt-0.5">' + opt.label + '</span>' : '') +
-'</button>';
-}).join(""),
-'</div>',
-'<div id="game-feedback" class="hidden rounded-2xl p-4 text-sm font-bold"></div>',
-'<div id="game-next-wrap" class="hidden text-right"><button type="button" onclick="nextGameRound()" class="px-6 py-3 rounded-2xl bg-indigo-500 hover:bg-indigo-600 border-indigo-700 text-white font-black text-sm border-b-4 btn-3d cursor-pointer">Ronde Berikutnya ➡️</button></div>'
-].join("");
-}
-
-window.pickGameOption = function (idx) {
-if (gameAnswered) return;
-gameAnswered = true;
-const r = GAME_ROUNDS[gameIdx];
-const isCorrect = idx === r.answer;
-document.querySelectorAll(".game-opt-btn").forEach(function (b, i) {
-b.disabled = true;
-if (i === r.answer) {
-b.classList.remove("border-slate-200", "bg-white");
-b.classList.add("bg-emerald-50", "border-emerald-500", "text-emerald-800");
-} else if (i === idx && !isCorrect) {
-b.classList.remove("border-slate-200", "bg-white");
-b.classList.add("bg-rose-50", "border-rose-400", "text-rose-700", "animate-shake");
-}
-});
-const fb = document.getElementById("game-feedback");
-fb.classList.remove("hidden");
-if (isCorrect) {
-gameScore += 10;
-document.getElementById("game-score").textContent = gameScore;
-LMS.playSound("correct");
-fb.className = "rounded-2xl p-4 text-sm font-bold bg-emerald-50 border-2 border-emerald-300 text-emerald-800";
-fb.innerHTML = "✅ <strong>Benar! +10 poin.</strong> " + r.explain;
-} else {
-LMS.playSound("wrong");
-fb.className = "rounded-2xl p-4 text-sm font-bold bg-rose-50 border-2 border-rose-300 text-rose-800";
-fb.innerHTML = "💡 <strong>Belum tepat.</strong> " + r.explain;
-}
-document.getElementById("game-next-wrap").classList.remove("hidden");
-};
-
-window.nextGameRound = function () { LMS.playSound("click"); gameIdx++; renderGameRound(); };
-
-window.initQuiz = function () {
-quizIdx = 0; quizAnswers = new Array(QUIZ_QUESTIONS.length).fill(null); quizFinished = false;
-renderQuiz();
-};
-
-function renderQuiz() {
-const container = document.getElementById("quiz-container");
-if (quizFinished) { renderQuizResult(); return; }
-const q = QUIZ_QUESTIONS[quizIdx];
-const chosen = quizAnswers[quizIdx];
-const pct = Math.round(((quizIdx + 1) / QUIZ_QUESTIONS.length) * 100);
-const speakHtml = q.speak ? '<button type="button" data-speak="' + escAttr(q.speak) + '" onclick="LMS.speakFromButton(this)" class="mt-2 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-900 font-black text-xs btn-3d cursor-pointer">🔊 Dengar Soal Arab</button>' : "";
-
-container.innerHTML = [
-'<div class="flex items-center justify-between text-xs font-black text-slate-500"><span>Soal ' + (quizIdx + 1) + ' dari ' + QUIZ_QUESTIONS.length + '</span><span>' + pct + '%</span></div>',
-'<div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-indigo-500 transition-all duration-300" style="width:' + pct + '%"></div></div>',
-'<div class="p-5 sm:p-6 rounded-3xl bg-slate-50 border-2 border-slate-200 space-y-2">',
-'<p class="text-sm sm:text-base font-black text-slate-800 leading-relaxed">' + (quizIdx + 1) + '. ' + q.q + '</p>',
-(q.arabic ? '<p class="font-arabic text-2xl sm:text-3xl font-bold text-slate-900 text-center py-2" dir="rtl">' + q.arabic + '</p>' : ''),
-'<div class="text-center">' + speakHtml + '</div></div>',
-'<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">',
-q.options.map(function (opt, idx) {
-const isSel = chosen === idx;
-const selCls = isSel ? "ring-indigo-200 border-indigo-400 ring-4 bg-indigo-50 border-indigo-200" : "bg-white hover:bg-slate-50 border-slate-200";
-return '<button type="button" onclick="selectQuizAnswer(' + idx + ')" class="p-4 rounded-2xl border-2 border-b-4 text-left flex items-center gap-3 btn-3d cursor-pointer transition-all ' + selCls + '">' +
-'<span class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 font-black text-xs flex items-center justify-center shrink-0">' + ["A","B","C","D"][idx] + '</span>' +
-'<span class="font-extrabold text-sm sm:text-base text-slate-800 ' + (q.arabicOptions ? 'font-arabic text-xl' : '') + '">' + opt + '</span></button>';
-}).join(""),
-'</div>',
-'<div class="flex items-center justify-between pt-2">',
-'<button type="button" onclick="prevQuizQ()" ' + (quizIdx === 0 ? "disabled" : "") + ' class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-xs sm:text-sm border-b-4 border-slate-300 btn-3d cursor-pointer">⬅️ Sebelumnya</button>',
-(quizIdx < QUIZ_QUESTIONS.length - 1
-? '<button type="button" onclick="nextQuizQ()" ' + (chosen === null ? "disabled" : "") + ' class="px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 border-indigo-700 text-white font-black text-xs sm:text-sm border-b-4 btn-3d cursor-pointer">Soal Berikutnya ➡️</button>'
-: '<button type="button" onclick="submitQuiz()" ' + (chosen === null ? "disabled" : "") + ' class="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-xs sm:text-sm border-b-4 border-emerald-700 btn-3d cursor-pointer">✅ Selesai &amp; Lihat Nilai</button>'),
-'</div>'
-].join("");
-}
-
-window.selectQuizAnswer = function (idx) { LMS.playSound("click"); quizAnswers[quizIdx] = idx; renderQuiz(); };
-window.prevQuizQ = function () { if (quizIdx > 0) { quizIdx--; renderQuiz(); } };
-window.nextQuizQ = function () { if (quizAnswers[quizIdx] === null) return; if (quizIdx < QUIZ_QUESTIONS.length - 1) { quizIdx++; renderQuiz(); } };
-window.submitQuiz = function () { quizFinished = true; renderQuizResult(); };
-
-function renderQuizResult() {
-let correct = 0;
-QUIZ_QUESTIONS.forEach(function (q, i) { if (quizAnswers[i] === q.answer) correct++; });
-const res = LMS.recordQuizResult(LEVEL_ID, correct, QUIZ_QUESTIONS.length);
-syncLMSHeader();
-
-const percent = res ? res.percent : Math.round((correct / QUIZ_QUESTIONS.length) * 100);
-const pred = LMS.getPredicate(percent);
-const passedQuiz = percent >= (LMS.CONFIG.PASS_THRESHOLD || 75);
-const grad = (res && res.graduation) || { passed: false, missing: [] };
-
-if (passedQuiz) { LMS.playSound("win"); LMS.launchConfetti(45); } else { LMS.playSound("wrong"); }
-
-let statusBanner = "";
-if (grad.passed) {
-statusBanner = '<div class="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-300 text-emerald-900 font-bold text-sm">🎉 <strong>ALHAMDULILLAH! KAMU LULUS LEVEL ' + LEVEL_ID + '!</strong> Sertifikat Level ' + LEVEL_ID + ' dan akses Level ' + (LEVEL_ID + 1) + ' sudah terbuka!</div>';
-} else if (passedQuiz && grad.missing && grad.missing.length > 0) {
-statusBanner = '<div class="p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-900 font-bold text-sm">🌟 Nilai kuis sudah lulus (<strong>' + percent + '%</strong>)! Tinggal tuntaskan syarat ini agar Sertifikat &amp; Level ' + (LEVEL_ID + 1) + ' terbuka: <strong>' + grad.missing.join(", ") + '</strong>.</div>';
-} else {
-statusBanner = '<div class="p-4 rounded-2xl bg-rose-50 border-2 border-rose-300 text-rose-900 font-bold text-sm">💪 Nilaimu <strong>' + percent + '%</strong> (target lulus minimal 75%). Baca pembahasannya di bawah lalu coba lagi ya!</div>';
-}
-
-const reviewHtml = QUIZ_QUESTIONS.map(function (q, i) {
-const ok = quizAnswers[i] === q.answer;
-return '<div class="p-4 rounded-2xl border-2 ' + (ok ? 'bg-emerald-50/60 border-emerald-200' : 'bg-rose-50/60 border-rose-200') + ' text-left space-y-1">' +
-'<p class="text-xs sm:text-sm font-black text-slate-800">' + (ok ? "✅" : "❌") + ' ' + (i + 1) + '. ' + q.q + (q.arabic ? ' <span class="font-arabic text-lg" dir="rtl">(' + q.arabic + ')</span>' : '') + '</p>' +
-'<p class="text-xs font-bold text-slate-600">Jawabanmu: <strong>' + (q.options[quizAnswers[i]] || "-") + '</strong>' + (!ok ? ' • Jawaban benar: <strong class="text-emerald-700">' + q.options[q.answer] + '</strong>' : '') + '</p>' +
-'<p class="text-xs text-slate-500 font-semibold">💡 ' + q.explain + '</p></div>';
-}).join("");
-
-document.getElementById("quiz-container").innerHTML = [
-'<div class="text-center space-y-4 animate-pop">',
-'<div class="text-6xl">' + (passedQuiz ? "🏆" : "📖") + '</div>',
-'<h3 class="text-2xl sm:text-3xl font-black text-slate-800">Nilai Kuis: ' + percent + '%</h3>',
-'<p class="text-sm font-extrabold text-slate-600">Benar ' + correct + ' dari ' + QUIZ_QUESTIONS.length + ' soal • Predikat: <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800">' + pred.label + ' ' + pred.emoji + '</span></p>',
-statusBanner,
-'<div class="flex flex-wrap items-center justify-center gap-3 pt-1">',
-(grad.passed ? '<button type="button" onclick="LMS.openCertificate(\'level\', ' + LEVEL_ID + ')" class="px-5 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-black text-sm border-b-4 border-amber-700 btn-3d cursor-pointer">🏆 Cetak Sertifikat Level ' + LEVEL_ID + '</button>' : ''),
-(grad.passed ? '<a href="' + NEXT_FILE + '" class="px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-sm border-b-4 border-emerald-700 btn-3d">🚀 Lanjut ke Level ' + (LEVEL_ID + 1) + ' ➡️</a>' : ''),
-'<button type="button" onclick="initQuiz()" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-sm border-b-4 border-slate-300 btn-3d cursor-pointer">🔄 Ulangi Kuis</button>',
-'<a href="index.html" class="px-5 py-3 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 font-black text-sm border-2 border-slate-300 border-b-4 btn-3d">🗺️ Kembali ke Peta Level</a>',
-'</div>',
-'<div class="pt-4 space-y-2.5"><h4 class="text-left text-sm font-black text-slate-700 uppercase tracking-wide">📋 Pembahasan 10 Soal</h4>',
-reviewHtml,
-'</div></div>'
-].join("");
-}
-
-const L4_NUMS = [
-{ n: 40, ar: "أَرْبَعُوْنَ", latin: "Arba'una" },
-{ n: 45, ar: "خَمْسَةٌ وَأَرْبَعُوْنَ", latin: "Khamsatun wa arba'una" },
-{ n: 50, ar: "خَمْسُوْنَ", latin: "Khamsuna" },
-{ n: 60, ar: "سِتُّوْنَ", latin: "Sittuna" },
-{ n: 65, ar: "خَمْسَةٌ وَسِتُّوْنَ", latin: "Khamsatun wa sittuna" },
-{ n: 70, ar: "سَبْعُوْنَ", latin: "Sab'una" },
-{ n: 75, ar: "خَمْسَةٌ وَسَبْعُوْنَ", latin: "Khamsatun wa sab'una" },
-{ n: 80, ar: "ثَمَانُوْنَ", latin: "Tsamanuna" },
-{ n: 90, ar: "تِسْعُوْنَ", latin: "Tis'una" },
-{ n: 100, ar: "مِائَةٌ", latin: "Mi'atun" }
-];
-
-const L4_ADDR = [
-{ icon: "📮", ar: "عُنْوَانٌ", latin: "'Unwanun", id: "Alamat" },
-{ icon: "🛣️", ar: "شَارِعٌ", latin: "Syari'un", id: "Jalan" },
-{ icon: "🔢", ar: "رَقْمٌ", latin: "Raqmun", id: "Nomor" },
-{ icon: "🏘️", ar: "قَرْيَةٌ", latin: "Qaryatun", id: "Desa" },
-{ icon: "🏙️", ar: "مَدِيْنَةٌ", latin: "Madinatun", id: "Kota" },
-{ icon: "☎️", ar: "هَاتِفٌ", latin: "Hatifun", id: "Telepon" }
-];
-
-const L4_PROFS = [
-{ icon: "👩‍🏫", id: "Guru", mAr: "مُدَرِّسٌ", mL: "Mudarrisun", fAr: "مُدَرِّسَةٌ", fL: "Mudarrisatun" },
-{ icon: "🩺", id: "Dokter", mAr: "طَبِيْبٌ", mL: "Thabibun", fAr: "طَبِيْبَةٌ", fL: "Thabibatun" },
-{ icon: "🏪", id: "Pedagang", mAr: "تَاجِرٌ", mL: "Tajirun", fAr: "تَاجِرَةٌ", fL: "Tajiratun" },
-{ icon: "🌾", id: "Petani", mAr: "فَلَّاحٌ", mL: "Fallahun", fAr: "فَلَّاحَةٌ", fL: "Fallahatun" },
-{ icon: "👮", id: "Polisi", mAr: "شُرْطِيٌّ", mL: "Syurthiyyun", fAr: "شُرْطِيَّةٌ", fL: "Syurthiyyatun" },
-{ icon: "🎒", id: "Murid", mAr: "تِلْمِيْذٌ", mL: "Tilmidzun", fAr: "تِلْمِيْذَةٌ", fL: "Tilmidzatun" },
-{ icon: "👷", id: "Insinyur", mAr: "مُهَنْدِسٌ", mL: "Muhandisun", fAr: "مُهَنْدِسَةٌ", fL: "Muhandisatun" },
-{ icon: "🏥", id: "Perawat", mAr: "مُمَرِّضٌ", mL: "Mumarridhun", fAr: "مُمَرِّضَةٌ", fL: "Mumarridhatun" }
-];
-
-const L4_DHAMIR = [
-{ ar: "أَنَا", latin: "Ana", id: "Saya (L/P)", gender: "M", icon: "🙋" },
-{ ar: "أَنْتَ", latin: "Anta", id: "Kamu (Lk)", gender: "M", icon: "👦" },
-{ ar: "أَنْتِ", latin: "Anti", id: "Kamu (Pr)", gender: "F", icon: "👧" },
-{ ar: "هُوَ", latin: "Huwa", id: "Dia (Lk)", gender: "M", icon: "👨" },
-{ ar: "هِيَ", latin: "Hiya", id: "Dia (Pr)", gender: "F", icon: "👩" }
-];
-
-const L4_JAR = [
-{ icon: "📥", ar: "فِي", latin: "Fi", id: "Di dalam" },
-{ icon: "⬆️", ar: "عَلَى", latin: "'Ala", id: "Di atas" },
-{ icon: "⬇️", ar: "تَحْتَ", latin: "Tahta", id: "Di bawah" },
-{ icon: "⏩", ar: "أَمَامَ", latin: "Amama", id: "Di depan" },
-{ icon: "⏪", ar: "وَرَاءَ", latin: "Wara'a", id: "Di belakang" },
-{ icon: "↔️", ar: "بِجَانِبِ", latin: "Bijanibi", id: "Di samping" },
-{ icon: "➡️", ar: "إِلَى", latin: "Ila", id: "Ke" },
-{ icon: "⬅️", ar: "مِنْ", latin: "Min", id: "Dari" }
-];
-
-const L4_LOC_EXAMPLES = [
-{ icon: "📖", title: "Buku di atas meja", ar: "الْكِتَابُ عَلَى الْمَكْتَبِ", latin: "Al-kitabu 'alal-maktabi", nounBase: "الْمَكْتَبُ", nounJar: "الْمَكْتَبِ", prep: "عَلَى" },
-{ icon: "🎒", title: "Murid di dalam kelas", ar: "التِّلْمِيْذُ فِي الْفَصْلِ", latin: "At-tilmidzu fil-fashli", nounBase: "الْفَصْلُ", nounJar: "الْفَصْلِ", prep: "فِي" },
-{ icon: "🖤", title: "Papan tulis di depan kelas", ar: "السَّبُّوْرَةُ أَمَامَ الْفَصْلِ", latin: "As-sabburatu amamal-fashli", nounBase: "الْفَصْلُ", nounJar: "الْفَصْلِ", prep: "أَمَامَ" },
-{ icon: "🌺", title: "Taman di belakang sekolah", ar: "الْحَدِيْقَةُ وَرَاءَ الْمَدْرَسَةِ", latin: "Al-hadiqatu wara'al-madrasati", nounBase: "الْمَدْرَسَةُ", nounJar: "الْمَدْرَسَةِ", prep: "وَرَاءَ" },
-{ icon: "🐱", title: "Kucing di bawah kursi", ar: "الْقِطُّ تَحْتَ الْكُرْسِيِّ", latin: "Al-qiththu tahtal-kursiyyi", nounBase: "الْكُرْسِيُّ", nounJar: "الْكُرْسِيِّ", prep: "تَحْتَ" },
-{ icon: "🕌", title: "Masjid di samping rumah", ar: "الْمَسْجِدُ بِجَانِبِ الْبَيْتِ", latin: "Al-masjidu bijanibil-baiti", nounBase: "الْبَيْتُ", nounJar: "الْبَيْتِ", prep: "بِجَانِبِ" }
-];
-
-window.setL4Dhamir = function (idx) { selectedDhamirIdx = idx; renderL4DhamirLab(true); };
-window.setL4Prof = function (idx) { selectedProfIdx = idx; renderL4DhamirLab(true); };
-
-function renderL4DhamirLab(shouldSpeak) {
-const d = L4_DHAMIR[selectedDhamirIdx];
-const p = L4_PROFS[selectedProfIdx];
-const isF = d.gender === "F";
-const profAr = isF ? p.fAr : p.mAr;
-const profL = isF ? p.fL : p.mL;
-const sent = d.ar + " " + profAr;
-
-document.getElementById("l4-dhamir-btns").innerHTML = L4_DHAMIR.map(function (item, i) {
-const active = i === selectedDhamirIdx ? "bg-indigo-500 text-white border-indigo-700" : "bg-white hover:bg-indigo-50 text-slate-700 border-slate-200";
-return '<button type="button" onclick="setL4Dhamir(' + i + ')" class="px-3.5 py-2 rounded-xl border-2 border-b-4 text-xs font-black btn-3d cursor-pointer ' + active + '">' + item.icon + ' <span class="font-arabic text-lg">' + item.ar + '</span> (' + item.id + ')</button>';
-}).join("");
-
-document.getElementById("l4-dhamir-prof-btns").innerHTML = L4_PROFS.map(function (item, i) {
-const active = i === selectedProfIdx ? "bg-indigo-500 text-white border-indigo-700" : "bg-white hover:bg-indigo-50 text-slate-700 border-slate-200";
-return '<button type="button" onclick="setL4Prof(' + i + ')" class="px-3 py-2 rounded-xl border-2 border-b-4 text-xs font-black btn-3d cursor-pointer ' + active + '">' + item.icon + ' ' + item.id + '</button>';
-}).join("");
-
-document.getElementById("l4-dhamir-stage").innerHTML =
-'<div class="text-4xl">' + d.icon + ' ' + p.icon + '</div>' +
-'<p class="font-arabic text-4xl font-bold text-indigo-800" dir="rtl">' + sent + '</p>' +
-'<p class="text-base font-black text-slate-800">' + d.latin + ' ' + profL + ' — "' + d.id.split(" ")[0] + ' seorang ' + p.id + '"</p>' +
-'<p class="text-xs text-slate-600 font-semibold">' + (isF ? "Karena memakai " + d.ar + " (Perempuan), profesi otomatis memakai Ta Marbuthah (ة): " + profAr + "." : "Karena memakai " + d.ar + " (Muzakkar/Umum), profesi memakai bentuk dasar: " + profAr + ".") + '</p>' +
-'<button type="button" data-speak="' + escAttr(sent) + '" onclick="LMS.speakFromButton(this)" class="mt-2 px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-black text-xs border-b-4 border-indigo-700 btn-3d cursor-pointer">🔊 Dengar Kalimat</button>';
-
-if (shouldSpeak) LMS.speakArabic(sent);
-}
-
-window.showL4Loc = function (idx, shouldSpeak) {
-const it = L4_LOC_EXAMPLES[idx];
-document.getElementById("l4-loc-stage").innerHTML =
-'<div class="text-4xl">' + it.icon + '</div>' +
-'<p class="font-arabic text-3xl sm:text-4xl font-bold text-indigo-800" dir="rtl">' + it.ar + '</p>' +
-'<p class="text-base font-black text-slate-800">' + it.latin + ' — "' + it.title + '"</p>' +
-'<div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-xs font-bold text-slate-700">' +
-'<span>Kata depan: <strong class="font-arabic text-lg text-indigo-700">' + it.prep + '</strong></span><span>•</span>' +
-'<span>Perubahan Kasrah: <span class="font-arabic text-lg text-slate-400">' + it.nounBase + '</span> ➡️ <strong class="font-arabic text-lg text-emerald-700">' + it.nounJar + '</strong></span></div>' +
-'<div><button type="button" data-speak="' + escAttr(it.ar) + '" onclick="LMS.speakFromButton(this)" class="mt-2 px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-black text-xs border-b-4 border-indigo-700 btn-3d cursor-pointer">🔊 Dengar Kalimat</button></div>';
-if (shouldSpeak) LMS.speakArabic(it.ar);
-};
-
-window.initLevelLab = function () {
-document.getElementById("l4-nums-grid").innerHTML = L4_NUMS.map(function (x) {
-return '<button type="button" data-speak="' + escAttr(x.ar) + '" onclick="LMS.speakFromButton(this)" class="p-3 rounded-2xl bg-white hover:bg-indigo-50 border-2 border-slate-200 hover:border-indigo-400 border-b-4 text-center btn-3d cursor-pointer">' +
-'<span class="inline-block px-2 py-0.5 rounded-lg bg-indigo-100 text-indigo-900 text-xs font-black">' + x.n + '</span>' +
-'<p class="font-arabic text-xl font-bold text-slate-900 mt-1" dir="rtl">' + x.ar + '</p>' +
-'<p class="text-[11px] font-bold text-slate-500">' + x.latin + '</p></button>';
-}).join("");
-
-document.getElementById("l4-addr-grid").innerHTML = L4_ADDR.map(function (a) {
-return '<button type="button" data-speak="' + escAttr(a.ar) + '" onclick="LMS.speakFromButton(this)" class="p-3 rounded-2xl bg-indigo-50/60 hover:bg-indigo-100 border-2 border-indigo-200 border-b-4 text-center btn-3d cursor-pointer space-y-1">' +
-'<div class="text-xl">' + a.icon + '</div><p class="font-arabic text-xl font-bold text-slate-900" dir="rtl">' + a.ar + '</p>' +
-'<p class="text-xs font-black text-indigo-800">' + a.id + '</p><p class="text-[10px] font-bold text-slate-500">' + a.latin + '</p></button>';
-}).join("");
-
-document.getElementById("l4-prof-grid").innerHTML = L4_PROFS.map(function (p) {
-return '<div class="p-3.5 rounded-2xl bg-white border-2 border-slate-200 space-y-2">' +
-'<div class="flex items-center justify-between"><span class="text-2xl">' + p.icon + '</span><span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-900 text-xs font-black">' + p.id + '</span></div>' +
-'<div class="grid grid-cols-2 gap-2">' +
-'<button type="button" data-speak="' + escAttr(p.mAr) + '" onclick="LMS.speakFromButton(this)" class="p-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-center btn-3d cursor-pointer">' +
-'<span class="text-[10px] font-black text-sky-700 block">👦 Muzakkar</span><span class="font-arabic text-xl font-bold text-slate-900 block" dir="rtl">' + p.mAr + '</span><span class="text-[10px] font-bold text-slate-500">' + p.mL + '</span></button>' +
-'<button type="button" data-speak="' + escAttr(p.fAr) + '" onclick="LMS.speakFromButton(this)" class="p-2 rounded-xl bg-pink-50 hover:bg-pink-100 border border-pink-200 text-center btn-3d cursor-pointer">' +
-'<span class="text-[10px] font-black text-pink-700 block">👧 Muannats</span><span class="font-arabic text-xl font-bold text-slate-900 block" dir="rtl">' + p.fAr + '</span><span class="text-[10px] font-bold text-slate-500">' + p.fL + '</span></button></div></div>';
-}).join("");
-
-document.getElementById("l4-dhamir-grid").innerHTML = L4_DHAMIR.map(function (d) {
-return '<button type="button" data-speak="' + escAttr(d.ar) + '" onclick="LMS.speakFromButton(this)" class="p-3 rounded-2xl bg-indigo-50/60 hover:bg-indigo-100 border-2 border-indigo-200 border-b-4 text-center btn-3d cursor-pointer space-y-0.5">' +
-'<div class="text-xl">' + d.icon + '</div><p class="font-arabic text-2xl font-bold text-slate-900" dir="rtl">' + d.ar + '</p>' +
-'<p class="text-xs font-black text-indigo-800">' + d.id + '</p><p class="text-[10px] font-bold text-slate-500">' + d.latin + '</p></button>';
-}).join("");
-
-document.getElementById("l4-jar-grid").innerHTML = L4_JAR.map(function (j) {
-return '<button type="button" data-speak="' + escAttr(j.ar) + '" onclick="LMS.speakFromButton(this)" class="p-3 rounded-2xl bg-white hover:bg-indigo-50 border-2 border-slate-200 border-b-4 text-center btn-3d cursor-pointer">' +
-'<div class="text-xl">' + j.icon + '</div><p class="font-arabic text-2xl font-bold text-indigo-900" dir="rtl">' + j.ar + '</p>' +
-'<p class="text-xs font-black text-slate-700">' + j.id + ' (' + j.latin + ')</p></button>';
-}).join("");
-
-document.getElementById("l4-loc-btns").innerHTML = L4_LOC_EXAMPLES.map(function (it, i) {
-return '<button type="button" onclick="showL4Loc(' + i + ', true)" class="px-3 py-2 rounded-xl bg-white hover:bg-indigo-100 border-2 border-slate-200 text-xs font-black text-slate-700 btn-3d cursor-pointer">' + it.icon + ' ' + it.title + '</button>';
-}).join("");
-
-renderL4DhamirLab(false);
-window.showL4Loc(0, false);
-};
-
-renderTabsNav();
-syncLMSHeader();
-if (typeof window.initLevelLab === "function") window.initLevelLab();
-})();
-</script>
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-slate-200/80 shadow-sm no-print">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <a href="index.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-xs sm:text-sm border-b-4 border-slate-300 btn-3d shrink-0">
+          <span>🗺️</span>
+          <span class="hidden sm:inline">Peta Level</span>
+          <span class="sm:hidden">Beranda</span>
+        </a>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="px-2 py-0.5 rounded-lg text-[10px] sm:text-xs font-black border bg-indigo-100 text-indigo-900 border-indigo-200">Level 4 • Kelas 4 SD</span>
+          </div>
+          <p class="text-xs sm:text-sm font-black text-slate-800 truncate">💼 Profesi, Alamat, Kata Ganti &amp; Huruf Jar</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200">
+          <span class="text-base">🎓</span>
+          <span id="hdr-student-name" class="text-xs font-black text-slate-700 max-w-[140px] truncate">Siswa</span>
+        </div>
+        <div class="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-50 border-2 border-amber-200">
+          <span>⭐</span>
+          <span id="hdr-stars" class="text-xs sm:text-sm font-black text-amber-700">0</span>
+        </div>
+        <button type="button" id="hdr-cert-btn" onclick="LMS.openCertificate('level', 4)" class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-black text-xs border-b-4 border-amber-700 btn-3d cursor-pointer">
+          🏆 Sertifikat
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-5">
+
+    <!-- HERO BANNER -->
+    <section class="rounded-3xl bg-gradient-to-br from-indigo-500 via-blue-600 to-indigo-600 text-white p-5 sm:p-7 shadow-xl relative overflow-hidden">
+      <div class="absolute -right-6 -top-6 text-8xl sm:text-9xl opacity-15 select-none pointer-events-none">💼</div>
+      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-2 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-black">
+            <span>💼 Kelas 4 SD</span>
+            <span>•</span>
+            <span>Edisi SD Gresik</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-black leading-tight">Profesi, Alamat, Kata Ganti &amp; Huruf Jar</h1>
+          <p class="font-arabic-tight text-2xl sm:text-3xl font-bold text-indigo-100" dir="rtl">الْمِهْنَةُ وَالْعُنْوَانُ</p>
+          <p class="text-xs sm:text-sm text-white/95 font-semibold leading-relaxed">Belajar angka puluhan 40–100 &amp; alamat rumah, berbagai profesi (Al-Mihnah), kata ganti tunggal (Dhamir), serta kata depan tempat (Huruf Jar).</p>
+          <p class="text-[11px] sm:text-xs text-white/90 font-bold bg-black/15 inline-block px-3 py-1.5 rounded-xl">
+            📍 Konteks Gresik: Mengenal profesi warga sekitar (guru, pedagang, nelayan pesisir Gresik), menyebutkan nomor rumah, dan letak benda di sekolah.
+          </p>
+        </div>
+        <div class="flex flex-row md:flex-col gap-2 shrink-0">
+          <button type="button" data-speak="الْمِهْنَةُ وَالْعُنْوَانُ" onclick="LMS.speakFromButton(this)" class="px-4 py-2.5 rounded-2xl bg-white/20 hover:bg-white/30 border border-white/40 text-white font-black text-xs sm:text-sm btn-3d cursor-pointer">
+            🔊 Dengar Judul Arab
+          </button>
+          <button type="button" onclick="switchTab('quiz')" class="px-4 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-black text-xs sm:text-sm border-b-4 border-amber-600 btn-3d cursor-pointer">
+            🎯 Langsung ke Kuis
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LMS CHECKLIST BAR -->
+    <section id="lms-checklist-wrap"></section>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="tabs-nav" aria-label="Navigasi Materi"></nav>
+
+    <!-- TAB PANELS CONTAINER -->
+    <div id="tab-panels" class="space-y-5">
+
+      <!-- BAB 1: ANGKA 40-100 & ALAMAT -->
+      <section id="panel-bab1" class="tab-panel animate-pop space-y-5">
+        <div class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-slate-200 shadow-sm space-y-5">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-indigo-900 text-xs font-black mb-1">Bab 1 • Angka 40–100 &amp; Alamat</span>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-800">Angka Puluhan (40–100) &amp; Kosakata Alamat Rumah</h2>
+            <p class="text-xs sm:text-sm text-slate-500 font-semibold mt-1">Pola puluhan diakhiri <strong>ـُوْنَ (-una)</strong> seperti <strong>أَرْبَعُوْنَ (40)</strong> hingga <strong>تِسْعُوْنَ (90)</strong>, sedangkan seratus adalah <strong>مِائَةٌ (mi'atun)</strong>.</p>
+          </div>
+          <div id="l4-nums-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-2.5"></div>
+          <h3 class="text-sm font-black text-indigo-800 uppercase pt-2">🏡 Kosakata Alamat (الْعُنْوَانُ)</h3>
+          <div id="l4-addr-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
+          <div class="p-4 rounded-2xl bg-indigo-50 border-2 border-indigo-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <span class="text-xs font-black text-indigo-700 uppercase">📌 Contoh Menyebut Alamat di Gresik</span>
+              <p class="font-arabic text-2xl sm:text-3xl font-bold text-slate-900" dir="rtl">عُنْوَانُ بَيْتِي فِي شَارِعِ وَالِي سُوْنْغُو رَقْمُ خَمْسِيْنَ</p>
+              <p class="text-xs sm:text-sm font-bold text-slate-700">"Alamat rumahku di Jalan Walisongo nomor 50."</p>
+            </div>
+            <button type="button" data-speak="عُنْوَانُ بَيْتِي فِي شَارِعِ وَالِي سُوْنْغُو رَقْمُ خَمْسِيْنَ" onclick="LMS.speakFromButton(this)" class="px-4 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-black text-xs border-b-4 border-indigo-700 btn-3d cursor-pointer shrink-0">
+              🔊 Dengar Contoh
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAB 2: PROFESI (AL-MIHNAH) -->
+      <section id="panel-bab2" class="tab-panel hidden animate-pop space-y-5">
+        <div class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-slate-200 shadow-sm space-y-5">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-indigo-900 text-xs font-black mb-1">Bab 2 • Al-Mihnah (الْمِهْنَةُ)</span>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-800">Profesi Muzakkar (Laki-laki) &amp; Muannats (Perempuan)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 font-semibold mt-1">Untuk mengubah profesi laki-laki menjadi perempuan, cukup tambahkan <strong>Ta Marbuthah (ة)</strong> di akhir kata! Klik kartu untuk mendengar suaranya.</p>
+          </div>
+          <div id="l4-prof-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+          <div class="p-4 rounded-2xl bg-sky-50 border-2 border-sky-200 text-xs sm:text-sm font-bold text-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="text-sky-800 font-black block">🐟 Profesi Khas Pesisir Gresik</span>
+              Nelayan: <span class="font-arabic text-xl text-slate-900">صَيَّادُ السَّمَكِ</span> (Shayyadus-samaki) • Pedagang Ikan Bandeng: <span class="font-arabic text-xl text-slate-900">تَاجِرُ السَّمَكِ</span> (Tajirus-samaki)
+            </div>
+            <button type="button" data-speak="صَيَّادُ السَّمَكِ" onclick="LMS.speakFromButton(this)" class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-black text-xs border-b-4 border-sky-700 btn-3d cursor-pointer shrink-0">
+              🔊 Dengar Nelayan
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAB 3: KATA GANTI (DHAMIR) -->
+      <section id="panel-bab3" class="tab-panel hidden animate-pop space-y-5">
+        <div class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-slate-200 shadow-sm space-y-5">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-indigo-900 text-xs font-black mb-1">Bab 3 • Adh-Dhamair (الضَّمَائِرُ)</span>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-800">5 Kata Ganti Tunggal &amp; Lab Kalimat Profesi</h2>
+            <p class="text-xs sm:text-sm text-slate-500 font-semibold mt-1">Kata ganti <strong>أَنْتَ / هُوَ</strong> dipasangkan dengan profesi Muzakkar, sedangkan <strong>أَنْتِ / هِيَ</strong> dipasangkan dengan profesi Muannats (berakhiran ة).</p>
+          </div>
+          <div id="l4-dhamir-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+
+          <div class="p-5 rounded-3xl bg-slate-50 border-2 border-slate-200 space-y-4">
+            <div class="space-y-2">
+              <p class="text-xs font-black text-slate-500 uppercase">1️⃣ Pilih Kata Ganti (Dhamir):</p>
+              <div id="l4-dhamir-btns" class="flex flex-wrap gap-2"></div>
+            </div>
+            <div class="space-y-2">
+              <p class="text-xs font-black text-slate-500 uppercase">2️⃣ Pilih Profesi:</p>
+              <div id="l4-dhamir-prof-btns" class="flex flex-wrap gap-2"></div>
+            </div>
+            <div id="l4-dhamir-stage" class="p-5 rounded-2xl bg-white border-2 border-indigo-300 text-center space-y-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAB 4: HURUF JAR & KATA TEMPAT -->
+      <section id="panel-bab4" class="tab-panel hidden animate-pop space-y-5">
+        <div class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-slate-200 shadow-sm space-y-5">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-indigo-900 text-xs font-black mb-1">Bab 4 • Huruf Jar &amp; Zharaf Makan</span>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-800">Kata Depan Tempat &amp; Aturan Emas Kasrah (ـِ)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 font-semibold mt-1">Ingat aturan penting: kata benda yang datang <strong>setelah Huruf Jar atau Kata Tempat</strong> harakat akhirnya berubah menjadi <strong>Kasrah (ـِ)</strong>! Contoh: الْفَصْلُ ➡️ فِي الْفَصْلِ.</p>
+          </div>
+          <div id="l4-jar-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+          <div class="p-5 rounded-3xl bg-slate-50 border-2 border-slate-200 space-y-4">
+            <p class="text-xs font-black text-slate-500 uppercase">🧪 Lab Kalimat Lokasi — Klik tombol untuk melihat perubahan harakat Kasrah:</p>
+            <div id="l4-loc-btns" class="flex flex-wrap gap-2"></div>
+            <div id="l4-loc-stage" class="p-5 rounded-2xl bg-white border-2 border-indigo-300 text-center space-y-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MINI GAME PANEL -->
+      <section id="panel-game" class="tab-panel hidden animate-pop">
+        <div class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-slate-200 shadow-sm space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-black border bg-indigo-100 text-indigo-900 border-indigo-200 mb-1">🎮 Mini Game Level 4</span>
+              <h2 class="text-xl sm:text-2xl font-black text-slate-800">Tebak Profesi, Dhamir &amp; Lokasi</h2>
+              <p class="text-xs sm:text-sm text-slate-500 font-semibold mt-0.5">Selesaikan 8 ronde tantangan seru untuk mencentang syarat Mini Game (+20 ⭐)!</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="px-3 py-2 rounded-2xl bg-amber-50 border-2 border-amber-200 text-center">
+                <span class="text-[10px] font-bold text-slate-500 block uppercase">Skor</span>
+                <span id="game-score" class="text-lg font-black text-amber-600">0</span>
+              </div>
+              <div class="px-3 py-2 rounded-2xl bg-slate-50 border-2 border-slate-200 text-center">
+                <span class="text-[10px] font-bold text-slate-500 block uppercase">Ronde</span>
+                <span id="game-round" class="text-lg font-black text-slate-700">1/8</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+            <div id="game-progress-bar" class="h-full bg-indigo-500 transition-all duration-300" style="width: 0%"></div>
+          </div>
+
+          <div id="game-stage" class="space-y-4"></div>
+        </div>
+      </section>
+
+      <!-- QUIZ EVALUATION PANEL -->
+      <section id="panel-quiz" class="tab-panel hidden animate-pop">
+        <div class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-slate-200 shadow-sm space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-black border bg-indigo-100 text-indigo-900 border-indigo-200 mb-1">🎯 Kuis Evaluasi Level 4</span>
+              <h2 class="text-xl sm:text-2xl font-black text-slate-800">Ujian Kelulusan Kelas 4 SD (10 Soal)</h2>
+              <p class="text-xs sm:text-sm text-slate-500 font-semibold mt-0.5">Target lulus minimal <strong>75%</strong> (minimal 8 benar dari 10 soal) untuk membuka Sertifikat &amp; Level 5.</p>
+            </div>
+            <button type="button" onclick="initQuiz()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-xs sm:text-sm border-b-4 border-slate-300 btn-3d cursor-pointer self-start sm:self-center">
+              🔄 Mulai Ulang Kuis
+            </button>
+          </div>
+
+          <div id="quiz-container" class="space-y-4"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- BOTTOM LESSON COMPLETION CTA -->
+    <section id="lesson-done-banner" class="bg-white rounded-3xl p-5 border-2 border-emerald-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-start gap-3">
+        <div class="text-3xl">📖</div>
+        <div>
+          <h3 class="text-base sm:text-lg font-black text-slate-800">Sudah Selesai Membaca &amp; Mendengar Materi Level 4?</h3>
+          <p class="text-xs sm:text-sm text-slate-500 font-semibold">Klik tombol di samping untuk mencatat syarat <strong>Materi &amp; Audio</strong> (+25 ⭐), lalu lanjut ke Mini Game &amp; Kuis!</p>
+          <p id="visited-tabs-info" class="text-[11px] font-extrabold text-indigo-700 mt-1"></p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0 w-full sm:w-auto">
+        <button type="button" id="btn-mark-lesson" onclick="completeLessonStep()" class="flex-1 sm:flex-initial px-5 py-3 rounded-2xl bg-indigo-500 hover:bg-indigo-600 border-indigo-700 text-white font-black text-xs sm:text-sm border-b-4 btn-3d cursor-pointer">
+          ✅ Tandai Materi Selesai (+25 ⭐)
+        </button>
+        <button type="button" onclick="switchTab('game')" class="px-4 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-black text-xs sm:text-sm border-b-4 border-amber-700 btn-3d cursor-pointer">
+          🎮 Ke Mini Game ➡️
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="mt-8 py-5 border-t border-slate-200/80 bg-white/70 text-center text-xs text-slate-500 font-bold no-print">
+    <p>Arabic Fun Club 76 • Edisi SD Gresik • Pengembang: <span class="text-slate-700 font-black">Ustad Ilmi</span></p>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const LEVEL_ID = 4;
+      const NEXT_FILE = "level-5.html";
+      const TAB_ACTIVE_CLASS = "bg-indigo-500 text-white border-indigo-700 shadow-md";
+
+      // Fallback adapter hanya aktif jika file dibuka tanpa shared.js
+      if (!window.LMS) {
+        const mockProfile = {
+          studentName: "Santri Preview",
+          stars: 0,
+          unlockedLevel: 6,
+          levels: {}
+        };
+        for (let i = 1; i <= 6; i++) {
+          mockProfile.levels[i] = { lessonsDone: false, gameDone: false, gameBest: 0, quizBest: 0, quizAttempts: 0, passed: false, starsEarned: 0 };
+        }
+        window.LMS = {
+          CONFIG: { PASS_THRESHOLD: 75 },
+          guardLevelAccess: function () { return true; },
+          getActiveProfile: function () { return mockProfile; },
+          getPredicate: function (pct) {
+            if (pct >= 90) return { label: "Mumtaz (Istimewa)", short: "Mumtaz", emoji: "👑" };
+            if (pct >= 80) return { label: "Jayyid Jiddan (Sangat Baik)", short: "Jayyid Jiddan", emoji: "🌟" };
+            if (pct >= 75) return { label: "Jayyid (Lulus Baik)", short: "Jayyid", emoji: "🏅" };
+            return { label: "Terus Berlatih", short: "Belum Lulus", emoji: "💪" };
+          },
+          playSound: function () {},
+          launchConfetti: function () {},
+          showToast: function (msg) { console.log("[Toast]", msg); },
+          speakArabic: function (txt) {
+            if ("speechSynthesis" in window) {
+              window.speechSynthesis.cancel();
+              const u = new SpeechSynthesisUtterance(txt);
+              u.lang = "ar-SA";
+              u.rate = 0.85;
+              window.speechSynthesis.speak(u);
+            }
+          },
+          speakFromButton: function (btn) { window.LMS.speakArabic(btn.getAttribute("data-speak") || ""); },
+          markLessonDone: function (id) { mockProfile.levels[id].lessonsDone = true; mockProfile.stars += 25; return { firstTime: true, graduation: { justPassed: false, passed: false, missing: [] } }; },
+          recordGameResult: function (id, score) { mockProfile.levels[id].gameDone = true; mockProfile.levels[id].gameBest = Math.max(mockProfile.levels[id].gameBest, score); mockProfile.stars += 20; return { firstDone: true, graduation: { justPassed: false, passed: false, missing: [] } }; },
+          recordQuizResult: function (id, c, t) {
+            const pct = Math.round((c / t) * 100);
+            mockProfile.levels[id].quizBest = Math.max(mockProfile.levels[id].quizBest, pct);
+            const passed = pct >= 75 && mockProfile.levels[id].lessonsDone && mockProfile.levels[id].gameDone;
+            if (passed) mockProfile.levels[id].passed = true;
+            return { percent: pct, passedQuiz: pct >= 75, quizBest: mockProfile.levels[id].quizBest, graduation: { justPassed: passed, passed: passed, missing: [] } };
+          },
+          openCertificate: function () { alert("Buka melalui index.html dengan shared.js untuk mencetak sertifikat resmi."); },
+          renderLevelChecklistHTML: function (id) {
+            const lv = mockProfile.levels[id];
+            return '<div class="bg-white rounded-3xl p-4 border-2 border-slate-200 text-xs font-bold flex flex-wrap gap-2">Mode Preview — Materi: ' + (lv.lessonsDone ? "✅" : "⏳") + ' | Mini Game: ' + (lv.gameDone ? "✅" : "⏳") + ' | Kuis: ' + lv.quizBest + '%</div>';
+          }
+        };
+      }
+
+      if (!LMS.guardLevelAccess(LEVEL_ID)) return;
+
+      const TABS = [
+        { id: "bab1", label: "🔢 1. Angka 40–100 & Alamat" },
+        { id: "bab2", label: "💼 2. Profesi (الْمِهْنَةُ)" },
+        { id: "bab3", label: "👤 3. Kata Ganti (الضَّمَائِرُ)" },
+        { id: "bab4", label: "📍 4. Huruf Jar & Lokasi" },
+        { id: "game", label: "🎮 Mini Game" },
+        { id: "quiz", label: "🎯 Kuis (10 Soal)" }
+      ];
+      const MATERIAL_TAB_IDS = TABS.filter(function (t) { return t.id !== "game" && t.id !== "quiz"; }).map(function (t) { return t.id; });
+      const visitedMaterialTabs = new Set([MATERIAL_TAB_IDS[0]]);
+
+      const GAME_ROUNDS = [
+        {
+          badge: "Ronde 1 • Angka Puluhan",
+          prompt: "Berapakah angka 'خَمْسُوْنَ'?",
+          arabic: "خَمْسُوْنَ",
+          speak: "خَمْسُوْنَ",
+          options: [
+            { label: "40" },
+            { label: "50" },
+            { label: "60" },
+            { label: "70" }
+          ],
+          answer: 1,
+          explain: "خَمْسُوْنَ (Khamsuna) artinya 50."
+        },
+        {
+          badge: "Ronde 2 • Profesi",
+          prompt: "Orang yang mengobati pasien di rumah sakit adalah...",
+          options: [
+            { arabic: "فَلَّاحٌ", label: "Petani" },
+            { arabic: "طَبِيْبٌ", label: "Dokter" },
+            { arabic: "تَاجِرٌ", label: "Pedagang" },
+            { arabic: "شُرْطِيٌّ", label: "Polisi" }
+          ],
+          answer: 1,
+          explain: "طَبِيْبٌ (Thabibun) artinya Dokter laki-laki."
+        },
+        {
+          badge: "Ronde 3 • Kata Ganti (Dhamir)",
+          prompt: "Lengkapi kalimat untuk guru perempuan: ... مُدَرِّسَةٌ",
+          arabic: "... مُدَرِّسَةٌ",
+          speak: "هِيَ مُدَرِّسَةٌ",
+          options: [
+            { arabic: "هُوَ", label: "Dia (Laki-laki)" },
+            { arabic: "هِيَ", label: "Dia (Perempuan)" },
+            { arabic: "أَنْتَ", label: "Kamu (Laki-laki)" }
+          ],
+          answer: 1,
+          explain: "مُدَرِّسَةٌ berakhiran ة (Muannats), sehingga dipasangkan dengan هِيَ (Dia perempuan)."
+        },
+        {
+          badge: "Ronde 4 • Kata Ganti (Dhamir)",
+          prompt: "Kalimat yang tepat untuk 'Kamu (laki-laki) seorang murid' adalah...",
+          options: [
+            { arabic: "أَنْتَ تِلْمِيْذٌ", label: "Anta tilmidzun" },
+            { arabic: "أَنْتِ تِلْمِيْذٌ", label: "Anti tilmidzun" },
+            { arabic: "أَنْتَ تِلْمِيْذَةٌ", label: "Anta tilmidzatun" },
+            { arabic: "هِيَ تِلْمِيْذٌ", label: "Hiya tilmidzun" }
+          ],
+          answer: 0,
+          explain: "أَنْتَ (Kamu laki-laki) harus berpasangan dengan تِلْمِيْذٌ (Muzakkar)."
+        },
+        {
+          badge: "Ronde 5 • Kosakata Alamat",
+          prompt: "Apa arti dari kata 'شَارِعٌ' pada alamat rumah?",
+          arabic: "شَارِعٌ",
+          speak: "شَارِعٌ",
+          options: [
+            { label: "Nomor" },
+            { label: "Jalan" },
+            { label: "Desa" },
+            { label: "Telepon" }
+          ],
+          answer: 1,
+          explain: "شَارِعٌ (Syari'un) artinya Jalan."
+        },
+        {
+          badge: "Ronde 6 • Huruf Jar",
+          prompt: "Buku ada DI ATAS meja. Kata depan yang tepat untuk melengkapi: الْكِتَابُ ... الْمَكْتَبِ",
+          arabic: "الْكِتَابُ ... الْمَكْتَبِ",
+          speak: "الْكِتَابُ عَلَى الْمَكْتَبِ",
+          options: [
+            { arabic: "عَلَى", label: "Di atas" },
+            { arabic: "تَحْتَ", label: "Di bawah" },
+            { arabic: "وَرَاءَ", label: "Di belakang" },
+            { arabic: "إِلَى", label: "Ke" }
+          ],
+          answer: 0,
+          explain: "عَلَى ('Ala) artinya di atas."
+        },
+        {
+          badge: "Ronde 7 • Aturan Kasrah",
+          prompt: "Setelah Huruf Jar 'فِي', penulisan kata 'الْمَسْجِدُ' berubah menjadi...",
+          arabic: "فِي ...؟",
+          options: [
+            { arabic: "فِي الْمَسْجِدُ", label: "Akhir Dhommah" },
+            { arabic: "فِي الْمَسْجِدَ", label: "Akhir Fathah" },
+            { arabic: "فِي الْمَسْجِدِ", label: "Akhir Kasrah" }
+          ],
+          answer: 2,
+          explain: "Huruf Jar (فِي) membuat kata sesudahnya berharakat akhir Kasrah: فِي الْمَسْجِدِ."
+        },
+        {
+          badge: "Ronde 8 • Angka 100",
+          prompt: "Bahasa Arab dari angka 100 adalah...",
+          options: [
+            { arabic: "ثَمَانُوْنَ", label: "Tsamanuna" },
+            { arabic: "تِسْعُوْنَ", label: "Tis'una" },
+            { arabic: "مِائَةٌ", label: "Mi'atun" },
+            { arabic: "سَبْعُوْنَ", label: "Sab'una" }
+          ],
+          answer: 2,
+          explain: "مِائَةٌ (Mi'atun) artinya 100."
+        }
+      ];
+
+      const QUIZ_QUESTIONS = [
+        {
+          q: "Bahasa Arab dari angka 70 adalah...",
+          arabicOptions: true,
+          options: ["سِتُّوْنَ", "سَبْعُوْنَ", "ثَمَانُوْنَ", "تِسْعُوْنَ"],
+          answer: 1,
+          explain: "سَبْعُوْنَ (Sab'una) artinya 70."
+        },
+        {
+          q: "Nomor rumah Aisyah adalah 45. Bahasa Arab angka 45 adalah...",
+          arabicOptions: true,
+          options: ["خَمْسَةٌ وَأَرْبَعُوْنَ", "أَرْبَعَةٌ وَخَمْسُوْنَ", "خَمْسَةَ عَشَرَ", "أَرْبَعُوْنَ"],
+          answer: 0,
+          explain: "Satuan disebut dulu lalu puluhan: خَمْسَةٌ وَأَرْبَعُوْنَ (5 dan 40 = 45)."
+        },
+        {
+          q: "Apa arti dari kata 'الْعُنْوَانُ'?",
+          arabic: "الْعُنْوَانُ",
+          speak: "الْعُنْوَانُ",
+          options: ["Profesi", "Alamat", "Nomor", "Jalan"],
+          answer: 1,
+          explain: "الْعُنْوَانُ (Al-'unwanu) artinya Alamat."
+        },
+        {
+          q: "Bentuk Muannats (perempuan) dari profesi 'تَاجِرٌ' (pedagang) adalah...",
+          arabicOptions: true,
+          options: ["تَاجِرَةٌ", "طَبِيْبَةٌ", "فَلَّاحَةٌ", "تِلْمِيْذَةٌ"],
+          answer: 0,
+          explain: "Menambahkan Ta Marbuthah (ة) pada تَاجِرٌ menghasilkan تَاجِرَةٌ (pedagang perempuan)."
+        },
+        {
+          q: "Ayahku bekerja di sawah menanam padi. Profesi ayahku adalah...",
+          arabicOptions: true,
+          options: ["شُرْطِيٌّ", "فَلَّاحٌ", "مُهَنْدِسٌ", "مُمَرِّضٌ"],
+          answer: 1,
+          explain: "فَلَّاحٌ (Fallahun) artinya Petani."
+        },
+        {
+          q: "Manakah kalimat yang BENAR secara pasangan Dhamir dan Profesi?",
+          arabicOptions: true,
+          options: ["هُوَ طَبِيْبَةٌ", "أَنْتِ مُدَرِّسٌ", "هِيَ مُمَرِّضَةٌ", "أَنْتَ تِلْمِيْذَةٌ"],
+          answer: 2,
+          explain: "هِيَ (Dia perempuan) cocok dengan مُمَرِّضَةٌ (Perawat perempuan, berakhiran ة)."
+        },
+        {
+          q: "Arti dari kalimat 'أَنَا تِلْمِيْذٌ فِي الْمَدْرَسَةِ الِابْتِدَائِيَّةِ' adalah...",
+          arabic: "أَنَا تِلْمِيْذٌ",
+          speak: "أَنَا تِلْمِيْذٌ",
+          options: ["Kamu seorang guru", "Saya seorang murid", "Dia seorang dokter", "Saya seorang polisi"],
+          answer: 1,
+          explain: "أَنَا = Saya, تِلْمِيْذٌ = Murid (laki-laki)."
+        },
+        {
+          q: "Arti kata tempat 'أَمَامَ' adalah...",
+          arabic: "أَمَامَ",
+          speak: "أَمَامَ",
+          options: ["Di belakang", "Di bawah", "Di depan", "Di samping"],
+          answer: 2,
+          explain: "أَمَامَ (Amama) artinya Di depan."
+        },
+        {
+          q: "Penulisan yang tepat untuk 'Di dalam kelas' dengan aturan kasrah adalah...",
+          arabicOptions: true,
+          options: ["فِي الْفَصْلُ", "فِي الْفَصْلَ", "فِي الْفَصْلِ", "عَلَى الْفَصْلُ"],
+          answer: 2,
+          explain: "Setelah Huruf Jar فِي, akhir kata الْفَصْلِ wajib berharakat Kasrah."
+        },
+        {
+          q: "Kalimat 'الْمَسْجِدُ بِجَانِبِ الْبَيْتِ' artinya...",
+          arabic: "الْمَسْجِدُ بِجَانِبِ الْبَيْتِ",
+          speak: "الْمَسْجِدُ بِجَانِبِ الْبَيْتِ",
+          options: ["Masjid di depan sekolah", "Masjid di samping rumah", "Rumah di belakang masjid", "Taman di samping rumah"],
+          answer: 1,
+          explain: "الْمَسْجِدُ = Masjid, بِجَانِبِ = di samping, الْبَيْتِ = rumah."
+        }
+      ];
+
+      let currentTab = TABS[0].id;
+      let gameIdx = 0;
+      let gameScore = 0;
+      let gameAnswered = false;
+
+      let quizIdx = 0;
+      let quizAnswers = [];
+      let quizFinished = false;
+
+      let selectedDhamirIdx = 0;
+      let selectedProfIdx = 0;
+
+      function escAttr(str) {
+        return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      function syncLMSHeader() {
+        const prof = LMS.getActiveProfile();
+        if (prof) {
+          const nameEl = document.getElementById("hdr-student-name");
+          const starEl = document.getElementById("hdr-stars");
+          if (nameEl) nameEl.textContent = prof.studentName;
+          if (starEl) starEl.textContent = prof.stars;
+          const lv = prof.levels && prof.levels[LEVEL_ID];
+          const certBtn = document.getElementById("hdr-cert-btn");
+          if (certBtn && lv) {
+            certBtn.classList.toggle("opacity-60", !lv.passed);
+            certBtn.title = lv.passed ? "Buka Sertifikat Level " + LEVEL_ID : "Selesaikan Materi, Mini Game, dan Kuis >= 75%";
+          }
+          const lessonBtn = document.getElementById("btn-mark-lesson");
+          if (lessonBtn && lv && lv.lessonsDone) {
+            lessonBtn.innerHTML = "✅ Materi Sudah Tuntas!";
+            lessonBtn.className = "flex-1 sm:flex-initial px-5 py-3 rounded-2xl bg-emerald-100 text-emerald-800 border-2 border-emerald-300 font-black text-xs sm:text-sm cursor-pointer";
+          }
+        }
+        const wrap = document.getElementById("lms-checklist-wrap");
+        if (wrap) {
+          wrap.innerHTML = LMS.renderLevelChecklistHTML(LEVEL_ID);
+        }
+        const infoEl = document.getElementById("visited-tabs-info");
+        if (infoEl) {
+          infoEl.textContent = "Bab materi yang sudah dibuka: " + visitedMaterialTabs.size + " dari " + MATERIAL_TAB_IDS.length + " bab (otomatis selesai jika semua bab dibuka).";
+        }
+      }
+
+      function renderTabsNav() {
+        const nav = document.getElementById("tabs-nav");
+        nav.innerHTML = TABS.map(function (t) {
+          const active = t.id === currentTab;
+          const cls = active
+            ? TAB_ACTIVE_CLASS + " border-b-4"
+            : "bg-white hover:bg-slate-50 text-slate-700 border-2 border-slate-200 border-b-4";
+          return '<button type="button" onclick="switchTab(\'' + t.id + '\')" class="px-3.5 sm:px-4 py-2.5 rounded-2xl font-black text-xs sm:text-sm whitespace-nowrap btn-3d cursor-pointer transition-all ' + cls + '">' + t.label + '</button>';
+        }).join("");
+      }
+
+      window.switchTab = function (tabId) {
+        LMS.playSound("click");
+        currentTab = tabId;
+        document.querySelectorAll(".tab-panel").forEach(function (el) { el.classList.add("hidden"); });
+        const target = document.getElementById("panel-" + tabId);
+        if (target) target.classList.remove("hidden");
+
+        if (MATERIAL_TAB_IDS.indexOf(tabId) !== -1) {
+          visitedMaterialTabs.add(tabId);
+          if (visitedMaterialTabs.size === MATERIAL_TAB_IDS.length) {
+            const prof = LMS.getActiveProfile();
+            if (prof && prof.levels[LEVEL_ID] && !prof.levels[LEVEL_ID].lessonsDone) {
+              LMS.markLessonDone(LEVEL_ID);
+            }
+          }
+        }
+
+        const banner = document.getElementById("lesson-done-banner");
+        if (banner) {
+          banner.classList.toggle("hidden", tabId === "game" || tabId === "quiz");
+        }
+
+        renderTabsNav();
+        syncLMSHeader();
+
+        if (tabId === "game" && document.getElementById("game-stage").innerHTML.trim() === "") {
+          initGame();
+        }
+        if (tabId === "quiz" && document.getElementById("quiz-container").innerHTML.trim() === "") {
+          initQuiz();
+        }
+        window.scrollTo({ top: 120, behavior: "smooth" });
+      };
+
+      window.completeLessonStep = function () {
+        const res = LMS.markLessonDone(LEVEL_ID);
+        LMS.playSound("win");
+        if (res && !res.firstTime) {
+          LMS.showToast("✅ Materi Level " + LEVEL_ID + " sudah tercatat selesai! Ayo lanjut Mini Game & Kuis.", "success");
+        }
+        syncLMSHeader();
+      };
+
+      /* ==================== MINI GAME ENGINE ==================== */
+      window.initGame = function () {
+        gameIdx = 0;
+        gameScore = 0;
+        gameAnswered = false;
+        renderGameRound();
+      };
+
+      function renderGameRound() {
+        const stage = document.getElementById("game-stage");
+        const scoreEl = document.getElementById("game-score");
+        const roundEl = document.getElementById("game-round");
+        const barEl = document.getElementById("game-progress-bar");
+
+        if (gameIdx >= GAME_ROUNDS.length) {
+          barEl.style.width = "100%";
+          const res = LMS.recordGameResult(LEVEL_ID, gameScore, true);
+          syncLMSHeader();
+          LMS.playSound("win");
+          LMS.launchConfetti(38);
+          const passedLevel = res && res.graduation && res.graduation.passed;
+          stage.innerHTML = [
+            '<div class="text-center py-6 space-y-4 animate-pop">',
+            '  <div class="text-6xl animate-float">🎉</div>',
+            '  <h3 class="text-2xl font-black text-slate-800">Hebat! Mini Game Tuntas!</h3>',
+            '  <p class="text-sm text-slate-600 font-semibold">Kamu telah menuntaskan 8 ronde <strong>Tebak Profesi, Dhamir &amp; Lokasi</strong>.</p>',
+            '  <div class="inline-flex items-center gap-4 px-6 py-3 rounded-2xl bg-indigo-50 border-2 border-indigo-200">',
+            '    <div><span class="text-[11px] font-bold text-slate-500 block">Skor Akhir</span><span class="text-2xl font-black text-indigo-600">🎮 ' + gameScore + ' / ' + (GAME_ROUNDS.length * 10) + '</span></div>',
+            '    <div class="w-px h-10 bg-indigo-200"></div>',
+            '    <div><span class="text-[11px] font-bold text-slate-500 block">Status Syarat</span><span class="text-sm font-black text-emerald-700">✅ Mini Game Tuntas</span></div>',
+            '  </div>',
+            '  <div class="flex flex-wrap items-center justify-center gap-3 pt-2">',
+            '    <button type="button" onclick="initGame()" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-sm border-b-4 border-slate-300 btn-3d cursor-pointer">🔄 Main Lagi</button>',
+            '    <button type="button" onclick="switchTab(\'quiz\')" class="px-5 py-3 rounded-2xl bg-indigo-500 hover:bg-indigo-600 border-indigo-700 text-white font-black text-sm border-b-4 btn-3d cursor-pointer">🎯 Lanjut ke Kuis Evaluasi ➡️</button>',
+                 (passedLevel ? '<button type="button" onclick="LMS.openCertificate(\'level\', ' + LEVEL_ID + ')" class="px-5 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-black text-sm border-b-4 border-amber-700 btn-3d cursor-pointer">🏆 Buka Sertifikat Level ' + LEVEL_ID + '</button>' : ''),
+            '  </div>',
+            '</div>'
+          ].join("");
+          return;
+        }
+
+        const r = GAME_ROUNDS[gameIdx];
+        gameAnswered = false;
+        scoreEl.textContent = gameScore;
+        roundEl.textContent = (gameIdx + 1) + "/" + GAME_ROUNDS.length;
+        barEl.style.width = Math.round((gameIdx / GAME_ROUNDS.length) * 100) + "%";
+
+        const audioBtn = r.speak
+          ? '<button type="button" data-speak="' + escAttr(r.speak) + '" onclick="LMS.speakFromButton(this)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-900 font-black text-xs border-b-2 border-indigo-300 btn-3d cursor-pointer">🔊 Dengar Suara Arab</button>'
+          : "";
+
+        stage.innerHTML = [
+          '<div class="p-5 sm:p-6 rounded-3xl bg-indigo-50 border-indigo-200 border-2 text-center space-y-3">',
+          '  <span class="inline-block px-3 py-1 rounded-full bg-white text-slate-600 text-xs font-black shadow-sm">' + r.badge + '</span>',
+          '  <p class="text-sm sm:text-base font-extrabold text-slate-700">' + r.prompt + '</p>',
+             (r.arabic ? '<p class="font-arabic text-3xl sm:text-4xl font-bold text-slate-900 py-1" dir="rtl">' + r.arabic + '</p>' : ''),
+             audioBtn,
+          '</div>',
+          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="game-options">',
+             r.options.map(function (opt, idx) {
+               return '<button type="button" onclick="pickGameOption(' + idx + ')" class="game-opt-btn p-4 rounded-2xl bg-white hover:bg-slate-50 border-2 border-slate-200 border-b-4 text-center font-black text-slate-800 btn-3d cursor-pointer transition-all">' +
+                 (opt.arabic ? '<span class="font-arabic text-2xl block" dir="rtl">' + opt.arabic + '</span>' : '') +
+                 (opt.label ? '<span class="text-sm block mt-0.5">' + opt.label + '</span>' : '') +
+               '</button>';
+             }).join(""),
+          '</div>',
+          '<div id="game-feedback" class="hidden rounded-2xl p-4 text-sm font-bold"></div>',
+          '<div id="game-next-wrap" class="hidden text-right">',
+          '  <button type="button" onclick="nextGameRound()" class="px-6 py-3 rounded-2xl bg-indigo-500 hover:bg-indigo-600 border-indigo-700 text-white font-black text-sm border-b-4 btn-3d cursor-pointer">Ronde Berikutnya ➡️</button>',
+          '</div>'
+        ].join("");
+      }
+
+      window.pickGameOption = function (idx) {
+        if (gameAnswered) return;
+        gameAnswered = true;
+        const r = GAME_ROUNDS[gameIdx];
+        const isCorrect = idx === r.answer;
+        const btns = document.querySelectorAll(".game-opt-btn");
+        btns.forEach(function (b, i) {
+          b.disabled = true;
+          if (i === r.answer) {
+            b.classList.remove("border-slate-200", "bg-white");
+            b.classList.add("bg-emerald-50", "border-emerald-500", "text-emerald-800");
+          } else if (i === idx && !isCorrect) {
+            b.classList.remove("border-slate-200", "bg-white");
+            b.classList.add("bg-rose-50", "border-rose-400", "text-rose-700", "animate-shake");
+          }
+        });
+
+        const fb = document.getElementById("game-feedback");
+        fb.classList.remove("hidden");
+        if (isCorrect) {
+          gameScore += 10;
+          document.getElementById("game-score").textContent = gameScore;
+          LMS.playSound("correct");
+          fb.className = "rounded-2xl p-4 text-sm font-bold bg-emerald-50 border-2 border-emerald-300 text-emerald-800";
+          fb.innerHTML = "✅ <strong>Benar! +10 poin.</strong> " + r.explain;
+        } else {
+          LMS.playSound("wrong");
+          fb.className = "rounded-2xl p-4 text-sm font-bold bg-rose-50 border-2 border-rose-300 text-rose-800";
+          fb.innerHTML = "💡 <strong>Belum tepat.</strong> " + r.explain;
+        }
+        document.getElementById("game-next-wrap").classList.remove("hidden");
+      };
+
+      window.nextGameRound = function () {
+        LMS.playSound("click");
+        gameIdx++;
+        renderGameRound();
+      };
+
+      /* ==================== QUIZ EVALUATION ENGINE ==================== */
+      window.initQuiz = function () {
+        quizIdx = 0;
+        quizAnswers = new Array(QUIZ_QUESTIONS.length).fill(null);
+        quizFinished = false;
+        renderQuiz();
+      };
+
+      function renderQuiz() {
+        const container = document.getElementById("quiz-container");
+        if (quizFinished) {
+          renderQuizResult();
+          return;
+        }
+        const q = QUIZ_QUESTIONS[quizIdx];
+        const chosen = quizAnswers[quizIdx];
+        const pct = Math.round(((quizIdx + 1) / QUIZ_QUESTIONS.length) * 100);
+
+        const speakHtml = q.speak
+          ? '<button type="button" data-speak="' + escAttr(q.speak) + '" onclick="LMS.speakFromButton(this)" class="mt-2 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-900 font-black text-xs btn-3d cursor-pointer">🔊 Dengar Soal Arab</button>'
+          : "";
+
+        container.innerHTML = [
+          '<div class="flex items-center justify-between text-xs font-black text-slate-500">',
+          '  <span>Soal ' + (quizIdx + 1) + ' dari ' + QUIZ_QUESTIONS.length + '</span>',
+          '  <span>' + pct + '%</span>',
+          '</div>',
+          '<div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-indigo-500 transition-all duration-300" style="width:' + pct + '%"></div></div>',
+          '<div class="p-5 sm:p-6 rounded-3xl bg-slate-50 border-2 border-slate-200 space-y-2">',
+          '  <p class="text-sm sm:text-base font-black text-slate-800 leading-relaxed">' + (quizIdx + 1) + '. ' + q.q + '</p>',
+             (q.arabic ? '<p class="font-arabic text-2xl sm:text-3xl font-bold text-slate-900 text-center py-2" dir="rtl">' + q.arabic + '</p>' : ''),
+             '<div class="text-center">' + speakHtml + '</div>',
+          '</div>',
+          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">',
+             q.options.map(function (opt, idx) {
+               const isSel = chosen === idx;
+               const selCls = isSel ? "ring-indigo-200 border-indigo-400 ring-4 bg-indigo-50 border-indigo-200" : "bg-white hover:bg-slate-50 border-slate-200";
+               return '<button type="button" onclick="selectQuizAnswer(' + idx + ')" class="p-4 rounded-2xl border-2 border-b-4 text-left flex items-center gap-3 btn-3d cursor-pointer transition-all ' + selCls + '">' +
+                 '<span class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 font-black text-xs flex items-center justify-center shrink-0">' + ["A","B","C","D"][idx] + '</span>' +
+                 '<span class="font-extrabold text-sm sm:text-base text-slate-800 ' + (q.arabicOptions ? 'font-arabic text-xl' : '') + '">' + opt + '</span>' +
+               '</button>';
+             }).join(""),
+          '</div>',
+          '<div class="flex items-center justify-between pt-2">',
+          '  <button type="button" onclick="prevQuizQ()" ' + (quizIdx === 0 ? "disabled" : "") + ' class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-xs sm:text-sm border-b-4 border-slate-300 btn-3d cursor-pointer">⬅️ Sebelumnya</button>',
+             (quizIdx < QUIZ_QUESTIONS.length - 1
+               ? '<button type="button" onclick="nextQuizQ()" ' + (chosen === null ? "disabled" : "") + ' class="px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 border-indigo-700 text-white font-black text-xs sm:text-sm border-b-4 btn-3d cursor-pointer">Soal Berikutnya ➡️</button>'
+               : '<button type="button" onclick="submitQuiz()" ' + (chosen === null ? "disabled" : "") + ' class="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-xs sm:text-sm border-b-4 border-emerald-700 btn-3d cursor-pointer">✅ Selesai &amp; Lihat Nilai</button>'),
+          '</div>'
+        ].join("");
+      }
+
+      window.selectQuizAnswer = function (idx) {
+        LMS.playSound("click");
+        quizAnswers[quizIdx] = idx;
+        renderQuiz();
+      };
+      window.prevQuizQ = function () {
+        if (quizIdx > 0) { quizIdx--; renderQuiz(); }
+      };
+      window.nextQuizQ = function () {
+        if (quizAnswers[quizIdx] === null) return;
+        if (quizIdx < QUIZ_QUESTIONS.length - 1) { quizIdx++; renderQuiz(); }
+      };
+      window.submitQuiz = function () {
+        quizFinished = true;
+        renderQuizResult();
+      };
+
+      function renderQuizResult() {
+        let correct = 0;
+        QUIZ_QUESTIONS.forEach(function (q, i) {
+          if (quizAnswers[i] === q.answer) correct++;
+        });
+        const res = LMS.recordQuizResult(LEVEL_ID, correct, QUIZ_QUESTIONS.length);
+        syncLMSHeader();
+
+        const percent = res ? res.percent : Math.round((correct / QUIZ_QUESTIONS.length) * 100);
+        const pred = LMS.getPredicate(percent);
+        const passedQuiz = percent >= (LMS.CONFIG.PASS_THRESHOLD || 75);
+        const grad = (res && res.graduation) || { passed: false, missing: [] };
+
+        if (passedQuiz) {
+          LMS.playSound("win");
+          LMS.launchConfetti(45);
+        } else {
+          LMS.playSound("wrong");
+        }
+
+        let statusBanner = "";
+        if (grad.passed) {
+          statusBanner = '<div class="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-300 text-emerald-900 font-bold text-sm">🎉 <strong>ALHAMDULILLAH! KAMU LULUS LEVEL ' + LEVEL_ID + '!</strong> Sertifikat Level ' + LEVEL_ID + ' dan akses Level ' + (LEVEL_ID + 1) + ' sudah terbuka!</div>';
+        } else if (passedQuiz && grad.missing && grad.missing.length > 0) {
+          statusBanner = '<div class="p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-900 font-bold text-sm">🌟 Nilai kuis sudah lulus (<strong>' + percent + '%</strong>)! Tinggal tuntaskan syarat ini agar Sertifikat &amp; Level ' + (LEVEL_ID + 1) + ' terbuka: <strong>' + grad.missing.join(", ") + '</strong>.</div>';
+        } else {
+          statusBanner = '<div class="p-4 rounded-2xl bg-rose-50 border-2 border-rose-300 text-rose-900 font-bold text-sm">💪 Nilaimu <strong>' + percent + '%</strong> (target lulus minimal 75%). Baca pembahasannya di bawah lalu coba lagi ya!</div>';
+        }
+
+        const reviewHtml = QUIZ_QUESTIONS.map(function (q, i) {
+          const ok = quizAnswers[i] === q.answer;
+          return '<div class="p-4 rounded-2xl border-2 ' + (ok ? 'bg-emerald-50/60 border-emerald-200' : 'bg-rose-50/60 border-rose-200') + ' text-left space-y-1">' +
+            '<p class="text-xs sm:text-sm font-black text-slate-800">' + (ok ? "✅" : "❌") + ' ' + (i + 1) + '. ' + q.q + (q.arabic ? ' <span class="font-arabic text-lg" dir="rtl">(' + q.arabic + ')</span>' : '') + '</p>' +
+            '<p class="text-xs font-bold text-slate-600">Jawabanmu: <strong>' + (q.options[quizAnswers[i]] || "-") + '</strong>' + (!ok ? ' • Jawaban benar: <strong class="text-emerald-700">' + q.options[q.answer] + '</strong>' : '') + '</p>' +
+            '<p class="text-xs text-slate-500 font-semibold">💡 ' + q.explain + '</p>' +
+          '</div>';
+        }).join("");
+
+        document.getElementById("quiz-container").innerHTML = [
+          '<div class="text-center space-y-4 animate-pop">',
+          '  <div class="text-6xl">' + (passedQuiz ? "🏆" : "📖") + '</div>',
+          '  <h3 class="text-2xl sm:text-3xl font-black text-slate-800">Nilai Kuis: ' + percent + '%</h3>',
+          '  <p class="text-sm font-extrabold text-slate-600">Benar ' + correct + ' dari ' + QUIZ_QUESTIONS.length + ' soal • Predikat: <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800">' + pred.label + ' ' + pred.emoji + '</span></p>',
+             statusBanner,
+          '  <div class="flex flex-wrap items-center justify-center gap-3 pt-1">',
+               (grad.passed ? '<button type="button" onclick="LMS.openCertificate(\'level\', ' + LEVEL_ID + ')" class="px-5 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-black text-sm border-b-4 border-amber-700 btn-3d cursor-pointer">🏆 Cetak Sertifikat Level ' + LEVEL_ID + '</button>' : ''),
+               (grad.passed ? '<a href="' + NEXT_FILE + '" class="px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-sm border-b-4 border-emerald-700 btn-3d">🚀 Lanjut ke Level ' + (LEVEL_ID + 1) + ' ➡️</a>' : ''),
+          '    <button type="button" onclick="initQuiz()" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-sm border-b-4 border-slate-300 btn-3d cursor-pointer">🔄 Ulangi Kuis</button>',
+          '    <a href="index.html" class="px-5 py-3 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 font-black text-sm border-2 border-slate-300 border-b-4 btn-3d">🗺️ Kembali ke Peta Level</a>',
+          '  </div>',
+          '  <div class="pt-4 space-y-2.5">',
+          '    <h4 class="text-left text-sm font-black text-slate-700 uppercase tracking-wide">📋 Pembahasan 10 Soal</h4>',
+               reviewHtml,
+          '  </div>',
+          '</div>'
+        ].join("");
+      }
+
+      /* ==================== LEVEL 4 INTERACTIVE LABS ==================== */
+      const L4_NUMS = [
+        { n: 40, ar: "أَرْبَعُوْنَ", latin: "Arba'una" },
+        { n: 45, ar: "خَمْسَةٌ وَأَرْبَعُوْنَ", latin: "Khamsatun wa arba'una" },
+        { n: 50, ar: "خَمْسُوْنَ", latin: "Khamsuna" },
+        { n: 60, ar: "سِتُّوْنَ", latin: "Sittuna" },
+        { n: 65, ar: "خَمْسَةٌ وَسِتُّوْنَ", latin: "Khamsatun wa sittuna" },
+        { n: 70, ar: "سَبْعُوْنَ", latin: "Sab'una" },
+        { n: 75, ar: "خَمْسَةٌ وَسَبْعُوْنَ", latin: "Khamsatun wa sab'una" },
+        { n: 80, ar: "ثَمَانُوْنَ", latin: "Tsamanuna" },
+        { n: 90, ar: "تِسْعُوْنَ", latin: "Tis'una" },
+        { n: 100, ar: "مِائَةٌ", latin: "Mi'atun" }
+      ];
+
+      const L4_ADDR = [
+        { icon: "📮", ar: "عُنْوَانٌ", latin: "'Unwanun", id: "Alamat" },
+        { icon: "🛣️", ar: "شَارِعٌ", latin: "Syari'un", id: "Jalan" },
+        { icon: "🔢", ar: "رَقْمٌ", latin: "Raqmun", id: "Nomor" },
+        { icon: "🏘️", ar: "قَرْيَةٌ", latin: "Qaryatun", id: "Desa" },
+        { icon: "🏙️", ar: "مَدِيْنَةٌ", latin: "Madinatun", id: "Kota" },
+        { icon: "☎️", ar: "هَاتِفٌ", latin: "Hatifun", id: "Telepon" }
+      ];
+
+      const L4_PROFS = [
+        { icon: "👩‍🏫", id: "Guru", mAr: "مُدَرِّسٌ", mL: "Mudarrisun", fAr: "مُدَرِّسَةٌ", fL: "Mudarrisatun" },
+        { icon: "🩺", id: "Dokter", mAr: "طَبِيْبٌ", mL: "Thabibun", fAr: "طَبِيْبَةٌ", fL: "Thabibatun" },
+        { icon: "🏪", id: "Pedagang", mAr: "تَاجِرٌ", mL: "Tajirun", fAr: "تَاجِرَةٌ", fL: "Tajiratun" },
+        { icon: "🌾", id: "Petani", mAr: "فَلَّاحٌ", mL: "Fallahun", fAr: "فَلَّاحَةٌ", fL: "Fallahatun" },
+        { icon: "👮", id: "Polisi", mAr: "شُرْطِيٌّ", mL: "Syurthiyyun", fAr: "شُرْطِيَّةٌ", fL: "Syurthiyyatun" },
+        { icon: "🎒", id: "Murid", mAr: "تِلْمِيْذٌ", mL: "Tilmidzun", fAr: "تِلْمِيْذَةٌ", fL: "Tilmidzatun" },
+        { icon: "👷", id: "Insinyur", mAr: "مُهَنْدِسٌ", mL: "Muhandisun", fAr: "مُهَنْدِسَةٌ", fL: "Muhandisatun" },
+        { icon: "🏥", id: "Perawat", mAr: "مُمَرِّضٌ", mL: "Mumarridhun", fAr: "مُمَرِّضَةٌ", fL: "Mumarridhatun" }
+      ];
+
+      const L4_DHAMIR = [
+        { ar: "أَنَا", latin: "Ana", id: "Saya (L/P)", gender: "M", icon: "🙋" },
+        { ar: "أَنْتَ", latin: "Anta", id: "Kamu (Lk)", gender: "M", icon: "👦" },
+        { ar: "أَنْتِ", latin: "Anti", id: "Kamu (Pr)", gender: "F", icon: "👧" },
+        { ar: "هُوَ", latin: "Huwa", id: "Dia (Lk)", gender: "M", icon: "👨" },
+        { ar: "هِيَ", latin: "Hiya", id: "Dia (Pr)", gender: "F", icon: "👩" }
+      ];
+
+      const L4_JAR = [
+        { icon: "📥", ar: "فِي", latin: "Fi", id: "Di dalam" },
+        { icon: "⬆️", ar: "عَلَى", latin: "'Ala", id: "Di atas" },
+        { icon: "⬇️", ar: "تَحْتَ", latin: "Tahta", id: "Di bawah" },
+        { icon: "⏩", ar: "أَمَامَ", latin: "Amama", id: "Di depan" },
+        { icon: "⏪", ar: "وَرَاءَ", latin: "Wara'a", id: "Di belakang" },
+        { icon: "↔️", ar: "بِجَانِبِ", latin: "Bijanibi", id: "Di samping" },
+        { icon: "➡️", ar: "إِلَى", latin: "Ila", id: "Ke" },
+        { icon: "⬅️", ar: "مِنْ", latin: "Min", id: "Dari" }
+      ];
+
+      const L4_LOC_EXAMPLES = [
+        { icon: "📖", title: "Buku di atas meja", ar: "الْكِتَابُ عَلَى الْمَكْتَبِ", latin: "Al-kitabu 'alal-maktabi", nounBase: "الْمَكْتَبُ", nounJar: "الْمَكْتَبِ", prep: "عَلَى" },
+        { icon: "🎒", title: "Murid di dalam kelas", ar: "التِّلْمِيْذُ فِي الْفَصْلِ", latin: "At-tilmidzu fil-fashli", nounBase: "الْفَصْلُ", nounJar: "الْفَصْلِ", prep: "فِي" },
+        { icon: "🖤", title: "Papan tulis di depan kelas", ar: "السَّبُّوْرَةُ أَمَامَ الْفَصْلِ", latin: "As-sabburatu amamal-fashli", nounBase: "الْفَصْلُ", nounJar: "الْفَصْلِ", prep: "أَمَامَ" },
+        { icon: "🌺", title: "Taman di belakang sekolah", ar: "الْحَدِيْقَةُ وَرَاءَ الْمَدْرَسَةِ", latin: "Al-hadiqatu wara'al-madrasati", nounBase: "الْمَدْرَسَةُ", nounJar: "الْمَدْرَسَةِ", prep: "وَرَاءَ" },
+        { icon: "🐱", title: "Kucing di bawah kursi", ar: "الْقِطُّ تَحْتَ الْكُرْسِيِّ", latin: "Al-qiththu tahtal-kursiyyi", nounBase: "الْكُرْسِيُّ", nounJar: "الْكُرْسِيِّ", prep: "تَحْتَ" },
+        { icon: "🕌", title: "Masjid di samping rumah", ar: "الْمَسْجِدُ بِجَانِبِ الْبَيْتِ", latin: "Al-masjidu bijanibil-baiti", nounBase: "الْبَيْتُ", nounJar: "الْبَيْتِ", prep: "بِجَانِبِ" }
+      ];
+
+      window.setL4Dhamir = function (idx) {
+        selectedDhamirIdx = idx;
+        renderL4DhamirLab(true);
+      };
+      window.setL4Prof = function (idx) {
+        selectedProfIdx = idx;
+        renderL4DhamirLab(true);
+      };
+
+      function renderL4DhamirLab(shouldSpeak) {
+        const d = L4_DHAMIR[selectedDhamirIdx];
+        const p = L4_PROFS[selectedProfIdx];
+        const isF = d.gender === "F";
+        const profAr = isF ? p.fAr : p.mAr;
+        const profL = isF ? p.fL : p.mL;
+        const sent = d.ar + " " + profAr;
+
+        document.getElementById("l4-dhamir-btns").innerHTML = L4_DHAMIR.map(function (item, i) {
+          const active = i === selectedDhamirIdx ? "bg-indigo-500 text-white border-indigo-700" : "bg-white hover:bg-indigo-50 text-slate-700 border-slate-200";
+          return '<button type="button" onclick="setL4Dhamir(' + i + ')" class="px-3.5 py-2 rounded-xl border-2 border-b-4 text-xs font-black btn-3d cursor-pointer ' + active + '">' + item.icon + ' <span class="font-arabic text-lg">' + item.ar + '</span> (' + item.id + ')</button>';
+        }).join("");
+
+        document.getElementById("l4-dhamir-prof-btns").innerHTML = L4_PROFS.map(function (item, i) {
+          const active = i === selectedProfIdx ? "bg-indigo-500 text-white border-indigo-700" : "bg-white hover:bg-indigo-50 text-slate-700 border-slate-200";
+          return '<button type="button" onclick="setL4Prof(' + i + ')" class="px-3 py-2 rounded-xl border-2 border-b-4 text-xs font-black btn-3d cursor-pointer ' + active + '">' + item.icon + ' ' + item.id + '</button>';
+        }).join("");
+
+        document.getElementById("l4-dhamir-stage").innerHTML =
+          '<div class="text-4xl">' + d.icon + ' ' + p.icon + '</div>' +
+          '<p class="font-arabic text-4xl font-bold text-indigo-800" dir="rtl">' + sent + '</p>' +
+          '<p class="text-base font-black text-slate-800">' + d.latin + ' ' + profL + ' — "' + d.id.split(" ")[0] + ' seorang ' + p.id + '"</p>' +
+          '<p class="text-xs text-slate-600 font-semibold">' + (isF ? "Karena memakai " + d.ar + " (Perempuan), profesi otomatis memakai Ta Marbuthah (ة): " + profAr + "." : "Karena memakai " + d.ar + " (Muzakkar/Umum), profesi memakai bentuk dasar: " + profAr + ".") + '</p>' +
+          '<button type="button" data-speak="' + escAttr(sent) + '" onclick="LMS.speakFromButton(this)" class="mt-2 px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-black text-xs border-b-4 border-indigo-700 btn-3d cursor-pointer">🔊 Dengar Kalimat</button>';
+
+        if (shouldSpeak) LMS.speakArabic(sent);
+      }
+
+      window.showL4Loc = function (idx, shouldSpeak) {
+        const it = L4_LOC_EXAMPLES[idx];
+        document.getElementById("l4-loc-stage").innerHTML =
+          '<div class="text-4xl">' + it.icon + '</div>' +
+          '<p class="font-arabic text-3xl sm:text-4xl font-bold text-indigo-800" dir="rtl">' + it.ar + '</p>' +
+          '<p class="text-base font-black text-slate-800">' + it.latin + ' — "' + it.title + '"</p>' +
+          '<div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-xs font-bold text-slate-700">' +
+            '<span>Kata depan: <strong class="font-arabic text-lg text-indigo-700">' + it.prep + '</strong></span>' +
+            '<span>•</span>' +
+            '<span>Perubahan Kasrah: <span class="font-arabic text-lg text-slate-400">' + it.nounBase + '</span> ➡️ <strong class="font-arabic text-lg text-emerald-700">' + it.nounJar + '</strong></span>' +
+          '</div>' +
+          '<div><button type="button" data-speak="' + escAttr(it.ar) + '" onclick="LMS.speakFromButton(this)" class="mt-2 px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-black text-xs border-b-4 border-indigo-700 btn-3d cursor-pointer">🔊 Dengar Kalimat</button></div>';
+        if (shouldSpeak) LMS.speakArabic(it.ar);
+      };
+
+      window.initLevelLab = function () {
+        document.getElementById("l4-nums-grid").innerHTML = L4_NUMS.map(function (x) {
+          return '<button type="button" data-speak="' + escAttr(x.ar) + '" onclick="LMS.speakFromButton(this)" class="p-3 rounded-2xl bg-white hover:bg-indigo-50 border-2 border-slate-200 hover:border-indigo-400 border-b-4 text-center btn-3d cursor-pointer">' +
+            '<span class="inline-block px-2 py-0.5 rounded-lg bg-indigo-100 text-indigo-900 text-xs font-black">' + x.n + '</span>' +
+            '<p class="font-arabic text-xl font-bold text-slate-900 mt-1" dir="rtl">' + x.ar + '</p>' +
+            '<p class="text-[11px] font-bold text-slate-500">' + x.latin + '</p>' +
+          '</button>';
+        }).join("");
+
+        document.getElementById("l4-addr-grid").innerHTML = L4_ADDR.map(function (a) {
+          return '<button type="button" data-speak="' + escAttr(a.ar) + '" onclick="LMS.speakFromButton(this)" class="p-3 rounded-2xl bg-indigo-50/60 hover:bg-indigo-100 border-2 border-indigo-200 border-b-4 text-center btn-3d cursor-pointer space-y-1">' +
+            '<div class="text-xl">' + a.icon + '</div>' +
+            '<p class="font-arabic text-xl font-bold text-slate-900" dir="rtl">' + a.ar + '</p>' +
+            '<p class="text-xs font-black text-indigo-800">' + a.id + '</p>' +
+            '<p class="text-[10px] font-bold text-slate-500">' + a.latin + '</p>' +
+          '</button>';
+        }).join("");
+
+        document.getElementById("l4-prof-grid").innerHTML = L4_PROFS.map(function (p) {
+          return '<div class="p-3.5 rounded-2xl bg-white border-2 border-slate-200 space-y-2">' +
+            '<div class="flex items-center justify-between"><span class="text-2xl">' + p.icon + '</span><span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-900 text-xs font-black">' + p.id + '</span></div>' +
+            '<div class="grid grid-cols-2 gap-2">' +
+              '<button type="button" data-speak="' + escAttr(p.mAr) + '" onclick="LMS.speakFromButton(this)" class="p-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-center btn-3d cursor-pointer">' +
+                '<span class="text-[10px] font-black text-sky-700 block">👦 Muzakkar</span>' +
+                '<span class="font-arabic text-xl font-bold text-slate-900 block" dir="rtl">' + p.mAr + '</span>' +
+                '<span class="text-[10px] font-bold text-slate-500">' + p.mL + '</span>' +
+              '</button>' +
+              '<button type="button" data-speak="' + escAttr(p.fAr) + '" onclick="LMS.speakFromButton(this)" class="p-2 rounded-xl bg-pink-50 hover:bg-pink-100 border border-pink-200 text-center btn-3d cursor-pointer">' +
+                '<span class="text-[10px] font-black text-pink-700 block">👧 Muannats</span>' +
+                '<span class="font-arabic text-xl font-bold text-slate-900 block" dir="rtl">' + p.fAr + '</span>' +
+                '<span class="text-[10px] font-bold text-slate-500">' + p.fL + '</span>' +
+              '</button>' +
+            '</div>' +
+          '</div>';
+        }).join("");
+
+        document.getElementById("l4-dhamir-grid").innerHTML = L4_DHAMIR.map(function (d) {
+          return '<button type="button" data-speak="' + escAttr(d.ar) + '" onclick="LMS.speakFromButton(this)" class="p-3 rounded-2xl bg-indigo-50/60 hover:bg-indigo-100 border-2 border-indigo-200 border-b-4 text-center btn-3d cursor-pointer space-y-0.5">' +
+            '<div class="text-xl">' + d.icon + '</div>' +
+            '<p class="font-arabic text-2xl font-bold text-slate-900" dir="rtl">' + d.ar + '</p>' +
+            '<p class="text-xs font-black text-indigo-800">' + d.id + '</p>' +
+            '<p class="text-[10px] font-bold text-slate-500">' + d.latin + '</p>' +
+          '</button>';
+        }).join("");
+
+        document.getElementById("l4-jar-grid").innerHTML = L4_JAR.map(function (j) {
+          return '<button type="button" data-speak="' + escAttr(j.ar) + '" onclick="LMS.speakFromButton(this)" class="p-3 rounded-2xl bg-white hover:bg-indigo-50 border-2 border-slate-200 border-b-4 text-center btn-3d cursor-pointer">' +
+            '<div class="text-xl">' + j.icon + '</div>' +
+            '<p class="font-arabic text-2xl font-bold text-indigo-900" dir="rtl">' + j.ar + '</p>' +
+            '<p class="text-xs font-black text-slate-700">' + j.id + ' (' + j.latin + ')</p>' +
+          '</button>';
+        }).join("");
+
+        document.getElementById("l4-loc-btns").innerHTML = L4_LOC_EXAMPLES.map(function (it, i) {
+          return '<button type="button" onclick="showL4Loc(' + i + ', true)" class="px-3 py-2 rounded-xl bg-white hover:bg-indigo-100 border-2 border-slate-200 text-xs font-black text-slate-700 btn-3d cursor-pointer">' + it.icon + ' ' + it.title + '</button>';
+        }).join("");
+
+        renderL4DhamirLab(false);
+        window.showL4Loc(0, false);
+      };
+
+      renderTabsNav();
+      syncLMSHeader();
+      if (typeof window.initLevelLab === "function") window.initLevelLab();
+    })();
+  </script>
 </body>
 </html>

@@ -1,18 +1,19 @@
-/* =========================================================================
- * shared.css — Stylesheet Bersama LMS Bahasa Arab Anak SD (Edisi Gresik)
- * Pengembang: Ustad Ilmi
- * ========================================================================= */
+/* ============================================================================
+   shared.css — Madrasah Bahasa Arab SD (Edisi Gresik) • Ustad Ilmi
+   Style Bersama untuk index.html & level-1.html s/d level-6.html
+   ============================================================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;600;700&family=Nunito:wght@500;600;700;800;900&display=swap');
 
 :root {
   --bg-cream: #FFFDF7;
-  --emerald-kids: #10B981;
-  --amber-kids: #F59E0B;
-  --sky-kids: #0EA5E9;
-  --rose-kids: #F43F5E;
-  --purple-kids: #8B5CF6;
-  --teal-kids: #14B8A6;
+  --emerald-main: #10B981;
+  --teal-main: #0D9488;
+  --amber-main: #F59E0B;
+  --sky-main: #0EA5E9;
+  --rose-main: #F43F5E;
+  --purple-main: #8B5CF6;
+  --slate-ink: #1E293B;
 }
 
 * {
@@ -24,201 +25,219 @@ html {
 }
 
 body {
-  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   background-color: var(--bg-cream);
   background-image:
-    radial-gradient(#FDE68A 1.1px, transparent 1.1px),
-    radial-gradient(#A7F3D0 1.1px, #FFFDF7 1.1px);
+    radial-gradient(#A7F3D0 1.15px, transparent 1.15px),
+    radial-gradient(#FDE68A 1.15px, #FFFDF7 1.15px);
   background-size: 40px 40px;
   background-position: 0 0, 20px 20px;
+  color: var(--slate-ink);
   overflow-x: hidden;
-  -webkit-tap-highlight-color: transparent;
-  color: #1E293B;
+  -webkit-font-smoothing: antialiased;
 }
 
+/* Tipografi Bahasa Arab (Harakat Jelas untuk Anak SD) */
 .font-arabic {
-  font-family: 'Noto Naskh Arabic', 'Traditional Arabic', serif;
-  line-height: 1.9;
+  font-family: 'Noto Naskh Arabic', 'Traditional Arabic', 'Amiri', serif;
+  line-height: 2.05;
   letter-spacing: 0;
 }
 
 .font-arabic-tight {
-  font-family: 'Noto Naskh Arabic', 'Traditional Arabic', serif;
-  line-height: 1.55;
+  font-family: 'Noto Naskh Arabic', 'Traditional Arabic', 'Amiri', serif;
+  line-height: 1.65;
+  letter-spacing: 0;
 }
 
-/* Tombol 3D Taktil Ramah Anak */
+/* Tombol 3D Interaktif Ramah Anak */
 .btn-3d {
   transition: transform 0.12s ease, border-bottom-width 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  user-select: none;
 }
+
 .btn-3d:active:not(:disabled) {
   transform: translateY(3px);
   border-bottom-width: 1px !important;
 }
+
 .btn-3d:disabled {
   cursor: not-allowed;
-  opacity: 0.65;
+  opacity: 0.6;
 }
 
-/* Animasi Lembut & Perayaan */
-@keyframes floatSlow {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-6px); }
-}
-.animate-float {
-  animation: floatSlow 3.4s ease-in-out infinite;
-}
-
-@keyframes popIn {
-  0% { opacity: 0; transform: scale(0.94) translateY(6px); }
-  100% { opacity: 1; transform: scale(1) translateY(0); }
-}
-.animate-pop {
-  animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes pulseSoft {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.35); }
-  50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-}
-.animate-pulse-soft {
-  animation: pulseSoft 2.4s infinite;
-}
-
-@keyframes shakeX {
-  0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-5px); }
-  40% { transform: translateX(5px); }
-  60% { transform: translateX(-4px); }
-  80% { transform: translateX(4px); }
-}
-.animate-shake {
-  animation: shakeX 0.35s ease;
-}
-
-@keyframes confettiFall {
-  0% {
-    opacity: 1;
-    transform: translateY(-10vh) rotate(0deg) scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(105vh) rotate(720deg) scale(0.85);
-  }
-}
-.confetti-piece {
-  position: fixed;
-  top: -12px;
-  z-index: 9999;
-  pointer-events: none;
-  border-radius: 3px;
-  animation: confettiFall linear forwards;
-}
-
-/* Sembunyikan Scrollbar Horizontal pada Tab Navigasi */
+/* Scrollbar Tersembunyi untuk Tab Horizontal */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
 
-/* Aksen Pola Geometris Islami Ringan untuk Sertifikat */
+/* Animasi Halus */
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes shakeX {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.18), 0 0 0 0 rgba(16, 185, 129, 0.25);
+  }
+  50% {
+    box-shadow: 0 12px 28px -5px rgba(16, 185, 129, 0.28), 0 0 0 6px rgba(16, 185, 129, 0.08);
+  }
+}
+
+.animate-pop {
+  animation: popIn 0.28s ease forwards;
+}
+
+.animate-float {
+  animation: floatGentle 3.2s ease-in-out infinite;
+}
+
+.animate-shake {
+  animation: shakeX 0.36s ease;
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 2.8s ease-in-out infinite;
+}
+
+/* Kartu Level Terkunci */
+.level-card-locked {
+  background: linear-gradient(145deg, #F8FAFC 0%, #F1F5F9 100%);
+  opacity: 0.92;
+}
+
+/* Latar Sertifikat */
 .cert-pattern-bg {
   background-color: #FFFFFF;
   background-image:
-    radial-gradient(circle at 0 0, rgba(16, 185, 129, 0.08) 0, rgba(16, 185, 129, 0.08) 12px, transparent 12px),
-    radial-gradient(circle at 100% 0, rgba(245, 158, 11, 0.09) 0, rgba(245, 158, 11, 0.09) 14px, transparent 14px),
-    radial-gradient(circle at 0 100%, rgba(14, 165, 233, 0.08) 0, rgba(14, 165, 233, 0.08) 14px, transparent 14px),
-    radial-gradient(circle at 100% 100%, rgba(16, 185, 129, 0.08) 0, rgba(16, 185, 129, 0.08) 12px, transparent 12px);
+    radial-gradient(rgba(16, 185, 129, 0.08) 1.2px, transparent 1.2px),
+    radial-gradient(rgba(245, 158, 11, 0.08) 1.2px, #FFFFFF 1.2px);
+  background-size: 26px 26px;
+  background-position: 0 0, 13px 13px;
 }
 
 .cert-final-bg {
-  background-color: #FFFDF7;
-  background-image:
-    radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.14) 0%, transparent 55%),
-    radial-gradient(circle at 0% 100%, rgba(16, 185, 129, 0.12) 0%, transparent 45%),
-    radial-gradient(circle at 100% 100%, rgba(139, 92, 246, 0.10) 0%, transparent 45%);
+  background: linear-gradient(135deg, #FFFBEB 0%, #FFFFFF 48%, #ECFDF5 100%);
+  background-size: cover;
 }
 
-/* Lencana Gembok Level */
-.level-card-locked {
-  background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%);
-  filter: saturate(0.75);
+/* Bingkai Ornamen Sertifikat Cetak */
+.cert-sheet {
+  position: relative;
+  background: linear-gradient(135deg, #FFFDF7 0%, #FFFFFF 55%, #F0FDF4 100%);
+  border: 6px double #D97706;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
 }
 
-/* Fokus Aksesibilitas */
-button:focus-visible,
-a:focus-visible,
-input:focus-visible {
-  outline: 3px solid #F59E0B;
-  outline-offset: 2px;
+.cert-sheet.cert-sheet-final {
+  background: linear-gradient(135deg, #FFFBEB 0%, #FFFFFF 50%, #ECFDF5 100%);
+  border: 8px double #B45309;
 }
 
-/* Tooltip / Pita Penghubung Roadmap Desktop */
-.roadmap-badge-num {
-  min-width: 2rem;
-  height: 2rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 0.75rem;
-  font-weight: 900;
+.cert-inner-frame {
+  border: 2px solid rgba(217, 119, 6, 0.45);
 }
 
-/* Kartu Lipat / Balik Opsional untuk Modul Level */
-.flip-hint {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-.flip-hint:hover {
-  transform: translateY(-2px);
+/* Toast LMS */
+#lms-toast {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(-12px);
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  max-width: calc(100vw - 2rem);
 }
 
-/* Pengaturan Cetak Sertifikat (Landscape A4 Bersih Tanpa Terpotong) */
+#lms-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ============================================================================
+   ATURAN CETAK PDF SERTIFIKAT (A4 LANDSCAPE BERSIH 1 HALAMAN)
+   ============================================================================ */
 @page {
   size: A4 landscape;
   margin: 8mm;
 }
 
-#cert-print-stage {
-  display: none;
-}
-
 @media print {
-  html, body {
-    background: #FFFFFF !important;
-    background-image: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    width: 100% !important;
-    height: auto !important;
-    overflow: visible !important;
+  * {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
 
-  body.printing-cert > *:not(#cert-print-stage) {
-    display: none !important;
-  }
-
-  body.printing-cert #cert-print-stage {
-    display: block !important;
-    width: 100% !important;
-    margin: 0 auto !important;
+  body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    margin: 0 !important;
     padding: 0 !important;
   }
 
-  body.printing-cert #cert-print-stage .cert-sheet {
-    box-shadow: none !important;
-    margin: 0 auto !important;
-    max-width: 100% !important;
-    border-radius: 16px !important;
-    page-break-inside: avoid !important;
-    break-inside: avoid !important;
+  body.lms-printing > *:not(#lms-cert-modal) {
+    display: none !important;
   }
 
   .no-print {
     display: none !important;
+  }
+
+  #lms-cert-modal {
+    position: static !important;
+    inset: auto !important;
+    background: transparent !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  #lms-cert-dialog {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: transparent !important;
+  }
+
+  #lms-cert-printable {
+    box-shadow: none !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    margin: 0 auto !important;
   }
 }
