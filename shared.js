@@ -1,6 +1,6 @@
 /**
  * =========================================================================
- * shared.js — Mesin Utama LMS Bahasa Arab Anak SD (Edisi Gresik)
+ * shared.js — Mesin Utama LMS Bahasa Arab Arabic Fun Club 76
  * Pengembang: Ustad Ilmi
  * Mendukung:
  *   - Multi-profil siswa pada 1 perangkat (localStorage aman + fallback memori)
