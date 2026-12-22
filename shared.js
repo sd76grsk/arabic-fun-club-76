@@ -105,7 +105,7 @@
   };
 
   /**
-   * Metadata Kurikulum 6 Level SD (Konteks Anak SD Daerah Gresik)
+   * Metadata Kurikulum 6 Level SD
    */
   const LEVELS_META = [
     {
@@ -1041,7 +1041,7 @@
         '    <img src="' + CONFIG.LOGO_URL + '" alt="Logo" class="w-14 h-14 sm:w-16 sm:h-16 object-contain rounded-xl" onerror="this.onerror=null;this.src=\'' + CONFIG.LOGO_FALLBACK + '\';" />',
         '    <div class="text-left">',
         '      <p class="font-arabic-tight text-2xl sm:text-3xl font-bold text-amber-700" dir="rtl">شَهَادَةُ التَّخَرُّجِ وَالتَّقْدِيْرِ</p>',
-        '      <p class="text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-emerald-700">Madrasah Bahasa Arab Anak • Edisi SD Gresik</p>',
+        '      <p class="text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-emerald-700">Arabic Fun Club 76</p>',
         '    </div>',
         '  </div>',
         '  <h2 class="text-2xl sm:text-4xl font-black text-slate-800 tracking-wide uppercase mt-2">Sertifikat Kelulusan Akhir</h2>',
